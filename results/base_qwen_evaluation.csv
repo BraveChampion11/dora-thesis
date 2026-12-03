@@ -1,0 +1,16 @@
+id,request,expected_tool,predicted_tool,expected_args,predicted_args,tool_correct,arguments_correct,latency_seconds,raw_output
+1,"Schedule a meeting with Ahmed on December 10, 2026, at 3 PM.",create_event,create_event,"{""title"": ""Meeting with Ahmed"", ""date"": ""2026-12-10"", ""time"": ""15:00""}","{""title"": ""Meeting with Ahmed"", ""date"": ""December 10, 2026"", ""time"": ""3 PM""}",True,False,0.9479,"<tool_call>
+{""name"": ""create_event"", ""arguments"": {""title"": ""Meeting with Ahmed"", ""date"": ""December 10, 2026"", ""time"": ""3 PM""}}
+</tool_call><|im_end|>"
+2,"Remind me on December 5, 2026, at 9 AM to submit my assignment.",create_reminder,create_reminder,"{""task"": ""Submit my assignment"", ""date"": ""2026-12-05"", ""time"": ""09:00""}","{""task"": ""submit assignment"", ""date"": ""December 5, 2026"", ""time"": ""9 AM""}",True,False,0.9263,"<tool_call>
+{""name"": ""create_reminder"", ""arguments"": {""task"": ""submit assignment"", ""date"": ""December 5, 2026"", ""time"": ""9 AM""}}
+</tool_call><|im_end|>"
+3,Create a note titled Research Ideas with content about on-device AI.,create_note,create_note,"{""title"": ""Research Ideas"", ""content"": ""On-device AI""}","{""title"": ""Research Ideas"", ""content"": ""on-device AI""}",True,False,0.6358,"<tool_call>
+{""name"": ""create_note"", ""arguments"": {""title"": ""Research Ideas"", ""content"": ""on-device AI""}}
+</tool_call><|im_end|>"
+4,Add a high-priority task to finish my thesis proposal.,create_task,create_task,"{""title"": ""Finish my thesis proposal"", ""priority"": ""high""}","{""title"": ""Finish Thesis Proposal"", ""priority"": ""high""}",True,False,0.6141,"<tool_call>
+{""name"": ""create_task"", ""arguments"": {""title"": ""Finish Thesis Proposal"", ""priority"": ""high""}}
+</tool_call><|im_end|>"
+5,Find files containing the word thesis.,search_files,search_files,"{""query"": ""thesis""}","{""query"": ""thesis""}",True,True,0.4468,"<tool_call>
+{""name"": ""search_files"", ""arguments"": {""query"": ""thesis""}}
+</tool_call><|im_end|>"
