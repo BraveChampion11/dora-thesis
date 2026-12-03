@@ -1,0 +1,11 @@
+dora_env/
+checkpoints/
+*.bin
+*.safetensors
+*.pt
+__pycache__/
+*.pyc
+.env
+wandb/
+*.ckpt
+*.pth
