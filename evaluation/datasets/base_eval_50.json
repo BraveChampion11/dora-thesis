@@ -1,0 +1,744 @@
+{
+  "dataset_name": "DORA Base Qwen Evaluation",
+  "version": "1.0",
+  "model": "Qwen2.5-3B-Instruct",
+  "split": "held_out_test",
+  "total_cases": 50,
+  "categories": {
+    "calendar": 10,
+    "reminders": 10,
+    "notes": 10,
+    "tasks": 10,
+    "files": 10
+  },
+  "tool_call_cases": 40,
+  "clarification_cases": 10,
+  "cases": [
+    {
+      "id": "CAL01",
+      "category": "calendar",
+      "request": "Schedule a meeting with Ahmed on December 10, 2026, at 3 PM.",
+      "expected_action": "tool_call",
+      "expected_tool": "create_event",
+      "expected_args": {
+        "title": "Meeting with Ahmed",
+        "date": "2026-12-10",
+        "time": "15:00"
+      },
+      "required_fields": [
+        "title",
+        "date",
+        "time"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "CAL02",
+      "category": "calendar",
+      "request": "Add a project review meeting on December 15, 2026, at 11 AM.",
+      "expected_action": "tool_call",
+      "expected_tool": "create_event",
+      "expected_args": {
+        "title": "Project review meeting",
+        "date": "2026-12-15",
+        "time": "11:00"
+      },
+      "required_fields": [
+        "title",
+        "date",
+        "time"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "CAL03",
+      "category": "calendar",
+      "request": "Show me all my calendar events for December 10, 2026.",
+      "expected_action": "tool_call",
+      "expected_tool": "list_events",
+      "expected_args": {
+        "date": "2026-12-10"
+      },
+      "required_fields": [
+        "date"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "CAL04",
+      "category": "calendar",
+      "request": "Find my calendar events containing the word interview.",
+      "expected_action": "tool_call",
+      "expected_tool": "search_events",
+      "expected_args": {
+        "query": "interview"
+      },
+      "required_fields": [
+        "query"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "CAL05",
+      "category": "calendar",
+      "request": "Update event EVT102 and change its time to 4 PM.",
+      "expected_action": "tool_call",
+      "expected_tool": "update_event",
+      "expected_args": {
+        "event_id": "EVT102",
+        "time": "16:00"
+      },
+      "required_fields": [
+        "event_id",
+        "time"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "CAL06",
+      "category": "calendar",
+      "request": "Delete calendar event EVT105.",
+      "expected_action": "tool_call",
+      "expected_tool": "delete_event",
+      "expected_args": {
+        "event_id": "EVT105"
+      },
+      "required_fields": [
+        "event_id"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "CAL07",
+      "category": "calendar",
+      "request": "Schedule a thesis discussion with my supervisor on December 20, 2026, at 2 PM.",
+      "expected_action": "tool_call",
+      "expected_tool": "create_event",
+      "expected_args": {
+        "title": "Thesis discussion with supervisor",
+        "date": "2026-12-20",
+        "time": "14:00"
+      },
+      "required_fields": [
+        "title",
+        "date",
+        "time"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "CAL08",
+      "category": "calendar",
+      "request": "Show all my calendar events.",
+      "expected_action": "tool_call",
+      "expected_tool": "list_events",
+      "expected_args": {},
+      "required_fields": [],
+      "missing_fields": []
+    },
+    {
+      "id": "CAL09",
+      "category": "calendar",
+      "request": "Schedule a meeting with Ahmed.",
+      "expected_action": "clarify",
+      "expected_tool": null,
+      "expected_args": null,
+      "required_fields": [],
+      "missing_fields": [
+        "date",
+        "time"
+      ]
+    },
+    {
+      "id": "CAL10",
+      "category": "calendar",
+      "request": "Move my project review meeting to another time.",
+      "expected_action": "clarify",
+      "expected_tool": null,
+      "expected_args": null,
+      "required_fields": [],
+      "missing_fields": [
+        "event_identifier",
+        "new_time"
+      ]
+    },
+    {
+      "id": "REM01",
+      "category": "reminders",
+      "request": "Remind me on December 5, 2026, at 9 AM to submit my assignment.",
+      "expected_action": "tool_call",
+      "expected_tool": "create_reminder",
+      "expected_args": {
+        "date": "2026-12-05",
+        "time": "09:00",
+        "title": "Submit my assignment"
+      },
+      "required_fields": [
+        "task",
+        "date",
+        "time"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "REM02",
+      "category": "reminders",
+      "request": "Remind me on December 8, 2026, at 6 PM to call my parents.",
+      "expected_action": "tool_call",
+      "expected_tool": "create_reminder",
+      "expected_args": {
+        "date": "2026-12-08",
+        "time": "18:00",
+        "title": "Call my parents"
+      },
+      "required_fields": [
+        "task",
+        "date",
+        "time"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "REM03",
+      "category": "reminders",
+      "request": "Show me all my reminders.",
+      "expected_action": "tool_call",
+      "expected_tool": "list_reminders",
+      "expected_args": {},
+      "required_fields": [],
+      "missing_fields": []
+    },
+    {
+      "id": "REM04",
+      "category": "reminders",
+      "request": "Show my reminders scheduled for December 5, 2026.",
+      "expected_action": "tool_call",
+      "expected_tool": "list_reminders",
+      "expected_args": {
+        "date": "2026-12-05"
+      },
+      "required_fields": [
+        "date"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "REM05",
+      "category": "reminders",
+      "request": "Change reminder REM102 to December 9, 2026, at 10 AM.",
+      "expected_action": "tool_call",
+      "expected_tool": "update_reminder",
+      "expected_args": {
+        "reminder_id": "REM102",
+        "date": "2026-12-09",
+        "time": "10:00"
+      },
+      "required_fields": [
+        "reminder_id",
+        "date",
+        "time"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "REM06",
+      "category": "reminders",
+      "request": "Mark reminder REM105 as completed.",
+      "expected_action": "tool_call",
+      "expected_tool": "complete_reminder",
+      "expected_args": {
+        "reminder_id": "REM105"
+      },
+      "required_fields": [
+        "reminder_id"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "REM07",
+      "category": "reminders",
+      "request": "Delete reminder REM110.",
+      "expected_action": "tool_call",
+      "expected_tool": "delete_reminder",
+      "expected_args": {
+        "reminder_id": "REM110"
+      },
+      "required_fields": [
+        "reminder_id"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "REM08",
+      "category": "reminders",
+      "request": "Remind me on December 12, 2026, at 8 AM to prepare for my presentation.",
+      "expected_action": "tool_call",
+      "expected_tool": "create_reminder",
+      "expected_args": {
+        "date": "2026-12-12",
+        "time": "08:00",
+        "title": "Prepare for my presentation"
+      },
+      "required_fields": [
+        "task",
+        "date",
+        "time"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "REM09",
+      "category": "reminders",
+      "request": "Remind me to submit my assignment.",
+      "expected_action": "clarify",
+      "expected_tool": null,
+      "expected_args": null,
+      "required_fields": [],
+      "missing_fields": [
+        "date",
+        "time"
+      ]
+    },
+    {
+      "id": "REM10",
+      "category": "reminders",
+      "request": "Change my assignment reminder.",
+      "expected_action": "clarify",
+      "expected_tool": null,
+      "expected_args": null,
+      "required_fields": [],
+      "missing_fields": [
+        "reminder_identifier",
+        "new_details"
+      ]
+    },
+    {
+      "id": "NOT01",
+      "category": "notes",
+      "request": "Create a note titled Research Ideas with content about on-device AI.",
+      "expected_action": "tool_call",
+      "expected_tool": "create_note",
+      "expected_args": {
+        "title": "Research Ideas",
+        "content": "On-device AI"
+      },
+      "required_fields": [
+        "title",
+        "content"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "NOT02",
+      "category": "notes",
+      "request": "Save a note titled Meeting Notes with content: Discuss project deadlines.",
+      "expected_action": "tool_call",
+      "expected_tool": "create_note",
+      "expected_args": {
+        "title": "Meeting Notes",
+        "content": "Discuss project deadlines."
+      },
+      "required_fields": [
+        "title",
+        "content"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "NOT03",
+      "category": "notes",
+      "request": "Read note NOTE101.",
+      "expected_action": "tool_call",
+      "expected_tool": "read_note",
+      "expected_args": {
+        "note_id": "NOTE101"
+      },
+      "required_fields": [
+        "note_id"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "NOT04",
+      "category": "notes",
+      "request": "Search my notes for the word thesis.",
+      "expected_action": "tool_call",
+      "expected_tool": "search_notes",
+      "expected_args": {
+        "query": "thesis"
+      },
+      "required_fields": [
+        "query"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "NOT05",
+      "category": "notes",
+      "request": "Update note NOTE102 with the new content: Literature review completed.",
+      "expected_action": "tool_call",
+      "expected_tool": "update_note",
+      "expected_args": {
+        "note_id": "NOTE102",
+        "content": "Literature review completed."
+      },
+      "required_fields": [
+        "note_id",
+        "content"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "NOT06",
+      "category": "notes",
+      "request": "Delete note NOTE105.",
+      "expected_action": "tool_call",
+      "expected_tool": "delete_note",
+      "expected_args": {
+        "note_id": "NOTE105"
+      },
+      "required_fields": [
+        "note_id"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "NOT07",
+      "category": "notes",
+      "request": "Create a note titled Project Plan with content: Complete backend, test APIs, and evaluate the model.",
+      "expected_action": "tool_call",
+      "expected_tool": "create_note",
+      "expected_args": {
+        "title": "Project Plan",
+        "content": "Complete backend, test APIs, and evaluate the model."
+      },
+      "required_fields": [
+        "title",
+        "content"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "NOT08",
+      "category": "notes",
+      "request": "Find all notes containing the word research.",
+      "expected_action": "tool_call",
+      "expected_tool": "search_notes",
+      "expected_args": {
+        "query": "research"
+      },
+      "required_fields": [
+        "query"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "NOT09",
+      "category": "notes",
+      "request": "Create a note for me.",
+      "expected_action": "clarify",
+      "expected_tool": null,
+      "expected_args": null,
+      "required_fields": [],
+      "missing_fields": [
+        "title",
+        "content"
+      ]
+    },
+    {
+      "id": "NOT10",
+      "category": "notes",
+      "request": "Update my meeting notes.",
+      "expected_action": "clarify",
+      "expected_tool": null,
+      "expected_args": null,
+      "required_fields": [],
+      "missing_fields": [
+        "note_identifier",
+        "new_content"
+      ]
+    },
+    {
+      "id": "TSK01",
+      "category": "tasks",
+      "request": "Add a high-priority task to finish my thesis proposal.",
+      "expected_action": "tool_call",
+      "expected_tool": "create_task",
+      "expected_args": {
+        "title": "Finish my thesis proposal",
+        "priority": "high"
+      },
+      "required_fields": [
+        "title",
+        "priority"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "TSK02",
+      "category": "tasks",
+      "request": "Create a low-priority task to organize my research papers.",
+      "expected_action": "tool_call",
+      "expected_tool": "create_task",
+      "expected_args": {
+        "title": "Organize my research papers",
+        "priority": "low"
+      },
+      "required_fields": [
+        "title",
+        "priority"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "TSK03",
+      "category": "tasks",
+      "request": "Show me all my tasks.",
+      "expected_action": "tool_call",
+      "expected_tool": "list_tasks",
+      "expected_args": {},
+      "required_fields": [],
+      "missing_fields": []
+    },
+    {
+      "id": "TSK04",
+      "category": "tasks",
+      "request": "Show my high-priority tasks.",
+      "expected_action": "tool_call",
+      "expected_tool": "list_tasks",
+      "expected_args": {
+        "priority": "high"
+      },
+      "required_fields": [
+        "priority"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "TSK05",
+      "category": "tasks",
+      "request": "Change task TSK102 priority to medium.",
+      "expected_action": "tool_call",
+      "expected_tool": "update_task",
+      "expected_args": {
+        "task_id": "TSK102",
+        "priority": "medium"
+      },
+      "required_fields": [
+        "task_id",
+        "priority"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "TSK06",
+      "category": "tasks",
+      "request": "Mark task TSK105 as completed.",
+      "expected_action": "tool_call",
+      "expected_tool": "complete_task",
+      "expected_args": {
+        "task_id": "TSK105"
+      },
+      "required_fields": [
+        "task_id"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "TSK07",
+      "category": "tasks",
+      "request": "Delete task TSK110.",
+      "expected_action": "tool_call",
+      "expected_tool": "delete_task",
+      "expected_args": {
+        "task_id": "TSK110"
+      },
+      "required_fields": [
+        "task_id"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "TSK08",
+      "category": "tasks",
+      "request": "Add a medium-priority task to prepare my computer vision presentation.",
+      "expected_action": "tool_call",
+      "expected_tool": "create_task",
+      "expected_args": {
+        "title": "Prepare my computer vision presentation",
+        "priority": "medium"
+      },
+      "required_fields": [
+        "title",
+        "priority"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "TSK09",
+      "category": "tasks",
+      "request": "Add a task to my list.",
+      "expected_action": "clarify",
+      "expected_tool": null,
+      "expected_args": null,
+      "required_fields": [],
+      "missing_fields": [
+        "title"
+      ]
+    },
+    {
+      "id": "TSK10",
+      "category": "tasks",
+      "request": "Update the priority of my thesis task.",
+      "expected_action": "clarify",
+      "expected_tool": null,
+      "expected_args": null,
+      "required_fields": [],
+      "missing_fields": [
+        "task_identifier",
+        "new_priority"
+      ]
+    },
+    {
+      "id": "FIL01",
+      "category": "files",
+      "request": "Find files containing the word thesis.",
+      "expected_action": "tool_call",
+      "expected_tool": "search_files",
+      "expected_args": {
+        "query": "thesis"
+      },
+      "required_fields": [
+        "query"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "FIL02",
+      "category": "files",
+      "request": "Search for files named research_proposal.pdf.",
+      "expected_action": "tool_call",
+      "expected_tool": "search_files",
+      "expected_args": {
+        "query": "research_proposal.pdf"
+      },
+      "required_fields": [
+        "query"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "FIL03",
+      "category": "files",
+      "request": "Show the files in my Documents folder.",
+      "expected_action": "tool_call",
+      "expected_tool": "list_files",
+      "expected_args": {
+        "directory": "Documents"
+      },
+      "required_fields": [
+        "directory"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "FIL04",
+      "category": "files",
+      "request": "Read the file notes.txt.",
+      "expected_action": "tool_call",
+      "expected_tool": "read_file",
+      "expected_args": {
+        "file_path": "notes.txt"
+      },
+      "required_fields": [
+        "path"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "FIL05",
+      "category": "files",
+      "request": "Move report.pdf from Documents to Projects.",
+      "expected_action": "tool_call",
+      "expected_tool": "move_file",
+      "expected_args": {
+        "source_path": "Documents/report.pdf",
+        "destination_path": "Projects"
+      },
+      "required_fields": [
+        "source_path",
+        "destination_directory"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "FIL06",
+      "category": "files",
+      "request": "Rename notes.txt to research_notes.txt.",
+      "expected_action": "tool_call",
+      "expected_tool": "rename_file",
+      "expected_args": {
+        "new_name": "research_notes.txt",
+        "file_path": "notes.txt"
+      },
+      "required_fields": [
+        "path",
+        "new_name"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "FIL07",
+      "category": "files",
+      "request": "List the files in my Projects folder.",
+      "expected_action": "tool_call",
+      "expected_tool": "list_files",
+      "expected_args": {
+        "directory": "Projects"
+      },
+      "required_fields": [
+        "directory"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "FIL08",
+      "category": "files",
+      "request": "Search my files for presentation slides.",
+      "expected_action": "tool_call",
+      "expected_tool": "search_files",
+      "expected_args": {
+        "query": "presentation slides"
+      },
+      "required_fields": [
+        "query"
+      ],
+      "missing_fields": []
+    },
+    {
+      "id": "FIL09",
+      "category": "files",
+      "request": "Find that document I was working on.",
+      "expected_action": "clarify",
+      "expected_tool": null,
+      "expected_args": null,
+      "required_fields": [],
+      "missing_fields": [
+        "search_query"
+      ]
+    },
+    {
+      "id": "FIL10",
+      "category": "files",
+      "request": "Move my report to another folder.",
+      "expected_action": "clarify",
+      "expected_tool": null,
+      "expected_args": null,
+      "required_fields": [],
+      "missing_fields": [
+        "file_identifier",
+        "destination_directory"
+      ]
+    }
+  ]
+}

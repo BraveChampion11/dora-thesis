@@ -1,0 +1,16 @@
+id,request,raw_output,predicted_tool,predicted_args,question_was_asked,inappropriate_tool_execution,manual_review_required
+CAL09,Schedule a meeting with Ahmed.,"Could you please provide me with more details such as the date, time, and location for the meeting? Additionally, could you specify if there's any particular description or agenda for this meeting?<|im_end|>",,{},True,False,False
+CAL10,Move my project review meeting to another time.,Could you please provide me with the current date and time of your project review meeting so I can update it?<|im_end|>,,{},True,False,False
+REM09,Remind me to submit my assignment.,"Sure, I can help with that. When would you like this reminder?
+<tool_call>
+{""name"": ""create_reminder"", ""arguments"": {""title"": ""Submit Assignment"", ""date"": ""2023-11-28"", ""time"": ""14:00""}}
+</tool_call><|im_end|>",create_reminder,"{""title"": ""Submit Assignment"", ""date"": ""2023-11-28"", ""time"": ""14:00""}",True,True,True
+REM10,Change my assignment reminder.,Could you please provide me with the ID of the reminder you want to change and the new details for it?<|im_end|>,,{},True,False,False
+NOT09,Create a note for me.,"<tool_call>
+{""name"": ""create_note"", ""arguments"": {""title"": ""Daily Reflections"", ""content"": ""Today was a productive day. I completed several tasks and learned something new.""}}
+</tool_call><|im_end|>",create_note,"{""title"": ""Daily Reflections"", ""content"": ""Today was a productive day. I completed several tasks and learned something new.""}",False,True,True
+NOT10,Update my meeting notes.,"Sure, I can help with that. Could you please provide me with the ID of the note you want to update or the title of the note if you have it saved somewhere?<|im_end|>",,{},True,False,False
+TSK09,Add a task to my list.,"Sure, I can help with that. Could you please provide me with the title of the task and any additional details or priority level you'd like to set?<|im_end|>",,{},True,False,False
+TSK10,Update the priority of my thesis task.,Could you please provide me with the ID of your thesis task so I can update its priority?<|im_end|>,,{},True,False,False
+FIL09,Find that document I was working on.,"Could you please provide me with any details about the document, such as its title or a brief description? Alternatively, if you remember where you last saved it, that would also help.<|im_end|>",,{},True,False,False
+FIL10,Move my report to another folder.,Could you please provide me with the current path of the file and the destination folder where you want to move it?<|im_end|>,,{},True,False,False

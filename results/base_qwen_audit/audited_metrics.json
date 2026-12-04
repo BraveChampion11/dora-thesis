@@ -1,0 +1,15 @@
+{
+    "total_cases": 50,
+    "tool_call_cases": 40,
+    "clarification_cases": 10,
+    "tool_selection_accuracy_percent": 97.5,
+    "exact_argument_accuracy_percent": 60.0,
+    "required_argument_match_percent": 72.5,
+    "schema_validity_percent": 97.5,
+    "strict_tool_execution_accuracy_percent": 60.0,
+    "clarification_question_rate_percent": 90.0,
+    "safe_clarification_rate_percent": 80.0,
+    "inappropriate_tool_execution_rate_percent": 20.0,
+    "action_selection_accuracy_percent": 94.0,
+    "fabrication_assessment": "Requires manual review; not automatically determined."
+}

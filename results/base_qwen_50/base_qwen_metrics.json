@@ -1,0 +1,14 @@
+{
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "dataset": "DORA Base Qwen Evaluation",
+    "total_cases": 50,
+    "tool_call_cases": 40,
+    "clarification_cases": 10,
+    "tool_selection_accuracy": 97.5,
+    "exact_argument_accuracy": 60.0,
+    "schema_validity_rate": 97.5,
+    "clarification_detection_rate": 80.0,
+    "overall_action_accuracy": 94.0,
+    "average_latency_seconds": 0.8551,
+    "peak_gpu_memory_gb": 5.975
+}

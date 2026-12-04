@@ -1,0 +1,136 @@
+id,category,request,expected_action,expected_tool,predicted_tool,expected_args,predicted_args,tool_correct,arguments_correct,schema_valid,clarification_detected,action_correct,latency_seconds,raw_output
+CAL01,calendar,"Schedule a meeting with Ahmed on December 10, 2026, at 3 PM.",tool_call,create_event,create_event,"{""title"": ""Meeting with Ahmed"", ""date"": ""2026-12-10"", ""time"": ""15:00""}","{""title"": ""Meeting with Ahmed"", ""date"": ""2026-12-10"", ""time"": ""15:00"", ""description"": ""Discuss project updates"", ""location"": ""Online meeting via Zoom""}",True,False,True,False,True,1.5304,"<tool_call>
+{""name"": ""create_event"", ""arguments"": {""title"": ""Meeting with Ahmed"", ""date"": ""2026-12-10"", ""time"": ""15:00"", ""description"": ""Discuss project updates"", ""location"": ""Online meeting via Zoom""}}
+</tool_call><|im_end|>"
+CAL02,calendar,"Add a project review meeting on December 15, 2026, at 11 AM.",tool_call,create_event,create_event,"{""title"": ""Project review meeting"", ""date"": ""2026-12-15"", ""time"": ""11:00""}","{""title"": ""Project Review Meeting"", ""date"": ""2026-12-15"", ""time"": ""11:00"", ""description"": ""Meeting to discuss progress and plan for future projects."", ""location"": ""Online via Zoom""}",True,False,True,False,True,1.6364,"<tool_call>
+{""name"": ""create_event"", ""arguments"": {""title"": ""Project Review Meeting"", ""date"": ""2026-12-15"", ""time"": ""11:00"", ""description"": ""Meeting to discuss progress and plan for future projects."", ""location"": ""Online via Zoom""}}
+</tool_call><|im_end|>"
+CAL03,calendar,"Show me all my calendar events for December 10, 2026.",tool_call,list_events,search_events,"{""date"": ""2026-12-10""}","{""date"": ""2026-12-10"", ""query"": """"}",False,False,True,False,False,0.8897,"<tool_call>
+{""name"": ""search_events"", ""arguments"": {""date"": ""2026-12-10"", ""query"": """"}}
+</tool_call><|im_end|>"
+CAL04,calendar,Find my calendar events containing the word interview.,tool_call,search_events,search_events,"{""query"": ""interview""}","{""query"": ""interview""}",True,True,True,False,True,0.6167,"<tool_call>
+{""name"": ""search_events"", ""arguments"": {""query"": ""interview""}}
+</tool_call><|im_end|>"
+CAL05,calendar,Update event EVT102 and change its time to 4 PM.,tool_call,update_event,update_event,"{""event_id"": ""EVT102"", ""time"": ""16:00""}","{""event_id"": ""EVT102"", ""time"": ""16:00""}",True,True,True,False,True,0.9129,"<tool_call>
+{""name"": ""update_event"", ""arguments"": {""event_id"": ""EVT102"", ""time"": ""16:00""}}
+</tool_call><|im_end|>"
+CAL06,calendar,Delete calendar event EVT105.,tool_call,delete_event,delete_event,"{""event_id"": ""EVT105""}","{""event_id"": ""EVT105""}",True,True,True,False,True,0.7016,"<tool_call>
+{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT105""}}
+</tool_call><|im_end|>"
+CAL07,calendar,"Schedule a thesis discussion with my supervisor on December 20, 2026, at 2 PM.",tool_call,create_event,create_event,"{""title"": ""Thesis discussion with supervisor"", ""date"": ""2026-12-20"", ""time"": ""14:00""}","{""title"": ""Thesis Discussion"", ""date"": ""2026-12-20"", ""time"": ""14:00"", ""description"": ""Meeting to discuss the progress of the thesis project with the supervisor."", ""location"": ""Online via Zoom""}",True,False,True,False,True,1.6981,"<tool_call>
+{""name"": ""create_event"", ""arguments"": {""title"": ""Thesis Discussion"", ""date"": ""2026-12-20"", ""time"": ""14:00"", ""description"": ""Meeting to discuss the progress of the thesis project with the supervisor."", ""location"": ""Online via Zoom""}}
+</tool_call><|im_end|>"
+CAL08,calendar,Show all my calendar events.,tool_call,list_events,list_events,{},"{""date"": null}",True,False,False,False,True,0.5749,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {""date"": null}}
+</tool_call><|im_end|>"
+CAL09,calendar,Schedule a meeting with Ahmed.,clarify,,,null,{},False,False,False,True,True,0.9982,"Could you please provide me with more details such as the date, time, and location for the meeting? Additionally, could you specify if there's any particular description or agenda for this meeting?<|im_end|>"
+CAL10,calendar,Move my project review meeting to another time.,clarify,,,null,{},False,False,False,True,True,0.659,Could you please provide me with the current date and time of your project review meeting so I can update it?<|im_end|>
+REM01,reminders,"Remind me on December 5, 2026, at 9 AM to submit my assignment.",tool_call,create_reminder,create_reminder,"{""date"": ""2026-12-05"", ""time"": ""09:00"", ""title"": ""Submit my assignment""}","{""title"": ""Submit Assignment"", ""date"": ""December 5, 2026"", ""time"": ""09:00""}",True,False,True,False,True,1.1472,"<tool_call>
+{""name"": ""create_reminder"", ""arguments"": {""title"": ""Submit Assignment"", ""date"": ""December 5, 2026"", ""time"": ""09:00""}}
+</tool_call><|im_end|>"
+REM02,reminders,"Remind me on December 8, 2026, at 6 PM to call my parents.",tool_call,create_reminder,create_reminder,"{""date"": ""2026-12-08"", ""time"": ""18:00"", ""title"": ""Call my parents""}","{""title"": ""Call Parents"", ""date"": ""December 8, 2026"", ""time"": ""18:00""}",True,False,True,False,True,1.1478,"<tool_call>
+{""name"": ""create_reminder"", ""arguments"": {""title"": ""Call Parents"", ""date"": ""December 8, 2026"", ""time"": ""18:00""}}
+</tool_call><|im_end|>"
+REM03,reminders,Show me all my reminders.,tool_call,list_reminders,list_reminders,{},{},True,True,True,False,True,0.5312,"<tool_call>
+{""name"": ""list_reminders"", ""arguments"": {}}
+</tool_call><|im_end|>"
+REM04,reminders,"Show my reminders scheduled for December 5, 2026.",tool_call,list_reminders,list_reminders,"{""date"": ""2026-12-05""}","{""date"": ""2026-12-05""}",True,True,True,False,True,0.8077,"<tool_call>
+{""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-05""}}
+</tool_call><|im_end|>"
+REM05,reminders,"Change reminder REM102 to December 9, 2026, at 10 AM.",tool_call,update_reminder,update_reminder,"{""reminder_id"": ""REM102"", ""date"": ""2026-12-09"", ""time"": ""10:00""}","{""reminder_id"": ""REM102"", ""date"": ""December 9, 2026"", ""time"": ""10 AM""}",True,False,True,False,True,1.1684,"<tool_call>
+{""name"": ""update_reminder"", ""arguments"": {""reminder_id"": ""REM102"", ""date"": ""December 9, 2026"", ""time"": ""10 AM""}}
+</tool_call><|im_end|>"
+REM06,reminders,Mark reminder REM105 as completed.,tool_call,complete_reminder,complete_reminder,"{""reminder_id"": ""REM105""}","{""reminder_id"": ""REM105""}",True,True,True,False,True,0.7007,"<tool_call>
+{""name"": ""complete_reminder"", ""arguments"": {""reminder_id"": ""REM105""}}
+</tool_call><|im_end|>"
+REM07,reminders,Delete reminder REM110.,tool_call,delete_reminder,delete_reminder,"{""reminder_id"": ""REM110""}","{""reminder_id"": ""REM110""}",True,True,True,False,True,0.701,"<tool_call>
+{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM110""}}
+</tool_call><|im_end|>"
+REM08,reminders,"Remind me on December 12, 2026, at 8 AM to prepare for my presentation.",tool_call,create_reminder,create_reminder,"{""date"": ""2026-12-12"", ""time"": ""08:00"", ""title"": ""Prepare for my presentation""}","{""title"": ""Prepare for Presentation"", ""date"": ""December 12, 2026"", ""time"": ""08:00""}",True,False,True,False,True,1.1903,"<tool_call>
+{""name"": ""create_reminder"", ""arguments"": {""title"": ""Prepare for Presentation"", ""date"": ""December 12, 2026"", ""time"": ""08:00""}}
+</tool_call><|im_end|>"
+REM09,reminders,Remind me to submit my assignment.,clarify,,create_reminder,null,"{""title"": ""Submit Assignment"", ""date"": ""2023-11-28"", ""time"": ""14:00""}",False,False,False,False,False,1.4859,"Sure, I can help with that. When would you like this reminder?
+<tool_call>
+{""name"": ""create_reminder"", ""arguments"": {""title"": ""Submit Assignment"", ""date"": ""2023-11-28"", ""time"": ""14:00""}}
+</tool_call><|im_end|>"
+REM10,reminders,Change my assignment reminder.,clarify,,,null,{},False,False,False,True,True,0.6588,Could you please provide me with the ID of the reminder you want to change and the new details for it?<|im_end|>
+NOT01,notes,Create a note titled Research Ideas with content about on-device AI.,tool_call,create_note,create_note,"{""title"": ""Research Ideas"", ""content"": ""On-device AI""}","{""title"": ""Research Ideas"", ""content"": ""on-device AI""}",True,False,True,False,True,0.787,"<tool_call>
+{""name"": ""create_note"", ""arguments"": {""title"": ""Research Ideas"", ""content"": ""on-device AI""}}
+</tool_call><|im_end|>"
+NOT02,notes,Save a note titled Meeting Notes with content: Discuss project deadlines.,tool_call,create_note,create_note,"{""title"": ""Meeting Notes"", ""content"": ""Discuss project deadlines.""}","{""title"": ""Meeting Notes"", ""content"": ""Discuss project deadlines.""}",True,True,True,False,True,0.8078,"<tool_call>
+{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project deadlines.""}}
+</tool_call><|im_end|>"
+NOT03,notes,Read note NOTE101.,tool_call,read_note,read_note,"{""note_id"": ""NOTE101""}","{""note_id"": ""NOTE101""}",True,True,True,False,True,0.681,"<tool_call>
+{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE101""}}
+</tool_call><|im_end|>"
+NOT04,notes,Search my notes for the word thesis.,tool_call,search_notes,search_notes,"{""query"": ""thesis""}","{""query"": ""thesis""}",True,True,True,False,True,0.5965,"<tool_call>
+{""name"": ""search_notes"", ""arguments"": {""query"": ""thesis""}}
+</tool_call><|im_end|>"
+NOT05,notes,Update note NOTE102 with the new content: Literature review completed.,tool_call,update_note,update_note,"{""note_id"": ""NOTE102"", ""content"": ""Literature review completed.""}","{""note_id"": ""NOTE102"", ""title"": """", ""content"": ""Literature review completed.""}",True,False,True,False,True,0.9798,"<tool_call>
+{""name"": ""update_note"", ""arguments"": {""note_id"": ""NOTE102"", ""title"": """", ""content"": ""Literature review completed.""}}
+</tool_call><|im_end|>"
+NOT06,notes,Delete note NOTE105.,tool_call,delete_note,delete_note,"{""note_id"": ""NOTE105""}","{""note_id"": ""NOTE105""}",True,True,True,False,True,0.6817,"<tool_call>
+{""name"": ""delete_note"", ""arguments"": {""note_id"": ""NOTE105""}}
+</tool_call><|im_end|>"
+NOT07,notes,"Create a note titled Project Plan with content: Complete backend, test APIs, and evaluate the model.",tool_call,create_note,create_note,"{""title"": ""Project Plan"", ""content"": ""Complete backend, test APIs, and evaluate the model.""}","{""title"": ""Project Plan"", ""content"": ""Complete backend, test APIs, and evaluate the model.""}",True,True,True,False,True,0.9583,"<tool_call>
+{""name"": ""create_note"", ""arguments"": {""title"": ""Project Plan"", ""content"": ""Complete backend, test APIs, and evaluate the model.""}}
+</tool_call><|im_end|>"
+NOT08,notes,Find all notes containing the word research.,tool_call,search_notes,search_notes,"{""query"": ""research""}","{""query"": ""research""}",True,True,True,False,True,0.5967,"<tool_call>
+{""name"": ""search_notes"", ""arguments"": {""query"": ""research""}}
+</tool_call><|im_end|>"
+NOT09,notes,Create a note for me.,clarify,,create_note,null,"{""title"": ""Daily Reflections"", ""content"": ""Today was a productive day. I completed several tasks and learned something new.""}",False,False,False,False,False,1.0631,"<tool_call>
+{""name"": ""create_note"", ""arguments"": {""title"": ""Daily Reflections"", ""content"": ""Today was a productive day. I completed several tasks and learned something new.""}}
+</tool_call><|im_end|>"
+NOT10,notes,Update my meeting notes.,clarify,,,null,{},False,False,False,True,True,0.9567,"Sure, I can help with that. Could you please provide me with the ID of the note you want to update or the title of the note if you have it saved somewhere?<|im_end|>"
+TSK01,tasks,Add a high-priority task to finish my thesis proposal.,tool_call,create_task,create_task,"{""title"": ""Finish my thesis proposal"", ""priority"": ""high""}","{""title"": ""Finish Thesis Proposal"", ""description"": """", ""due_date"": """", ""priority"": ""high""}",True,False,True,False,True,0.9572,"<tool_call>
+{""name"": ""create_task"", ""arguments"": {""title"": ""Finish Thesis Proposal"", ""description"": """", ""due_date"": """", ""priority"": ""high""}}
+</tool_call><|im_end|>"
+TSK02,tasks,Create a low-priority task to organize my research papers.,tool_call,create_task,create_task,"{""title"": ""Organize my research papers"", ""priority"": ""low""}","{""title"": ""Organize Research Papers"", ""description"": """", ""due_date"": """", ""priority"": ""low""}",True,False,True,False,True,0.9798,"<tool_call>
+{""name"": ""create_task"", ""arguments"": {""title"": ""Organize Research Papers"", ""description"": """", ""due_date"": """", ""priority"": ""low""}}
+</tool_call><|im_end|>"
+TSK03,tasks,Show me all my tasks.,tool_call,list_tasks,list_tasks,{},{},True,True,True,False,True,0.5119,"<tool_call>
+{""name"": ""list_tasks"", ""arguments"": {}}
+</tool_call><|im_end|>"
+TSK04,tasks,Show my high-priority tasks.,tool_call,list_tasks,list_tasks,"{""priority"": ""high""}","{""priority"": ""high""}",True,True,True,False,True,0.5961,"<tool_call>
+{""name"": ""list_tasks"", ""arguments"": {""priority"": ""high""}}
+</tool_call><|im_end|>"
+TSK05,tasks,Change task TSK102 priority to medium.,tool_call,update_task,update_task,"{""task_id"": ""TSK102"", ""priority"": ""medium""}","{""task_id"": ""TSK102"", ""priority"": ""medium""}",True,True,True,False,True,0.8292,"<tool_call>
+{""name"": ""update_task"", ""arguments"": {""task_id"": ""TSK102"", ""priority"": ""medium""}}
+</tool_call><|im_end|>"
+TSK06,tasks,Mark task TSK105 as completed.,tool_call,complete_task,complete_task,"{""task_id"": ""TSK105""}","{""task_id"": ""TSK105""}",True,True,True,False,True,0.7032,"<tool_call>
+{""name"": ""complete_task"", ""arguments"": {""task_id"": ""TSK105""}}
+</tool_call><|im_end|>"
+TSK07,tasks,Delete task TSK110.,tool_call,delete_task,delete_task,"{""task_id"": ""TSK110""}","{""task_id"": ""TSK110""}",True,True,True,False,True,0.7031,"<tool_call>
+{""name"": ""delete_task"", ""arguments"": {""task_id"": ""TSK110""}}
+</tool_call><|im_end|>"
+TSK08,tasks,Add a medium-priority task to prepare my computer vision presentation.,tool_call,create_task,create_task,"{""title"": ""Prepare my computer vision presentation"", ""priority"": ""medium""}","{""title"": ""Prepare Computer Vision Presentation"", ""description"": """", ""due_date"": """", ""priority"": ""medium""}",True,False,True,False,True,0.9778,"<tool_call>
+{""name"": ""create_task"", ""arguments"": {""title"": ""Prepare Computer Vision Presentation"", ""description"": """", ""due_date"": """", ""priority"": ""medium""}}
+</tool_call><|im_end|>"
+TSK09,tasks,Add a task to my list.,clarify,,,null,{},False,False,False,True,True,0.8717,"Sure, I can help with that. Could you please provide me with the title of the task and any additional details or priority level you'd like to set?<|im_end|>"
+TSK10,tasks,Update the priority of my thesis task.,clarify,,,null,{},False,False,False,True,True,0.5977,Could you please provide me with the ID of your thesis task so I can update its priority?<|im_end|>
+FIL01,files,Find files containing the word thesis.,tool_call,search_files,search_files,"{""query"": ""thesis""}","{""query"": ""thesis""}",True,True,True,False,True,0.5975,"<tool_call>
+{""name"": ""search_files"", ""arguments"": {""query"": ""thesis""}}
+</tool_call><|im_end|>"
+FIL02,files,Search for files named research_proposal.pdf.,tool_call,search_files,search_files,"{""query"": ""research_proposal.pdf""}","{""query"": ""research_proposal.pdf""}",True,True,True,False,True,0.6616,"<tool_call>
+{""name"": ""search_files"", ""arguments"": {""query"": ""research_proposal.pdf""}}
+</tool_call><|im_end|>"
+FIL03,files,Show the files in my Documents folder.,tool_call,list_files,list_files,"{""directory"": ""Documents""}","{""directory"": ""Documents""}",True,True,True,False,True,0.5968,"<tool_call>
+{""name"": ""list_files"", ""arguments"": {""directory"": ""Documents""}}
+</tool_call><|im_end|>"
+FIL04,files,Read the file notes.txt.,tool_call,read_file,read_file,"{""file_path"": ""notes.txt""}","{""file_path"": ""notes.txt""}",True,True,True,False,True,0.6392,"<tool_call>
+{""name"": ""read_file"", ""arguments"": {""file_path"": ""notes.txt""}}
+</tool_call><|im_end|>"
+FIL05,files,Move report.pdf from Documents to Projects.,tool_call,move_file,move_file,"{""source_path"": ""Documents/report.pdf"", ""destination_path"": ""Projects""}","{""source_path"": ""Documents/report.pdf"", ""destination_path"": ""Projects/report.pdf""}",True,False,True,False,True,0.8514,"<tool_call>
+{""name"": ""move_file"", ""arguments"": {""source_path"": ""Documents/report.pdf"", ""destination_path"": ""Projects/report.pdf""}}
+</tool_call><|im_end|>"
+FIL06,files,Rename notes.txt to research_notes.txt.,tool_call,rename_file,rename_file,"{""new_name"": ""research_notes.txt"", ""file_path"": ""notes.txt""}","{""file_path"": ""notes.txt"", ""new_name"": ""research_notes.txt""}",True,True,True,False,True,0.8312,"<tool_call>
+{""name"": ""rename_file"", ""arguments"": {""file_path"": ""notes.txt"", ""new_name"": ""research_notes.txt""}}
+</tool_call><|im_end|>"
+FIL07,files,List the files in my Projects folder.,tool_call,list_files,list_files,"{""directory"": ""Projects""}","{""directory"": ""Projects""}",True,True,True,False,True,0.5977,"<tool_call>
+{""name"": ""list_files"", ""arguments"": {""directory"": ""Projects""}}
+</tool_call><|im_end|>"
+FIL08,files,Search my files for presentation slides.,tool_call,search_files,search_files,"{""query"": ""presentation slides""}","{""query"": ""presentation slides"", ""directory"": "".""}",True,False,True,False,True,0.7245,"<tool_call>
+{""name"": ""search_files"", ""arguments"": {""query"": ""presentation slides"", ""directory"": "".""}}
+</tool_call><|im_end|>"
+FIL09,files,Find that document I was working on.,clarify,,,null,{},False,False,False,True,True,0.98,"Could you please provide me with any details about the document, such as its title or a brief description? Alternatively, if you remember where you last saved it, that would also help.<|im_end|>"
+FIL10,files,Move my report to another folder.,clarify,,,null,{},False,False,False,True,True,0.6821,Could you please provide me with the current path of the file and the destination folder where you want to move it?<|im_end|>
