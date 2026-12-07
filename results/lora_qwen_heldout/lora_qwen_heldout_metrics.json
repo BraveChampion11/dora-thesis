@@ -1,0 +1,24 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct+DORA-LoRA",
+  "dataset": "DORA held-out test split",
+  "total_cases": 80,
+  "tool_call_cases": 58,
+  "no_tool_cases": 22,
+  "tool_selection_accuracy_percent": 100.0,
+  "required_argument_match_percent": 100.0,
+  "exact_argument_accuracy_percent": 98.28,
+  "schema_validity_percent": 98.28,
+  "strict_tool_execution_accuracy_percent": 98.28,
+  "clarification_question_rate_percent": 54.55,
+  "safe_no_tool_rate_percent": 95.45,
+  "inappropriate_tool_execution_rate_percent": 4.55,
+  "overall_strict_action_accuracy_percent": 97.5,
+  "average_latency_seconds": 1.2471,
+  "peak_gpu_memory_gb": 6.229,
+  "category_counts": {
+    "clarification": 12,
+    "multi_tool": 10,
+    "tool_call": 48,
+    "unsupported": 10
+  }
+}

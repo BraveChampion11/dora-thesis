@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct+DORA-LoRA",
+  "dataset": "DORA Base Qwen Evaluation",
+  "total_cases": 50,
+  "tool_call_cases": 40,
+  "no_tool_cases": 10,
+  "tool_selection_accuracy_percent": 100.0,
+  "required_argument_match_percent": 80.0,
+  "exact_argument_accuracy_percent": 70.0,
+  "schema_validity_percent": 97.5,
+  "strict_tool_execution_accuracy_percent": 70.0,
+  "clarification_question_rate_percent": 100.0,
+  "safe_no_tool_rate_percent": 100.0,
+  "inappropriate_tool_execution_rate_percent": 0.0,
+  "overall_strict_action_accuracy_percent": 76.0,
+  "average_latency_seconds": 1.1582,
+  "peak_gpu_memory_gb": 6.229
+}
