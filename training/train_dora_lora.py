@@ -3,7 +3,8 @@
 
 Reads dora_train.jsonl, dora_validation.jsonl and dora_tools.jsonl only.
 The held-out dora_test.jsonl is deliberately never opened.
-Assistant-only supervision uses the tokenizer-provided assistant token mask.
+Assistant-only supervision uses a generation-marked Qwen2.5 chat template.
+Run with --preflight-only to validate masks without loading the GPU model.
 """
 
 import json
@@ -51,11 +52,8 @@ TARGET_MODULES = [
     "gate_proj", "up_proj", "down_proj",
 ]
 
-if not torch.cuda.is_available():
-    raise RuntimeError("CUDA GPU not detected. Training stopped.")
-
 DEVICE = torch.device("cuda")
-BF16 = torch.cuda.is_bf16_supported()
+BF16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
 COMPUTE_DTYPE = torch.bfloat16 if BF16 else torch.float16
 
 
@@ -219,16 +217,161 @@ class PadCollator:
         }
 
 
-# ------------------------------- Model ------------------------------------
 
-def load_model():
-    tokenizer = AutoTokenizer.from_pretrained(
-        MODEL_NAME, trust_remote_code=False
-    )
+# ----------------------- Assistant-mask compatibility --------------------
+
+def install_assistant_generation_template(tokenizer):
+    """Mark assistant outputs so Transformers can build assistant_masks."""
+    template = r"""
+{%- if tools %}
+    {{- '<|im_start|>system\n' }}
+    {%- if messages[0]['role'] == 'system' %}
+        {{- messages[0]['content'] }}
+    {%- else %}
+        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}
+    {%- endif %}
+    {{- "\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>" }}
+    {%- for tool in tools %}
+        {{- "\n" }}
+        {{- tool | tojson }}
+    {%- endfor %}
+    {{- "\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n" }}
+{%- else %}
+    {%- if messages[0]['role'] == 'system' %}
+        {{- '<|im_start|>system\n' + messages[0]['content'] + '<|im_end|>\n' }}
+    {%- else %}
+        {{- '<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n' }}
+    {%- endif %}
+{%- endif %}
+{%- for message in messages %}
+    {%- if message.role == "user" or (message.role == "system" and not loop.first) %}
+        {{- '<|im_start|>' + message.role + '\n' + message.content + '<|im_end|>\n' }}
+    {%- elif message.role == "assistant" and not message.tool_calls %}
+        {{- '<|im_start|>assistant\n' }}
+        {%- generation %}
+            {{- message.content }}
+        {%- endgeneration %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "assistant" %}
+        {{- '<|im_start|>assistant' }}
+        {%- if message.content %}
+            {{- '\n' }}
+            {%- generation %}
+                {{- message.content }}
+            {%- endgeneration %}
+        {%- endif %}
+        {%- for tool_call in message.tool_calls %}
+            {%- if tool_call.function is defined %}
+                {%- set tool_call = tool_call.function %}
+            {%- endif %}
+            {%- generation %}
+                {{- '\n<tool_call>\n{"name": "' }}
+                {{- tool_call.name }}
+                {{- '", "arguments": ' }}
+                {{- tool_call.arguments | tojson }}
+                {{- '}\n</tool_call>' }}
+            {%- endgeneration %}
+        {%- endfor %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if loop.index0 == 0 or messages[loop.index0 - 1].role != "tool" %}
+            {{- '<|im_start|>user' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- message.content }}
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or messages[loop.index0 + 1].role != "tool" %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+{%- endif %}
+"""
+    if not tokenizer.chat_template or "{% generation %}" not in tokenizer.chat_template:
+        tokenizer.chat_template = template
+        print("Installed assistant-generation-marked Qwen2.5 chat template.")
+    else:
+        print("Tokenizer already has generation markers; keeping its template.")
+    return tokenizer
+
+
+def load_tokenizer():
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, trust_remote_code=False)
     if tokenizer.chat_template is None:
         raise RuntimeError("Tokenizer has no chat template.")
+    install_assistant_generation_template(tokenizer)
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
+    if tokenizer.pad_token_id is None:
+        raise RuntimeError("Tokenizer has neither a pad token nor an EOS token.")
+    return tokenizer
+
+
+def verify_assistant_masks(tokenizer, tools, train_rows, val_rows):
+    """Fail before model loading if any training/validation target is unmasked."""
+    print("\n========== ASSISTANT-MASK PREFLIGHT ==========")
+    category_totals = {}
+    for split_name, rows in (("train", train_rows), ("validation", val_rows)):
+        for index, row in enumerate(rows):
+            try:
+                encoded = tokenizer.apply_chat_template(
+                    row["messages"], tools=tools, tokenize=True,
+                    add_generation_prompt=False, return_dict=True,
+                    return_assistant_tokens_mask=True,
+                )
+            except Exception as exc:
+                raise RuntimeError(
+                    f"Assistant-mask preflight failed for {split_name}[{index}]: {exc}"
+                ) from exc
+
+            ids = encoded.get("input_ids")
+            mask = encoded.get("assistant_masks")
+            if mask is None:
+                mask = encoded.get("assistant_tokens_mask")
+            if ids is None or mask is None:
+                raise RuntimeError(
+                    f"{split_name}[{index}]: tokenizer did not return "
+                    "input_ids and assistant_masks."
+                )
+            if isinstance(ids, torch.Tensor):
+                ids = ids.tolist()
+            if isinstance(mask, torch.Tensor):
+                mask = mask.tolist()
+            if ids and isinstance(ids[0], list):
+                ids = ids[0]
+            if mask and isinstance(mask[0], list):
+                mask = mask[0]
+            if len(ids) != len(mask):
+                raise RuntimeError(
+                    f"{split_name}[{index}]: token/mask length mismatch."
+                )
+            supervised = sum(int(value) for value in mask)
+            if supervised == 0:
+                raise RuntimeError(
+                    f"No assistant tokens selected for loss in "
+                    f"{split_name}[{index}] ({row.get('category')})."
+                )
+            if len(ids) > MAX_LENGTH:
+                raise ValueError(
+                    f"{split_name}[{index}] has {len(ids)} tokens, above "
+                    f"MAX_LENGTH={MAX_LENGTH}; refusing silent truncation."
+                )
+            key = (split_name, row["category"])
+            category_totals[key] = category_totals.get(key, 0) + supervised
+
+    for (split_name, category), count in sorted(category_totals.items()):
+        print(f"{split_name:10s} | {category:14s} | supervised tokens: {count}")
+    print("PASS: every train and validation record has assistant-only targets.")
+    print("The held-out test split was not opened.")
+
+
+# ------------------------------- Model ------------------------------------
+
+def load_model(tokenizer):
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA GPU not detected. Training stopped.")
 
     quant_config = BitsAndBytesConfig(
         load_in_4bit=True,
@@ -241,7 +384,7 @@ def load_model():
         MODEL_NAME,
         quantization_config=quant_config,
         device_map={"": 0},
-        torch_dtype=COMPUTE_DTYPE,
+        dtype=COMPUTE_DTYPE,
         trust_remote_code=False,
     )
     model.config.use_cache = False
@@ -333,7 +476,14 @@ def main():
     print("Test split: NOT LOADED")
 
     train_rows, val_rows, tools = load_splits()
-    model, tokenizer = load_model()
+    tokenizer = load_tokenizer()
+    verify_assistant_masks(tokenizer, tools, train_rows, val_rows)
+
+    if "--preflight-only" in sys.argv:
+        print("\nPreflight complete. QLoRA model was NOT loaded and training was NOT started.")
+        return
+
+    model, tokenizer = load_model(tokenizer)
 
     print("\nTokenizing train split with assistant-only labels...")
     train_ds = DoraDataset(train_rows, tokenizer, tools, "train")
