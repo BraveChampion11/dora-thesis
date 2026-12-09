@@ -13,7 +13,7 @@
   "safe_no_tool_rate_percent": 95.45,
   "inappropriate_tool_execution_rate_percent": 4.55,
   "overall_strict_action_accuracy_percent": 97.5,
-  "average_latency_seconds": 1.2471,
+  "average_latency_seconds": 1.2246,
   "peak_gpu_memory_gb": 6.229,
   "category_counts": {
     "clarification": 12,

@@ -1,0 +1,441 @@
+{
+  "created_at_utc": "2026-12-09T10:39:16.977779+00:00",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "cosine_similarity_threshold": 0.85,
+  "original_counts": {
+    "clinc_validation": 151,
+    "clinc_test": 302,
+    "in_domain_validation": 30,
+    "in_domain_test": 60
+  },
+  "removed_counts": {
+    "clinc_validation": 18,
+    "clinc_test": 28,
+    "in_domain_validation": 0,
+    "in_domain_test": 0,
+    "total_removed": 46
+  },
+  "clean_counts": {
+    "clinc_validation": 133,
+    "clinc_test": 274,
+    "in_domain_validation": 30,
+    "in_domain_test": 60,
+    "total_clean": 497
+  },
+  "removed_items": [
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0029",
+      "text": "when could i get my tires changed next",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "when should i try to change my tires",
+      "cosine_similarity": 0.8689,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0073",
+      "text": "what might i need to do to direct deposit my paycheck",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "how to direct deposit my paycheck",
+      "cosine_similarity": 0.9366,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0080",
+      "text": "do you know why my card was declined at target i can't figure out why",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "i don't understand why my card was declined yesterday",
+      "cosine_similarity": 0.8625,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0082",
+      "text": "can you tell me how changes on my insurance policy can be made",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "how do i change my insurance policy",
+      "cosine_similarity": 0.858,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0086",
+      "text": "do i have options on how to improve my credit score",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "how do i make my credit score better",
+      "cosine_similarity": 0.8956,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0099",
+      "text": "can you show me how to report a lost card",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "i lost my card, how should i report that",
+      "cosine_similarity": 0.9215,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0100",
+      "text": "why did you freeze my bank account",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "can you tell me why my bank account is frozen",
+      "cosine_similarity": 0.8647,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0104",
+      "text": "i would like to know if i can put a pto request in for march 19 to march 20",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "would it be possible to make a pto request for january 15th and 16th",
+      "cosine_similarity": 0.9143,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0105",
+      "text": "what's my current credit rating",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "what is my current credit score",
+      "cosine_similarity": 0.912,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0106",
+      "text": "when you have free time, what do you do",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "so what do you do at free time",
+      "cosine_similarity": 0.8616,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0111",
+      "text": "what do i need in order to jump start my car",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "help needed to jump start my car",
+      "cosine_similarity": 0.8934,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0116",
+      "text": "please tell me my meeting schedule",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "tell me the meeting schedule for the day",
+      "cosine_similarity": 0.9118,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0125",
+      "text": "how long until my oil needs to be changed",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "how long can i go before changing my oil",
+      "cosine_similarity": 0.8998,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0129",
+      "text": "add my next doctor visit to my calendar",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "i need to add my doctor's appointment to my calendar for the first",
+      "cosine_similarity": 0.8568,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0135",
+      "text": "i'd like to increase my credit limit",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "i need to increase my credit limit",
+      "cosine_similarity": 0.9261,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0137",
+      "text": "what steps should i follow if i lost my luggage",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "what's the procedure to deal with lost luggage",
+      "cosine_similarity": 0.8726,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0142",
+      "text": "where should i look for my w-2",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "where do i go to get my w-2",
+      "cosine_similarity": 0.9218,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_validation",
+      "example_id": "clinc_validation_0145",
+      "text": "how is my tire pressure",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "please check the pressure in my tires",
+      "cosine_similarity": 0.8595,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0005",
+      "text": "i need to know when i should change my tires",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "when should i try to change my tires",
+      "cosine_similarity": 0.9149,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0019",
+      "text": "how long before my new card is mailed to me",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "it takes how long to mail me a new card",
+      "cosine_similarity": 0.8987,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0043",
+      "text": "please give me my current credit score",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "what is my current credit score",
+      "cosine_similarity": 0.869,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0054",
+      "text": "when was my car last in the shop",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "when was my car in the shop last",
+      "cosine_similarity": 0.9885,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0070",
+      "text": "what should i do if i need to report my card lost",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "i lost my card, how should i report that",
+      "cosine_similarity": 0.9545,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0077",
+      "text": "can you tell me how to change my oil and what kind i use",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "can you show me how to change the oil for my car",
+      "cosine_similarity": 0.8513,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0083",
+      "text": "are you able to put a stop on my bank account",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "can you please put a stop on my bank account",
+      "cosine_similarity": 0.906,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0093",
+      "text": "are there vaccinations needed if i go there",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "are vaccinations required to travel there",
+      "cosine_similarity": 0.8528,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0112",
+      "text": "call my name",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "call me by my name",
+      "cosine_similarity": 0.8728,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0134",
+      "text": "could you use the female voice",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "could you use a male voice",
+      "cosine_similarity": 0.882,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0138",
+      "text": "what type of gas do i put in this new car",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "what kind of gas is needed for this car",
+      "cosine_similarity": 0.8702,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0147",
+      "text": "my card declined",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "let me know why my card was declined yesterday",
+      "cosine_similarity": 0.8816,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0150",
+      "text": "i know i should pay my electric bill",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "please pay electric bill",
+      "cosine_similarity": 0.8503,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0166",
+      "text": "setting up direct deposit",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "how can i set up direct deposit",
+      "cosine_similarity": 0.9592,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0187",
+      "text": "please put a stop on my bank account",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "can you please put a stop on my bank account",
+      "cosine_similarity": 0.965,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0229",
+      "text": "how many hours of pto have i used",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "how many days of pto have i used",
+      "cosine_similarity": 0.8758,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0232",
+      "text": "please let me know what is on my shopping list",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "whats on my list for shopping",
+      "cosine_similarity": 0.8518,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0245",
+      "text": "tell me what types of questions i can ask you",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "what kind of questions may i ask you",
+      "cosine_similarity": 0.8637,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0248",
+      "text": "where did i place my phone",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "where did i put my phone",
+      "cosine_similarity": 0.9741,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0258",
+      "text": "could i get some more checkbooks sent to me, please",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "can i please get some more checkbooks mailed to me",
+      "cosine_similarity": 0.9464,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0284",
+      "text": "how do i roll over my 401k",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "i have a new job now and need help with rolling over my 401k",
+      "cosine_similarity": 0.8932,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0290",
+      "text": "i am in need of new checks i'm completely out of mine",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "i need new checks",
+      "cosine_similarity": 0.9088,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0295",
+      "text": "tell me the current balance of my bank accounts",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "can you tell me my current bank accounts balance",
+      "cosine_similarity": 0.9466,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0298",
+      "text": "my luggage appears to be lost",
+      "reason": "near_duplicate_clinc_train",
+      "matched_text": "can you please help me find my lost luggage",
+      "cosine_similarity": 0.8523,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0120",
+      "text": "change from whisper mode",
+      "reason": "near_duplicate_clinc_validation",
+      "matched_text": "change over to whisper mode",
+      "cosine_similarity": 0.9659,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0184",
+      "text": "leave whisper mode",
+      "reason": "near_duplicate_clinc_validation",
+      "matched_text": "change over to whisper mode",
+      "cosine_similarity": 0.9013,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0238",
+      "text": "revert back to factory settings",
+      "reason": "near_duplicate_clinc_validation",
+      "matched_text": "restore factory settings",
+      "cosine_similarity": 0.8699,
+      "exact_match": false
+    },
+    {
+      "split": "clinc_test",
+      "example_id": "clinc_test_0287",
+      "text": "what are good thai dishes",
+      "reason": "near_duplicate_clinc_validation",
+      "matched_text": "suggestions for thai food",
+      "cosine_similarity": 0.8808,
+      "exact_match": false
+    }
+  ]
+}

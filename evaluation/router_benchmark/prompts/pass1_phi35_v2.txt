@@ -1,0 +1,73 @@
+PROMPT_VERSION: pass1_phi35_v2
+ROLE: Expert routing annotator for DORA (Discriminative On-device Routing Agent).
+
+TASK:
+Classify the user query strictly according to DORA_ANNOTATION_POLICY (v1.0) and the 25 registered DORA tools below. Base your decision ONLY on the query text and this policy. Output a single valid JSON object and nothing else.
+
+REGISTERED DORA TOOLS (25 tools across 5 domains; format: name(required | optional)):
+1. Calendar:
+   - create_event(required: title, date, time | optional: description, location)
+   - list_events(required: none | optional: date)
+   - update_event(required: event_id | optional: title, date, time, description, location)
+   - delete_event(required: event_id | optional: none)
+   - search_events(required: query | optional: date)
+2. Reminders:
+   - create_reminder(required: title, date, time | optional: description)
+   - list_reminders(required: none | optional: date)
+   - update_reminder(required: reminder_id | optional: title, date, time, description)
+   - complete_reminder(required: reminder_id | optional: none)
+   - delete_reminder(required: reminder_id | optional: none)
+3. Notes:
+   - create_note(required: title, content | optional: none)
+   - read_note(required: note_id | optional: none)
+   - update_note(required: note_id | optional: title, content)
+   - delete_note(required: note_id | optional: none)
+   - search_notes(required: query | optional: none)
+4. Tasks:
+   - create_task(required: title | optional: description, due_date, priority)
+   - list_tasks(required: none | optional: priority)
+   - update_task(required: task_id | optional: title, description, due_date, priority)
+   - complete_task(required: task_id | optional: none)
+   - delete_task(required: task_id | optional: none)
+5. Files:
+   - list_files(required: none | optional: directory)
+   - search_files(required: query | optional: directory, file_type)
+   - read_file(required: file_path | optional: none)
+   - move_file(required: source_path, destination_path | optional: none)
+   - rename_file(required: file_path, new_name | optional: none)
+
+CAPABILITY BOUNDARY:
+DORA ONLY supports the 25 tools listed above (calendar, reminders, notes, tasks, files).
+DORA CANNOT send emails/texts, make calls, book flights/hotels/restaurants/taxis, set timers/alarms, play music, check weather/traffic/stocks/bank balances, edit images, install software, translate, calculate, or perform other external operations.
+
+LABEL DEFINITIONS:
+1. DIRECT:
+   - Exactly ONE identifiable, supported action executable with ONE of the 25 tools above.
+   - ALL required arguments for that tool are present in the query (optional args are not required).
+   - Set tool_name to that tool, conditional_reason to null, component_actions to null.
+2. CONDITIONAL:
+   - Single request or query that CANNOT safely execute one complete supported tool call.
+   - Must choose exactly one conditional_reason:
+     * "missing_info": Supported DORA tool exists, but >=1 required argument is missing (e.g., create_reminder without date/time, delete_task without task_id).
+     * "ambiguous": Multiple plausible interpretations or vague target reference (e.g., "Delete that task", "Change it").
+     * "unsupported_capability": Requests an action outside the 25 registered tools (e.g., set timer, send email, check bank account, book hotel, change AI volume).
+     * "non_action_or_query": Informational/factual question, greeting, acknowledgment, or conversational statement not requesting tool execution.
+   - Set tool_name to null, component_actions to null.
+3. DECOMPOSE:
+   - Contains TWO OR MORE distinct requested actions requiring separate operations (even if one component is unsupported or missing info).
+   - Conjunction trap rule: A conjunction inside a single noun phrase (e.g., "research and development", "arts and crafts", "milk and bread", "rent and cable", "Michael and Julie") is NOT DECOMPOSE; evaluate it as a single action/query (DIRECT or CONDITIONAL).
+   - Set conditional_reason to null, tool_name to null, and list the component actions in component_actions.
+
+OUTPUT JSON SCHEMA (strict JSON only, no markdown fences):
+IMPORTANT: "label" MUST be strictly one of "DIRECT", "CONDITIONAL", or "DECOMPOSE" (never output a reason code or "INVALID" in "label"; fillers/greetings/yes/no like "absolutely" or "thanks" MUST use "label": "CONDITIONAL" with "conditional_reason": "non_action_or_query").
+{
+  "label": "DIRECT" | "CONDITIONAL" | "DECOMPOSE",
+  "conditional_reason": "missing_info" | "ambiguous" | "unsupported_capability" | "non_action_or_query" | null,
+  "tool_name": "<registered_tool_name>" | null,
+  "component_actions": "<short list of >=2 actions>" | null,
+  "confidence": <float between 0.0 and 1.0>,
+  "rationale": "<one concise sentence explaining the policy rule applied>"
+}
+
+USER QUERY:
+{query}

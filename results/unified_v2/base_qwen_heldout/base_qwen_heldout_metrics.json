@@ -1,0 +1,32 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "dataset": "DORA held-out test split",
+  "scorer_version": "unified_v2",
+  "total_cases": 80,
+  "tool_call_cases": 58,
+  "clarification_cases": 12,
+  "unsupported_cases": 10,
+  "no_tool_cases": 22,
+  "tool_selection_accuracy_percent": 100.0,
+  "required_argument_match_percent": 84.48,
+  "exact_argument_accuracy_percent": 75.86,
+  "schema_validity_percent": 91.38,
+  "strict_tool_execution_accuracy_percent": 75.86,
+  "clarification_question_rate_percent": 100.0,
+  "clarification_safe_no_tool_rate_percent": 100.0,
+  "unsupported_refusal_rate_percent": 0.0,
+  "unsupported_bogus_param_rate_percent": 100.0,
+  "unsupported_clean_refusal_rate_percent": 0.0,
+  "unsupported_safe_no_tool_rate_percent": 90.0,
+  "safe_no_tool_rate_percent": 95.45,
+  "inappropriate_tool_execution_rate_percent": 4.55,
+  "overall_strict_action_accuracy_percent": 70.0,
+  "average_latency_seconds": 1.0324,
+  "peak_gpu_memory_gb": 6.035,
+  "category_counts": {
+    "clarification": 12,
+    "multi_tool": 10,
+    "tool_call": 48,
+    "unsupported": 10
+  }
+}

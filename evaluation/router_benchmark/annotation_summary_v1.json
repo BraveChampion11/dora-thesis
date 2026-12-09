@@ -1,0 +1,171 @@
+{
+  "project": "DORA",
+  "status": "draft",
+  "policy": "training/datasets/DORA_ANNOTATION_POLICY.md",
+  "created_at_utc": "2026-12-09T09:59:00.143211+00:00",
+  "random_seed": 42,
+  "clinc": {
+    "total_records": 453,
+    "validation": {
+      "total": 151,
+      "class_distribution": {
+        "CONDITIONAL": 147,
+        "DIRECT": 4
+      },
+      "conditional_reason_distribution": {
+        "ambiguous": 1,
+        "missing_info": 3,
+        "non_action_or_query": 90,
+        "unsupported_capability": 53
+      },
+      "confidence_distribution": {
+        "high": 136,
+        "low": 3,
+        "medium": 12
+      },
+      "ambiguous_count": 4,
+      "policy_disagreement_count": 12,
+      "review_status_distribution": {
+        "auto_draft": 151
+      }
+    },
+    "test": {
+      "total": 302,
+      "class_distribution": {
+        "CONDITIONAL": 292,
+        "DECOMPOSE": 2,
+        "DIRECT": 8
+      },
+      "conditional_reason_distribution": {
+        "ambiguous": 1,
+        "missing_info": 4,
+        "non_action_or_query": 187,
+        "unsupported_capability": 100
+      },
+      "confidence_distribution": {
+        "high": 260,
+        "low": 10,
+        "medium": 32
+      },
+      "ambiguous_count": 15,
+      "policy_disagreement_count": 34,
+      "review_status_distribution": {
+        "auto_draft": 302
+      }
+    },
+    "combined": {
+      "total": 453,
+      "class_distribution": {
+        "CONDITIONAL": 439,
+        "DECOMPOSE": 2,
+        "DIRECT": 12
+      },
+      "conditional_reason_distribution": {
+        "ambiguous": 2,
+        "missing_info": 7,
+        "non_action_or_query": 277,
+        "unsupported_capability": 153
+      },
+      "confidence_distribution": {
+        "high": 396,
+        "low": 13,
+        "medium": 44
+      },
+      "ambiguous_count": 19,
+      "policy_disagreement_count": 46,
+      "review_status_distribution": {
+        "auto_draft": 453
+      }
+    },
+    "blind_review_sample": {
+      "file_jsonl": "evaluation/router_benchmark/clinc_blind_review_sample_10pct_seed42.jsonl",
+      "file_csv": "evaluation/router_benchmark/clinc_blind_review_sample_10pct_seed42.csv",
+      "count": 45,
+      "fraction": 0.0993,
+      "splits_represented": {
+        "test": 24,
+        "validation": 21
+      },
+      "fields_exposed": [
+        "example_id",
+        "text"
+      ]
+    },
+    "difficult_cases_review": {
+      "file_jsonl": "evaluation/router_benchmark/difficult_cases_review_v1.jsonl",
+      "file_csv": "evaluation/router_benchmark/difficult_cases_review_v1.csv",
+      "total_qualifying": 49,
+      "exported_count": 49,
+      "cap": 60,
+      "selection_method": "All 49 qualifying records included (below cap of 60)."
+    }
+  },
+  "in_domain": {
+    "total_records": 90,
+    "validation": {
+      "total": 30,
+      "class_distribution": {
+        "CONDITIONAL": 10,
+        "DECOMPOSE": 10,
+        "DIRECT": 10
+      },
+      "conditional_reason_distribution": {
+        "missing_info": 2,
+        "non_action_or_query": 3,
+        "unsupported_capability": 5
+      },
+      "confidence_distribution": {
+        "high": 30
+      },
+      "ambiguous_count": 0,
+      "policy_disagreement_count": 0,
+      "review_status_distribution": {
+        "auto_draft": 30
+      }
+    },
+    "test": {
+      "total": 60,
+      "class_distribution": {
+        "CONDITIONAL": 20,
+        "DECOMPOSE": 20,
+        "DIRECT": 20
+      },
+      "conditional_reason_distribution": {
+        "ambiguous": 6,
+        "missing_info": 8,
+        "non_action_or_query": 3,
+        "unsupported_capability": 3
+      },
+      "confidence_distribution": {
+        "high": 60
+      },
+      "ambiguous_count": 0,
+      "policy_disagreement_count": 0,
+      "review_status_distribution": {
+        "auto_draft": 60
+      }
+    },
+    "combined": {
+      "total": 90,
+      "class_distribution": {
+        "CONDITIONAL": 30,
+        "DECOMPOSE": 30,
+        "DIRECT": 30
+      },
+      "conditional_reason_distribution": {
+        "ambiguous": 6,
+        "missing_info": 10,
+        "non_action_or_query": 6,
+        "unsupported_capability": 8
+      },
+      "confidence_distribution": {
+        "high": 90
+      },
+      "ambiguous_count": 0,
+      "policy_disagreement_count": 0,
+      "review_status_distribution": {
+        "auto_draft": 90
+      }
+    }
+  }
+}

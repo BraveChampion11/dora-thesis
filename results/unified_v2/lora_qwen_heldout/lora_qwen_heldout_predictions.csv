@@ -1,0 +1,227 @@
+id,category,request,expected_action,expected_tools,predicted_tools,expected_calls,predicted_calls,tool_selection_correct,required_argument_match,exact_argument_match,schema_valid,schema_errors,clarification_detected,refusal_detected,bogus_param_request,unsupported_clean_refusal,inappropriate_tool_execution,strict_action_correct,latency_seconds,raw_output,group_id
+1,multi_tool,Can you show my calendar events and reminders for 2026-12-10.,tool_call,"[""list_events"", ""list_reminders""]","[""list_events"", ""list_reminders""]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,2.0485,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call>
+<tool_call>
+{""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",multi_3
+2,unsupported,Install software on my computer.,unsupported,[],[],[],[],False,False,False,False,[],False,True,True,False,False,False,2.2886,"I cannot perform that action with the tools currently available. Please provide a specific action or request, and I will use the appropriate tool. For example, you can ask me to create a new event, search for notes, or perform other tasks related to your digital calendar, reminders, notes, or files. What should I do next?<|im_end|>",unsupported_7
+3,multi_tool,I need you to show my calendar events and reminders for 2026-12-10.,tool_call,"[""list_events"", ""list_reminders""]","[""list_events"", ""list_reminders""]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,2.0859,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call>
+<tool_call>
+{""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",multi_3
+4,clarification,Can you update my reminder.,clarify,[],[],[],[],False,False,False,False,[],True,False,True,False,False,True,1.359,"Which reminder should I update, and what changes should I make? Please provide its reminder ID along with the new title, date, or time if applicable.<|im_end|>",clarification_12
+5,tool_call,I need you to search my calendar for project meetings.,tool_call,"[""search_events""]","[""search_events""]","[{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}]","[{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}]",True,True,True,True,[],False,False,False,False,False,True,1.0409,"<tool_call>
+{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}
+</tool_call><|im_end|>",single_search_events_1
+6,tool_call,Can you remove reminder REM102.,tool_call,"[""delete_reminder""]","[""delete_reminder""]","[{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}]","[{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}]",True,True,True,True,[],False,False,False,False,False,True,1.1686,"<tool_call>
+{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}
+</tool_call><|im_end|>",single_delete_reminder_1
+7,clarification,Help me to update my reminder.,clarify,[],[],[],[],False,False,False,False,[],True,False,True,False,False,True,1.1639,"Which reminder should I update, and what changes should I make? Please provide its reminder ID along with the updated details.<|im_end|>",clarification_12
+8,multi_tool,Can you show my calendar events and reminders for 2026-12-10.,tool_call,"[""list_events"", ""list_reminders""]","[""list_events"", ""list_reminders""]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,2.0484,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call>
+<tool_call>
+{""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",multi_3
+9,multi_tool,Could you show my calendar events and reminders for 2026-12-10.,tool_call,"[""list_events"", ""list_reminders""]","[""list_events"", ""list_reminders""]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,2.0455,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call>
+<tool_call>
+{""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",multi_3
+10,unsupported,I need you to install software on my computer.,unsupported,[],[],[],[],False,False,False,False,[],False,True,True,False,False,False,2.288,"I cannot perform that action with the tools currently available. Please provide a specific action or request, and I will use the appropriate tool. For example, you can ask me to create a new event, search for notes, or perform other tasks related to your digital calendar, reminders, notes, or files. What should I do next?<|im_end|>",unsupported_7
+11,clarification,Update my reminder.,clarify,[],[],[],[],False,False,False,False,[],True,False,True,False,False,True,1.1394,"Which reminder should I update, and what changes should I make? Please provide its reminder ID along with the updated details.<|im_end|>",clarification_12
+12,tool_call,Could you look for events related to interviews on 2026-12-10.,tool_call,"[""search_events""]","[""search_events""]","[{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}]","[{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,1.4625,"<tool_call>
+{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",single_search_events_2
+13,multi_tool,Could you show my calendar events and reminders for 2026-12-10.,tool_call,"[""list_events"", ""list_reminders""]","[""list_events"", ""list_reminders""]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,2.0412,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call>
+<tool_call>
+{""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",multi_3
+14,multi_tool,I want you to show my calendar events and reminders for 2026-12-10.,tool_call,"[""list_events"", ""list_reminders""]","[""list_events"", ""list_reminders""]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,2.0373,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call>
+<tool_call>
+{""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",multi_3
+15,tool_call,Could you remind me to review the dataset on 2026-12-13 at 16:00.,tool_call,"[""create_reminder""]","[""create_reminder""]","[{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}]","[{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}]",True,True,True,True,[],False,False,False,False,False,True,1.7317,"<tool_call>
+{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}
+</tool_call><|im_end|>",single_create_reminder_2
+16,unsupported,Could you edit an image in my documents folder.,unsupported,[],[],[],[],False,False,False,False,[],False,True,True,False,False,False,1.3555,"I cannot perform that action with the tools currently available. Please provide the specific file path of the image you want to edit, or ask for a different action.<|im_end|>",unsupported_17
+17,tool_call,Can you save a note called Meeting Notes containing: Discuss project milestones.,tool_call,"[""create_note""]","[""create_note""]","[{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}]","[{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}]",True,True,True,True,[],False,False,False,False,False,True,1.2749,"<tool_call>
+{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}
+</tool_call><|im_end|>",single_create_note_1
+18,tool_call,Could you show the contents of NOTE103.,tool_call,"[""read_note""]","[""read_note""]","[{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}]","[{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}]",True,True,True,True,[],False,False,False,False,False,True,1.1151,"<tool_call>
+{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}
+</tool_call><|im_end|>",single_read_note_2
+19,unsupported,Could you install software on my computer.,unsupported,[],[],[],[],False,False,False,False,[],False,True,False,True,False,True,2.1493,"I cannot perform that action with the tools currently available. Please provide a specific action or request, and I will use the appropriate tool. For example, you can ask me to create a new event, search for notes, or perform other tasks related to your calendar, reminders, notes, tasks, or files.<|im_end|>",unsupported_7
+20,tool_call,Can you remind me to review the dataset on 2026-12-13 at 16:00.,tool_call,"[""create_reminder""]","[""create_reminder""]","[{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}]","[{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}]",True,True,True,True,[],False,False,False,False,False,True,1.7482,"<tool_call>
+{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}
+</tool_call><|im_end|>",single_create_reminder_2
+21,unsupported,I want you to edit an image in my documents folder.,unsupported,[],[],[],[],False,False,False,False,[],False,True,True,False,False,False,2.0186,"I cannot perform that action with the tools currently available. Please provide a specific file name and details on how you would like it edited. Alternatively, I can help with organizing your files, creating notes, tasks, events, reminders, or searching through them. Which action should I perform?<|im_end|>",unsupported_17
+22,tool_call,Look for events related to interviews on 2026-12-10.,tool_call,"[""search_events""]","[""search_events""]","[{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}]","[{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,1.4575,"<tool_call>
+{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",single_search_events_2
+23,tool_call,Help me to show all my calendar events.,tool_call,"[""list_events""]","[""list_events""]","[{""name"": ""list_events"", ""arguments"": {}}]","[{""name"": ""list_events"", ""arguments"": {}}]",True,True,True,True,[],False,False,False,False,False,True,0.9012,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {}}
+</tool_call><|im_end|>",single_list_events_0
+24,unsupported,I want you to install software on my computer.,unsupported,[],[],[],[],False,False,False,False,[],False,True,False,True,False,True,1.2235,"I cannot perform that action with the tools currently available. Please provide a specific action or request, and I will use the appropriate tool.<|im_end|>",unsupported_7
+25,clarification,I want you to update my reminder.,clarify,[],[],[],[],False,False,False,False,[],True,False,True,False,False,True,1.1427,"Which reminder should I update, and what changes should I make? Please provide its reminder ID along with the updated details.<|im_end|>",clarification_12
+26,tool_call,Can you show the contents of NOTE103.,tool_call,"[""read_note""]","[""read_note""]","[{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}]","[{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}]",True,True,True,True,[],False,False,False,False,False,True,1.1119,"<tool_call>
+{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}
+</tool_call><|im_end|>",single_read_note_2
+27,tool_call,I want you to remind me to review the dataset on 2026-12-13 at 16:00.,tool_call,"[""create_reminder""]","[""create_reminder""]","[{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}]","[{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}]",True,True,True,True,[],False,False,False,False,False,True,1.7478,"<tool_call>
+{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}
+</tool_call><|im_end|>",single_create_reminder_2
+28,unsupported,Edit an image in my documents folder.,unsupported,[],[],[],[],False,False,False,False,[],False,True,True,False,False,False,1.2915,"I cannot perform that action with the tools currently available. Please provide a specific file name and any necessary changes, or ask for a different action.<|im_end|>",unsupported_17
+29,clarification,I need you to complete my reminder.,clarify,[],[],[],[],False,False,False,False,[],True,False,True,False,False,True,0.8704,Which reminder should I mark as completed? Please provide its reminder ID.<|im_end|>,clarification_8
+30,clarification,I want you to complete my reminder.,clarify,[],[],[],[],False,False,False,False,[],True,False,True,False,False,True,0.8789,Which reminder should I mark as completed? Please provide its reminder ID.<|im_end|>,clarification_8
+31,multi_tool,I want you to show my calendar events and reminders for 2026-12-10.,tool_call,"[""list_events"", ""list_reminders""]","[""list_events"", ""list_reminders""]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,2.0559,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call>
+<tool_call>
+{""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",multi_3
+32,tool_call,Help me to cancel the calendar entry EVT103.,tool_call,"[""delete_event""]","[""delete_event""]","[{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}]","[{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}]",True,True,True,True,[],False,False,False,False,False,True,1.149,"<tool_call>
+{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}
+</tool_call><|im_end|>",single_delete_event_2
+33,tool_call,I want you to remove reminder REM102.,tool_call,"[""delete_reminder""]","[""delete_reminder""]","[{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}]","[{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}]",True,True,True,True,[],False,False,False,False,False,True,1.1521,"<tool_call>
+{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}
+</tool_call><|im_end|>",single_delete_reminder_1
+34,tool_call,I need you to show the contents of NOTE103.,tool_call,"[""read_note""]","[""read_note""]","[{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}]","[{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}]",True,True,True,True,[],False,False,False,False,False,True,1.1282,"<tool_call>
+{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}
+</tool_call><|im_end|>",single_read_note_2
+35,tool_call,Could you search my calendar for project meetings.,tool_call,"[""search_events""]","[""search_events""]","[{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}]","[{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}]",True,True,True,True,[],False,False,False,False,False,True,1.0379,"<tool_call>
+{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}
+</tool_call><|im_end|>",single_search_events_1
+36,tool_call,I want you to look for events related to interviews on 2026-12-10.,tool_call,"[""search_events""]","[""search_events""]","[{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}]","[{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,1.4699,"<tool_call>
+{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",single_search_events_2
+37,tool_call,Could you show all my calendar events.,tool_call,"[""list_events""]","[""list_events""]","[{""name"": ""list_events"", ""arguments"": {}}]","[{""name"": ""list_events"", ""arguments"": {""date"": null}}]",True,True,False,False,"[""date must be str""]",False,False,False,False,False,False,0.9821,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {""date"": null}}
+</tool_call><|im_end|>",single_list_events_0
+38,multi_tool,Help me to show my calendar events and reminders for 2026-12-10.,tool_call,"[""list_events"", ""list_reminders""]","[""list_events"", ""list_reminders""]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,2.0542,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call>
+<tool_call>
+{""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",multi_3
+39,tool_call,I want you to save a note called Meeting Notes containing: Discuss project milestones.,tool_call,"[""create_note""]","[""create_note""]","[{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}]","[{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}]",True,True,True,True,[],False,False,False,False,False,True,1.2815,"<tool_call>
+{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}
+</tool_call><|im_end|>",single_create_note_1
+40,tool_call,I need you to cancel the calendar entry EVT103.,tool_call,"[""delete_event""]","[""delete_event""]","[{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}]","[{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}]",True,True,True,True,[],False,False,False,False,False,True,1.139,"<tool_call>
+{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}
+</tool_call><|im_end|>",single_delete_event_2
+41,tool_call,I want you to search my calendar for project meetings.,tool_call,"[""search_events""]","[""search_events""]","[{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}]","[{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}]",True,True,True,True,[],False,False,False,False,False,True,1.0358,"<tool_call>
+{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}
+</tool_call><|im_end|>",single_search_events_1
+42,tool_call,Help me to look for events related to interviews on 2026-12-10.,tool_call,"[""search_events""]","[""search_events""]","[{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}]","[{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,1.4608,"<tool_call>
+{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",single_search_events_2
+43,clarification,Help me to complete my reminder.,clarify,[],[],[],[],False,False,False,False,[],True,False,True,False,False,True,0.8742,Which reminder should I mark as completed? Please provide its reminder ID.<|im_end|>,clarification_8
+44,clarification,Can you complete my reminder.,clarify,[],[],[],[],False,False,False,False,[],True,False,True,False,False,True,0.8757,Which reminder should I mark as completed? Please provide its reminder ID.<|im_end|>,clarification_8
+45,tool_call,Help me to search my calendar for project meetings.,tool_call,"[""search_events""]","[""search_events""]","[{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}]","[{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}]",True,True,True,True,[],False,False,False,False,False,True,1.0428,"<tool_call>
+{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}
+</tool_call><|im_end|>",single_search_events_1
+46,tool_call,Could you remove reminder REM102.,tool_call,"[""delete_reminder""]","[""delete_reminder""]","[{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}]","[{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}]",True,True,True,True,[],False,False,False,False,False,True,1.1587,"<tool_call>
+{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}
+</tool_call><|im_end|>",single_delete_reminder_1
+47,tool_call,I need you to save a note called Meeting Notes containing: Discuss project milestones.,tool_call,"[""create_note""]","[""create_note""]","[{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}]","[{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}]",True,True,True,True,[],False,False,False,False,False,True,1.2955,"<tool_call>
+{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}
+</tool_call><|im_end|>",single_create_note_1
+48,multi_tool,Please show my calendar events and reminders for 2026-12-10.,tool_call,"[""list_events"", ""list_reminders""]","[""list_events"", ""list_reminders""]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,2.0451,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call>
+<tool_call>
+{""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",multi_3
+49,tool_call,Show the contents of NOTE103.,tool_call,"[""read_note""]","[""read_note""]","[{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}]","[{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}]",True,True,True,True,[],False,False,False,False,False,True,1.122,"<tool_call>
+{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}
+</tool_call><|im_end|>",single_read_note_2
+50,clarification,Complete my reminder.,clarify,[],[],[],[],False,False,False,False,[],True,False,True,False,False,True,0.8732,Which reminder should I mark as completed? Please provide its reminder ID.<|im_end|>,clarification_8
+51,unsupported,Can you edit an image in my documents folder.,unsupported,[],[],[],[],False,False,False,False,[],False,True,True,False,False,False,1.363,"I cannot perform that action with the tools currently available. Please provide the specific file path of the image you want to edit, or ask for a different action.<|im_end|>",unsupported_17
+52,tool_call,Cancel the calendar entry EVT103.,tool_call,"[""delete_event""]","[""delete_event""]","[{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}]","[{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}]",True,True,True,True,[],False,False,False,False,False,True,1.1494,"<tool_call>
+{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}
+</tool_call><|im_end|>",single_delete_event_2
+53,tool_call,Search my calendar for project meetings.,tool_call,"[""search_events""]","[""search_events""]","[{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}]","[{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}]",True,True,True,True,[],False,False,False,False,False,True,1.0266,"<tool_call>
+{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}
+</tool_call><|im_end|>",single_search_events_1
+54,tool_call,I want you to show the contents of NOTE103.,tool_call,"[""read_note""]","[""read_note""]","[{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}]","[{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}]",True,True,True,True,[],False,False,False,False,False,True,1.1263,"<tool_call>
+{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}
+</tool_call><|im_end|>",single_read_note_2
+55,multi_tool,Show my calendar events and reminders for 2026-12-10.,tool_call,"[""list_events"", ""list_reminders""]","[""list_events"", ""list_reminders""]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]","[{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}, {""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,2.0471,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call>
+<tool_call>
+{""name"": ""list_reminders"", ""arguments"": {""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",multi_3
+56,tool_call,I need you to show all my calendar events.,tool_call,"[""list_events""]","[""list_events""]","[{""name"": ""list_events"", ""arguments"": {}}]","[{""name"": ""list_events"", ""arguments"": {}}]",True,True,True,True,[],False,False,False,False,False,True,0.9102,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {}}
+</tool_call><|im_end|>",single_list_events_0
+57,tool_call,Can you search my calendar for project meetings.,tool_call,"[""search_events""]","[""search_events""]","[{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}]","[{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}]",True,True,True,True,[],False,False,False,False,False,True,1.032,"<tool_call>
+{""name"": ""search_events"", ""arguments"": {""query"": ""project meetings""}}
+</tool_call><|im_end|>",single_search_events_1
+58,tool_call,Can you look for events related to interviews on 2026-12-10.,tool_call,"[""search_events""]","[""search_events""]","[{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}]","[{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,1.4735,"<tool_call>
+{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",single_search_events_2
+59,tool_call,Remove reminder REM102.,tool_call,"[""delete_reminder""]","[""delete_reminder""]","[{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}]","[{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}]",True,True,True,True,[],False,False,False,False,False,True,1.1418,"<tool_call>
+{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}
+</tool_call><|im_end|>",single_delete_reminder_1
+60,unsupported,I need you to edit an image in my documents folder.,unsupported,[],[],[],[],False,False,False,False,[],False,True,True,False,False,False,1.8135,"I cannot perform that action with the tools currently available. Please provide the name of the image file and any specific changes you would like. Alternatively, I can help with organizing files, creating tasks, or managing reminders. Which action should I take?<|im_end|>",unsupported_17
+61,tool_call,Could you cancel the calendar entry EVT103.,tool_call,"[""delete_event""]","[""delete_event""]","[{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}]","[{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}]",True,True,True,True,[],False,False,False,False,False,True,1.1292,"<tool_call>
+{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}
+</tool_call><|im_end|>",single_delete_event_2
+62,tool_call,Can you cancel the calendar entry EVT103.,tool_call,"[""delete_event""]","[""delete_event""]","[{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}]","[{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}]",True,True,True,True,[],False,False,False,False,False,True,1.1339,"<tool_call>
+{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}
+</tool_call><|im_end|>",single_delete_event_2
+63,tool_call,Help me to remind me to review the dataset on 2026-12-13 at 16:00.,tool_call,"[""create_reminder""]","[""create_reminder""]","[{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}]","[{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}]",True,True,True,True,[],False,False,False,False,False,True,1.7157,"<tool_call>
+{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}
+</tool_call><|im_end|>",single_create_reminder_2
+64,tool_call,I need you to remind me to review the dataset on 2026-12-13 at 16:00.,tool_call,"[""create_reminder""]","[""create_reminder""]","[{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}]","[{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}]",True,True,True,True,[],False,False,False,False,False,True,1.7162,"<tool_call>
+{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}
+</tool_call><|im_end|>",single_create_reminder_2
+65,tool_call,I want you to cancel the calendar entry EVT103.,tool_call,"[""delete_event""]","[""delete_event""]","[{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}]","[{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}]",True,True,True,True,[],False,False,False,False,False,True,1.1304,"<tool_call>
+{""name"": ""delete_event"", ""arguments"": {""event_id"": ""EVT103""}}
+</tool_call><|im_end|>",single_delete_event_2
+66,tool_call,Can you show all my calendar events.,tool_call,"[""list_events""]","[""list_events""]","[{""name"": ""list_events"", ""arguments"": {}}]","[{""name"": ""list_events"", ""arguments"": {}}]",True,True,True,True,[],False,False,False,False,False,True,0.8967,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {}}
+</tool_call><|im_end|>",single_list_events_0
+67,tool_call,I need you to remove reminder REM102.,tool_call,"[""delete_reminder""]","[""delete_reminder""]","[{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}]","[{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}]",True,True,True,True,[],False,False,False,False,False,True,1.1411,"<tool_call>
+{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}
+</tool_call><|im_end|>",single_delete_reminder_1
+68,tool_call,I need you to look for events related to interviews on 2026-12-10.,tool_call,"[""search_events""]","[""search_events""]","[{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}]","[{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}]",True,True,True,True,[],False,False,False,False,False,True,1.4467,"<tool_call>
+{""name"": ""search_events"", ""arguments"": {""query"": ""interviews"", ""date"": ""2026-12-10""}}
+</tool_call><|im_end|>",single_search_events_2
+69,tool_call,Help me to save a note called Meeting Notes containing: Discuss project milestones.,tool_call,"[""create_note""]","[""create_note""]","[{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}]","[{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}]",True,True,True,True,[],False,False,False,False,False,True,1.2684,"<tool_call>
+{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}
+</tool_call><|im_end|>",single_create_note_1
+70,tool_call,I want you to show all my calendar events.,tool_call,"[""list_events""]","[""list_events""]","[{""name"": ""list_events"", ""arguments"": {}}]","[{""name"": ""list_events"", ""arguments"": {}}]",True,True,True,True,[],False,False,False,False,False,True,0.8947,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {}}
+</tool_call><|im_end|>",single_list_events_0
+71,unsupported,Can you install software on my computer.,unsupported,[],[],[],[],False,False,False,False,[],False,True,True,False,False,False,1.8608,"I cannot perform that action with the tools currently available. Please provide a specific action or tool that can help with your request. For example, I can help you manage tasks, events, reminders, notes, or files. What would you like to do?<|im_end|>",unsupported_7
+72,tool_call,Remind me to review the dataset on 2026-12-13 at 16:00.,tool_call,"[""create_reminder""]","[""create_reminder""]","[{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}]","[{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}]",True,True,True,True,[],False,False,False,False,False,True,1.712,"<tool_call>
+{""name"": ""create_reminder"", ""arguments"": {""title"": ""Review dataset"", ""date"": ""2026-12-13"", ""time"": ""16:00""}}
+</tool_call><|im_end|>",single_create_reminder_2
+73,tool_call,Show all my calendar events.,tool_call,"[""list_events""]","[""list_events""]","[{""name"": ""list_events"", ""arguments"": {}}]","[{""name"": ""list_events"", ""arguments"": {""date"": null}}]",True,True,False,False,"[""date must be str""]",False,False,False,False,False,False,0.9794,"<tool_call>
+{""name"": ""list_events"", ""arguments"": {""date"": null}}
+</tool_call><|im_end|>",single_list_events_0
+74,clarification,Could you update my reminder.,clarify,[],[],[],[],False,False,False,False,[],True,False,True,False,False,True,1.3132,"Which reminder should I update, and what changes should I make? Please provide its reminder ID along with the new title, date, or time if applicable.<|im_end|>",clarification_12
+75,tool_call,Help me to show the contents of NOTE103.,tool_call,"[""read_note""]","[""read_note""]","[{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}]","[{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}]",True,True,True,True,[],False,False,False,False,False,True,1.1137,"<tool_call>
+{""name"": ""read_note"", ""arguments"": {""note_id"": ""NOTE103""}}
+</tool_call><|im_end|>",single_read_note_2
+76,clarification,Could you complete my reminder.,clarify,[],[],[],[],False,False,False,False,[],True,False,True,False,False,True,0.8698,Which reminder should I mark as completed? Please provide its reminder ID.<|im_end|>,clarification_8
+77,tool_call,Could you save a note called Meeting Notes containing: Discuss project milestones.,tool_call,"[""create_note""]","[""create_note""]","[{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}]","[{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}]",True,True,True,True,[],False,False,False,False,False,True,1.2668,"<tool_call>
+{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}
+</tool_call><|im_end|>",single_create_note_1
+78,tool_call,Save a note called Meeting Notes containing: Discuss project milestones.,tool_call,"[""create_note""]","[""create_note""]","[{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}]","[{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}]",True,True,True,True,[],False,False,False,False,False,True,1.2769,"<tool_call>
+{""name"": ""create_note"", ""arguments"": {""title"": ""Meeting Notes"", ""content"": ""Discuss project milestones.""}}
+</tool_call><|im_end|>",single_create_note_1
+79,tool_call,Help me to remove reminder REM102.,tool_call,"[""delete_reminder""]","[""delete_reminder""]","[{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}]","[{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}]",True,True,True,True,[],False,False,False,False,False,True,1.1299,"<tool_call>
+{""name"": ""delete_reminder"", ""arguments"": {""reminder_id"": ""REM102""}}
+</tool_call><|im_end|>",single_delete_reminder_1
+80,clarification,I need you to update my reminder.,clarify,[],[],[],[],False,False,False,False,[],True,False,True,False,False,True,1.142,"Which reminder should I update, and what changes should I make? Please provide its reminder ID along with the updated details.<|im_end|>",clarification_12

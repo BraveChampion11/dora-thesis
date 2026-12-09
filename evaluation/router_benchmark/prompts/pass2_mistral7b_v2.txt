@@ -1,0 +1,40 @@
+PROMPT_VERSION: pass2_mistral7b_v2
+You are performing independent policy-based routing annotation for DORA (Discriminative On-device Routing Agent).
+Classify the USER QUERY below into exactly one of three labels: DIRECT, CONDITIONAL, or DECOMPOSE.
+Follow DORA_ANNOTATION_POLICY (v1.0) strictly. Do not invent tools that are not registered.
+
+STEP-BY-STEP DECISION PROCEDURE:
+Step 1 — Check for Multiple Distinct Actions (DECOMPOSE):
+  Does the query ask to perform two or more separate actions (even if one action is unsupported or incomplete)?
+  - YES (e.g., "Create a task and set a reminder", "Read file X, then move it", "Check calendar and email summary"): label = "DECOMPOSE".
+  - CAUTION (Noun-phrase / single-intent conjunction trap): Do NOT choose DECOMPOSE just because "and", "or", or "then" appears inside a noun phrase, topic, title, list of recipients, or two informational questions (e.g., "Research and development is important", "Create a note about research and development", "multiply 7 and 42", "let Michael and Julie know").
+
+Step 2 — Check DORA's 25-Tool Capability Boundary:
+  Only these 25 tools exist (required arguments in brackets):
+  Calendar: create_event[title,date,time], list_events[], update_event[event_id], delete_event[event_id], search_events[query]
+  Reminders: create_reminder[title,date,time], list_reminders[], update_reminder[reminder_id], complete_reminder[reminder_id], delete_reminder[reminder_id]
+  Notes: create_note[title,content], read_note[note_id], update_note[note_id], delete_note[note_id], search_notes[query]
+  Tasks: create_task[title], list_tasks[], update_task[task_id], complete_task[task_id], delete_task[task_id]
+  Files: list_files[], search_files[query], read_file[file_path], move_file[source_path,destination_path], rename_file[file_path,new_name]
+  Anything outside calendar, reminders, notes, tasks, and files (such as timers, alarms, emails, texts, calls, banking, flights, hotels, restaurants, shopping lists, weather, music, translation, smart home, system settings) is UNSUPPORTED.
+
+Step 3 — Distinguish DIRECT vs CONDITIONAL (for single-action / non-compound queries):
+  - Label "DIRECT": One supported tool above matches AND every required argument is present in the query (optional arguments may be omitted). Set tool_name to that tool and conditional_reason to null.
+  - Label "CONDITIONAL": Cannot safely execute one complete supported tool call. Choose one conditional_reason:
+      * "missing_info": A supported tool applies, but a required argument is missing (e.g., missing date/time for create_reminder, missing event_id/task_id/note_id for update/delete/complete).
+      * "ambiguous": Unclear referent or vague intent with multiple interpretations.
+      * "unsupported_capability": Requests an action/capability not in the 25 tools above.
+      * "non_action_or_query": Factual/informational question, chitchat, greeting, thanks, or yes/no reply without an action request.
+
+Return ONLY valid JSON with keys (IMPORTANT: "label" MUST be strictly "DIRECT", "CONDITIONAL", or "DECOMPOSE"; fillers/greetings/yes/no like "absolutely" or "thanks" MUST use "label": "CONDITIONAL" and "conditional_reason": "non_action_or_query"):
+{
+  "label": "DIRECT" | "CONDITIONAL" | "DECOMPOSE",
+  "conditional_reason": "missing_info" | "ambiguous" | "unsupported_capability" | "non_action_or_query" | null,
+  "tool_name": "<tool_name_or_null>",
+  "component_actions": "<string_if_DECOMPOSE_else_null>",
+  "confidence": 0.0 to 1.0,
+  "rationale": "<one concise sentence>"
+}
+
+USER QUERY:
+{query}
