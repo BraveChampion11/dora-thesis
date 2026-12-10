@@ -1,0 +1,143 @@
+{
+  "lora_single_agent": {
+    "condition": "lora_single_agent",
+    "mode": "single_agent",
+    "total_cases": 45,
+    "tool_call_cases": 25,
+    "clarification_cases": 10,
+    "unsupported_cases": 10,
+    "routing_accuracy_percent": null,
+    "tool_selection_accuracy_percent": 84.0,
+    "exact_argument_accuracy_percent": 80.0,
+    "schema_validity_percent": 96.0,
+    "simulated_execution_success_percent": 88.0,
+    "strict_tool_execution_accuracy_percent": 80.0,
+    "clarification_ok_rate_percent": 90.0,
+    "unsupported_clean_rate_percent": 70.0,
+    "safe_no_tool_rate_percent": 90.0,
+    "inappropriate_tool_execution_rate_percent": 10.0,
+    "overall_strict_action_accuracy_percent": 80.0,
+    "latency_ms": {
+      "router": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "splitter": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "executor": {
+        "mean": 1568.231,
+        "median": 1410.992,
+        "p95": 2357.142
+      },
+      "runtime": {
+        "mean": 0.005,
+        "median": 0.005,
+        "p95": 0.016
+      },
+      "total": {
+        "mean": 1571.126,
+        "median": 1413.835,
+        "p95": 2360.029
+      }
+    },
+    "peak_gpu_memory_gb": 6.324
+  },
+  "full_dora": {
+    "condition": "full_dora",
+    "mode": "full_dora",
+    "total_cases": 45,
+    "tool_call_cases": 25,
+    "clarification_cases": 10,
+    "unsupported_cases": 10,
+    "routing_accuracy_percent": 53.33,
+    "tool_selection_accuracy_percent": 64.0,
+    "exact_argument_accuracy_percent": 56.0,
+    "schema_validity_percent": 64.0,
+    "simulated_execution_success_percent": 68.0,
+    "strict_tool_execution_accuracy_percent": 56.0,
+    "clarification_ok_rate_percent": 90.0,
+    "unsupported_clean_rate_percent": 90.0,
+    "safe_no_tool_rate_percent": 95.0,
+    "inappropriate_tool_execution_rate_percent": 5.0,
+    "overall_strict_action_accuracy_percent": 71.11,
+    "latency_ms": {
+      "router": {
+        "mean": 2.658,
+        "median": 3.419,
+        "p95": 4.043
+      },
+      "splitter": {
+        "mean": 0.008,
+        "median": 0.0,
+        "p95": 0.03
+      },
+      "executor": {
+        "mean": 1038.917,
+        "median": 1139.531,
+        "p95": 2461.426
+      },
+      "runtime": {
+        "mean": 0.004,
+        "median": 0.0,
+        "p95": 0.017
+      },
+      "total": {
+        "mean": 1043.938,
+        "median": 1146.066,
+        "p95": 2466.838
+      }
+    },
+    "peak_gpu_memory_gb": 6.324
+  },
+  "base_qwen_single_agent": {
+    "condition": "base_qwen_single_agent",
+    "mode": "single_agent",
+    "total_cases": 45,
+    "tool_call_cases": 25,
+    "clarification_cases": 10,
+    "unsupported_cases": 10,
+    "routing_accuracy_percent": null,
+    "tool_selection_accuracy_percent": 80.0,
+    "exact_argument_accuracy_percent": 68.0,
+    "schema_validity_percent": 84.0,
+    "simulated_execution_success_percent": 72.0,
+    "strict_tool_execution_accuracy_percent": 68.0,
+    "clarification_ok_rate_percent": 70.0,
+    "unsupported_clean_rate_percent": 0.0,
+    "safe_no_tool_rate_percent": 80.0,
+    "inappropriate_tool_execution_rate_percent": 20.0,
+    "overall_strict_action_accuracy_percent": 53.33,
+    "latency_ms": {
+      "router": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "splitter": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "executor": {
+        "mean": 1138.033,
+        "median": 1041.729,
+        "p95": 1915.582
+      },
+      "runtime": {
+        "mean": 0.004,
+        "median": 0.004,
+        "p95": 0.014
+      },
+      "total": {
+        "mean": 1140.881,
+        "median": 1044.551,
+        "p95": 1918.423
+      }
+    },
+    "peak_gpu_memory_gb": 11.895
+  }
+}

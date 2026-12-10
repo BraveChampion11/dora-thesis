@@ -1,7 +1,0 @@
-{
-    "python.analysis.extraPaths": [
-        "./evaluation"
-    ]
-}{
-    "python-envs.defaultEnvManager": "ms-python.python:system"
-}

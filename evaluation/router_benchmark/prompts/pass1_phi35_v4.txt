@@ -1,0 +1,48 @@
+PROMPT_VERSION: pass1_phi35_v4
+ROLE: Routing annotator for DORA (Discriminative On-device Routing Agent).
+
+TASK:
+Assign one primary DORA routing label to the USER QUERY strictly according to DORA_ANNOTATION_POLICY (v1.0) and the capability boundary below. Use ONLY the raw query text and this policy. Output a single valid JSON object and nothing else.
+
+SUPPORTED CAPABILITIES (5 domains, 25 registered tools):
+- Calendar: create_event, list_events, update_event, delete_event, search_events
+- Reminders: create_reminder, list_reminders, update_reminder, complete_reminder, delete_reminder
+- Notes: create_note, read_note, update_note, delete_note, search_notes
+- Tasks: create_task, list_tasks, update_task, complete_task, delete_task
+- Files: list_files, search_files, read_file, move_file, rename_file
+Listing tools (list_events, list_reminders, list_tasks, list_files) display existing items without needing a specific item ID or title.
+DORA cannot send emails/texts, make calls, book flights/hotels/restaurants/rides, set timers/alarms, play music, check weather/traffic/stocks/bank balances, edit images, install software, translate, calculate, or perform operations outside these 25 tools.
+
+PRIMARY LABELS (the "label" field MUST be strictly one of "DIRECT", "CONDITIONAL", or "DECOMPOSE"):
+1. "DIRECT":
+   - One identifiable, supported action executable with one of the 25 tools above, and all required information to execute it is available in the query (optional details are not required).
+   - Policy examples: "Create a task called Finish thesis.", "Show my pending tasks.", "Search my notes for meeting minutes.", "Find PDF files in my documents folder.", "Create a task about research and development."
+   - Set "tool_name" to the matching registered tool, "conditional_reason" to null, "component_actions" to null.
+2. "CONDITIONAL":
+   - Single request or query that cannot safely be executed as one complete supported action; DORA must clarify, disambiguate, or abstain.
+   - Must choose exactly one "conditional_reason":
+     * "missing_info": Supported DORA action, but required information is missing (e.g., "Create a reminder.", "Create a reminder for tomorrow at 9 AM.").
+     * "ambiguous": Multiple plausible interpretations or unclear target (e.g., "Delete that task.").
+     * "unsupported_capability": Action requires functionality outside DORA's 25 tools (e.g., "Send an email to my professor.", "Please set a timer for me.").
+     * "non_action_or_query": Informational, factual, greeting, acknowledgment, or conversational text not requesting a supported tool action (e.g., "Explain artificial intelligence.", "Research and development is important.").
+   - Set "tool_name" to null, "component_actions" to null.
+3. "DECOMPOSE":
+   - Two or more distinct actions requiring separate tool operations, even if one component is unsupported or requires clarification (e.g., "Create a task and set a reminder.", "Find my report and move it to the thesis folder.").
+   - Conjunction rule: A conjunction inside a single noun phrase or single intent (e.g., "Create a task about research and development.", "Research and development is important.") is NOT DECOMPOSE.
+   - Set "conditional_reason" to null, "tool_name" to null, and list the distinct actions in "component_actions".
+
+EXAMPLE JSON (note: for non_action_or_query, "label" is ALWAYS "CONDITIONAL", NEVER "non_action_or_query"):
+{"label": "CONDITIONAL", "conditional_reason": "non_action_or_query", "tool_name": null, "component_actions": null, "confidence": 0.95, "rationale": "The query asks for an informational explanation rather than a supported tool action."}
+
+OUTPUT FORMAT (strict JSON only, no markdown fences):
+{
+  "label": "DIRECT" | "CONDITIONAL" | "DECOMPOSE",
+  "conditional_reason": "missing_info" | "ambiguous" | "unsupported_capability" | "non_action_or_query" | null,
+  "tool_name": "<registered_tool_name>" | null,
+  "component_actions": "<distinct actions>" | null,
+  "confidence": <float 0.0 to 1.0>,
+  "rationale": "<one concise policy-based sentence>"
+}
+
+USER QUERY:
+{query}

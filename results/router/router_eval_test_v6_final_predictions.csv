@@ -1,0 +1,335 @@
+track,split,example_id,query,ref_label,review_status,reference_label_source,is_trap,keyword_pred,minilm_pred,qwen_pred,kw_ms,minilm_cpu_ms,minilm_gpu_ms,qwen_gpu_ms,linear_head_pred,linear_head_cpu_ms
+clinc150,test,clinc_test_0001,i think i lost my phone,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.006,3.127,3.6,69.049,CONDITIONAL,3.362
+clinc150,test,clinc_test_0002,what steps should i take if i think my car battery is dead,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,3.218,2.045,68.635,CONDITIONAL,3.295
+clinc150,test,clinc_test_0003,i want to know who your boss is,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,2.993,2.02,68.526,CONDITIONAL,3.103
+clinc150,test,clinc_test_0004,"siri, place my amazon order",CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.067,1.895,68.484,CONDITIONAL,2.877
+clinc150,test,clinc_test_0006,i want a meal from vietnam to be suggested to me,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,3.355,1.949,68.51,CONDITIONAL,3.022
+clinc150,test,clinc_test_0007,can we change your name to clara,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,2.938,1.96,68.475,CONDITIONAL,2.856
+clinc150,test,clinc_test_0008,"for this design, what company did it",CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,2.805,1.867,68.376,CONDITIONAL,2.835
+clinc150,test,clinc_test_0009,i want to know how you are doing,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,2.821,1.859,68.306,CONDITIONAL,3.154
+clinc150,test,clinc_test_0010,what are my coffers at,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,2.921,1.849,89.034,CONDITIONAL,2.971
+clinc150,test,clinc_test_0011,"i want to bring my card on the texas trip in june, will it be expired by then",CONDITIONAL,llm_agreed,llm_agreed,False,DECOMPOSE,DECOMPOSE,CONDITIONAL,0.003,0.006,0.005,70.916,CONDITIONAL,3.325
+clinc150,test,clinc_test_0012,what is the city mpg on this car,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,3.339,1.923,68.504,CONDITIONAL,2.987
+clinc150,test,clinc_test_0013,let me know what ingredients i need to make pasta,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.003,3.987,1.897,89.474,CONDITIONAL,4.444
+clinc150,test,clinc_test_0014,how much was my last target trip,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.248,1.791,68.343,CONDITIONAL,4.468
+clinc150,test,clinc_test_0015,catch you later,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.001,3.954,1.825,68.196,CONDITIONAL,3.932
+clinc150,test,clinc_test_0016,what interest rate am i getting from bank of america,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.251,1.826,68.718,CONDITIONAL,4.128
+clinc150,test,clinc_test_0017,may i have your name,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.001,4.0,1.841,89.346,CONDITIONAL,3.976
+clinc150,test,clinc_test_0018,i need to know how low are my tires on air,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.181,1.841,68.524,CONDITIONAL,4.456
+clinc150,test,clinc_test_0020,what are the benefits associated with my insurance,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.001,1.836,68.403,DIRECT,4.086
+clinc150,test,clinc_test_0021,i want to use my card reward points,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,4.045,1.801,89.067,CONDITIONAL,3.971
+clinc150,test,clinc_test_0022,start calling me jake from now on,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.052,2.014,68.503,CONDITIONAL,3.965
+clinc150,test,clinc_test_0023,can i speed up your voice,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.919,1.848,68.323,CONDITIONAL,4.245
+clinc150,test,clinc_test_0024,could you tell me if you're a real person,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.202,2.181,68.386,CONDITIONAL,4.295
+clinc150,test,clinc_test_0025,my report card was stolen,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.051,1.799,68.485,CONDITIONAL,3.993
+clinc150,test,clinc_test_0026,please add this song to my country music playlist,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.003,4.217,1.836,89.267,CONDITIONAL,4.159
+clinc150,test,clinc_test_0027,i'm changing your name to joe,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.925,1.823,68.62,CONDITIONAL,4.173
+clinc150,test,clinc_test_0028,"could you cancel that request, please",CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.858,1.846,68.694,CONDITIONAL,3.999
+clinc150,test,clinc_test_0029,reasons that us bank would place a hold on my account,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.212,1.858,68.628,CONDITIONAL,4.21
+clinc150,test,clinc_test_0030,can i get an uber for 2 to go to austin,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.308,1.827,68.545,CONDITIONAL,4.413
+clinc150,test,clinc_test_0031,what is the usd mxn exchange rate,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.96,1.811,68.509,DIRECT,4.29
+clinc150,test,clinc_test_0032,set an alarm to wake me up at 5:30am,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,DIRECT,0.003,4.276,1.828,47.893,CONDITIONAL,4.292
+clinc150,test,clinc_test_0033,confirm my reservation for acero at 7,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.058,1.811,68.345,CONDITIONAL,4.01
+clinc150,test,clinc_test_0034,"alexa, book a rental car to los angeles county in 2 hours",CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.004,4.27,2.252,89.953,CONDITIONAL,4.281
+clinc150,test,clinc_test_0035,can you find me a brisket recipe,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.969,1.858,89.362,CONDITIONAL,4.244
+clinc150,test,clinc_test_0036,is socket converter required in france,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.862,1.832,68.345,CONDITIONAL,4.012
+clinc150,test,clinc_test_0037,"""i'm going on a flight from lax and going to phl, which is only $120 on june 15th",CONDITIONAL,llm_agreed,llm_agreed,False,DECOMPOSE,DECOMPOSE,CONDITIONAL,0.001,0.005,0.003,71.014,CONDITIONAL,4.912
+clinc150,test,clinc_test_0038,can i increase the credit limit on my travel rewards card,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.206,1.862,68.597,CONDITIONAL,4.38
+clinc150,test,clinc_test_0039,can i use electronic devices in mexico without a socket converter,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.338,1.834,68.859,CONDITIONAL,4.485
+clinc150,test,clinc_test_0040,"tell me how to spent ""frightened",CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.943,1.798,89.41,CONDITIONAL,4.01
+clinc150,test,clinc_test_0041,i want to know fun facts about koala bears,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,3.95,1.8,68.757,CONDITIONAL,4.092
+clinc150,test,clinc_test_0042,good bye,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.001,3.959,1.831,68.517,CONDITIONAL,3.82
+clinc150,test,clinc_test_0044,i have to use the phone to make a call,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DIRECT,0.003,4.128,1.813,47.492,CONDITIONAL,4.244
+clinc150,test,clinc_test_0045,what exactly is my pin,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.001,3.969,2.16,68.487,CONDITIONAL,3.919
+clinc150,test,clinc_test_0046,what is the amount of time to keep milk refrigerated,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.187,1.943,68.392,CONDITIONAL,4.233
+clinc150,test,clinc_test_0047,what's the french word you use for potato,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.066,1.821,68.43,CONDITIONAL,4.19
+clinc150,test,clinc_test_0048,what timezone would missouri be in,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.262,1.841,68.335,CONDITIONAL,4.119
+clinc150,test,clinc_test_0049,is there a reason beyond biology about why humans are alive,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.236,1.838,68.494,CONDITIONAL,4.211
+clinc150,test,clinc_test_0050,i need to know how you are doing today,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,3.948,1.806,68.469,CONDITIONAL,4.034
+clinc150,test,clinc_test_0051,i need to start a timer,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,DIRECT,0.005,3.964,1.864,47.271,CONDITIONAL,4.077
+clinc150,test,clinc_test_0052,can you speak louder,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.001,4.128,1.833,68.577,CONDITIONAL,4.12
+clinc150,test,clinc_test_0053,what are the reviews like for l'auberge aubergine,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.328,1.872,68.517,CONDITIONAL,4.225
+clinc150,test,clinc_test_0055,are there any holidays coming and when,CONDITIONAL,llm_majority,llm_majority,False,DECOMPOSE,DECOMPOSE,CONDITIONAL,0.001,0.004,0.003,68.532,DIRECT,3.936
+clinc150,test,clinc_test_0056,what is my credit rating,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.81,1.798,68.431,CONDITIONAL,3.994
+clinc150,test,clinc_test_0057,i need interesting baseball trivia from the nineteen eighties,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.193,2.151,68.512,CONDITIONAL,4.331
+clinc150,test,clinc_test_0058,"""i'm fly out from lax to phl this weekend for around $120",CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.814,1.948,70.514,CONDITIONAL,4.504
+clinc150,test,clinc_test_0059,how much is my state taxes,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.061,1.848,68.35,CONDITIONAL,4.005
+clinc150,test,clinc_test_0060,absolutely,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.0,4.576,1.838,89.146,CONDITIONAL,3.851
+clinc150,test,clinc_test_0061,how do i get to central park by foot,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.048,1.809,68.403,CONDITIONAL,4.277
+clinc150,test,clinc_test_0062,tell me something funny about the middle ages,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.056,1.8,68.765,CONDITIONAL,3.959
+clinc150,test,clinc_test_0063,how old would you be,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.001,3.884,1.8,68.333,CONDITIONAL,3.877
+clinc150,test,clinc_test_0064,is there a way to get a new insurance plan,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.0,1.8,68.503,CONDITIONAL,4.203
+clinc150,test,clinc_test_0065,unsure,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.0,3.667,1.766,68.29,CONDITIONAL,3.906
+clinc150,test,clinc_test_0066,"denver's timezone is a mystery, i wonder where its located",CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.274,2.058,68.988,CONDITIONAL,4.277
+clinc150,test,clinc_test_0067,i'd like for this person to know my location,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.197,1.863,68.435,CONDITIONAL,4.175
+clinc150,test,clinc_test_0068,there seems to be an issue with my account,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,3.982,1.844,68.552,CONDITIONAL,4.142
+clinc150,test,clinc_test_0069,can you simulate a dice roll,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.952,1.809,68.356,CONDITIONAL,4.239
+clinc150,test,clinc_test_0071,might,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.0,3.896,1.779,89.242,CONDITIONAL,3.822
+clinc150,test,clinc_test_0072,what's my apr rate,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.96,1.783,68.259,CONDITIONAL,3.971
+clinc150,test,clinc_test_0073,i don't understand your language; switch the language,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.144,1.812,68.736,CONDITIONAL,4.263
+clinc150,test,clinc_test_0074,what do i call you,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DIRECT,0.001,3.867,1.814,47.366,CONDITIONAL,4.237
+clinc150,test,clinc_test_0075,i am needing to know what some of your hobbies are,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.39,1.859,68.498,CONDITIONAL,4.312
+clinc150,test,clinc_test_0076,about how much did i spend recently,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.02,1.836,68.528,CONDITIONAL,3.979
+clinc150,test,clinc_test_0078,i want to be called timothy,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.902,1.816,68.283,CONDITIONAL,4.005
+clinc150,test,clinc_test_0079,when is my car insurance bill due,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.277,1.818,68.818,CONDITIONAL,4.251
+clinc150,test,clinc_test_0080,"help me plan my traveling itinerary for my trip to madrid, i want to see lots of sights!",CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.006,4.99,1.914,91.451,CONDITIONAL,4.567
+clinc150,test,clinc_test_0081,"give me the routing number of my checking account at my main bank, first commerce",CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.005,4.599,1.921,89.663,CONDITIONAL,4.332
+clinc150,test,clinc_test_0082,find out where i am on the map,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.92,1.825,89.182,CONDITIONAL,4.107
+clinc150,test,clinc_test_0084,may you please say that again,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.922,1.788,89.66,CONDITIONAL,4.218
+clinc150,test,clinc_test_0085,is there traffic on i-95 north to new york from philadelphia,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.323,1.864,68.711,CONDITIONAL,4.245
+clinc150,test,clinc_test_0086,how is the traffic at 9:00 on the way to detroit,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.18,2.237,68.797,CONDITIONAL,4.171
+clinc150,test,clinc_test_0087,what must i do today,DIRECT,human_verified,human,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.83,1.899,89.199,CONDITIONAL,4.018
+clinc150,test,clinc_test_0088,what is the current price of tsla,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.928,1.813,68.474,DIRECT,4.331
+clinc150,test,clinc_test_0089,can i swap applesauce for oil,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.006,1.814,68.448,CONDITIONAL,3.972
+clinc150,test,clinc_test_0090,i need to know the carry-on rules for southwest,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.184,1.824,68.565,CONDITIONAL,4.146
+clinc150,test,clinc_test_0091,what do my pto days amount to,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.899,1.793,68.501,CONDITIONAL,4.143
+clinc150,test,clinc_test_0092,is it possible to get reservations at ihop,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.304,1.797,68.405,CONDITIONAL,4.267
+clinc150,test,clinc_test_0094,are you a pet owner and what kind,CONDITIONAL,llm_agreed,llm_agreed,False,DECOMPOSE,DECOMPOSE,CONDITIONAL,0.001,0.005,0.002,68.588,CONDITIONAL,3.975
+clinc150,test,clinc_test_0095,increase the volume,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DIRECT,0.001,3.879,1.76,47.295,CONDITIONAL,3.715
+clinc150,test,clinc_test_0096,what is the calorie count for this milkshake,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.296,1.799,68.603,CONDITIONAL,4.31
+clinc150,test,clinc_test_0097,set the alarm now,CONDITIONAL,human_verified,human,False,CONDITIONAL,DECOMPOSE,DIRECT,0.001,3.745,2.168,47.447,CONDITIONAL,4.155
+clinc150,test,clinc_test_0098,was my car in the shop this past week,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.256,1.853,68.537,CONDITIONAL,4.047
+clinc150,test,clinc_test_0099,where is flight dl123,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.001,4.036,1.806,68.37,DIRECT,3.96
+clinc150,test,clinc_test_0100,are you from around here,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.977,1.845,68.555,CONDITIONAL,4.016
+clinc150,test,clinc_test_0101,i need to convert kilos to pounds,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.919,1.829,68.397,CONDITIONAL,4.392
+clinc150,test,clinc_test_0102,are more shots needed to travel to argentina,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.15,1.825,68.454,CONDITIONAL,4.005
+clinc150,test,clinc_test_0103,tell me mr joes pizza average wait time,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.08,1.78,68.98,CONDITIONAL,3.997
+clinc150,test,clinc_test_0104,can i get to cuba with this visa,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.009,1.803,68.358,CONDITIONAL,3.995
+clinc150,test,clinc_test_0105,is my oil change coming up soon,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.835,1.786,68.619,CONDITIONAL,4.137
+clinc150,test,clinc_test_0106,the oven be set at 350,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.903,1.841,89.178,CONDITIONAL,3.983
+clinc150,test,clinc_test_0107,how many teaspoons is one tablespoon,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.14,1.858,68.445,CONDITIONAL,4.09
+clinc150,test,clinc_test_0108,please can we speak in dutch,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.098,1.856,68.505,CONDITIONAL,4.028
+clinc150,test,clinc_test_0109,how much are my rent and cable,CONDITIONAL,llm_agreed,llm_agreed,False,DECOMPOSE,DECOMPOSE,CONDITIONAL,0.001,0.005,0.003,68.313,CONDITIONAL,4.202
+clinc150,test,clinc_test_0110,i wish to know my debit card's rewards balance,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.306,1.831,68.46,CONDITIONAL,4.286
+clinc150,test,clinc_test_0111,what do i need to do now that my battery is dead,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.193,1.798,68.646,CONDITIONAL,4.27
+clinc150,test,clinc_test_0113,could you find out if my bank charges transaction fees on my american card if use internationally,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.005,4.516,1.859,68.718,CONDITIONAL,4.576
+clinc150,test,clinc_test_0114,"find my reservation for steve at crucere's and confirm it, please",DECOMPOSE,llm_majority,llm_majority,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.005,0.002,89.385,CONDITIONAL,4.6
+clinc150,test,clinc_test_0115,can i get the interest rate for my checking account,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.201,1.789,68.53,CONDITIONAL,4.072
+clinc150,test,clinc_test_0116,do you have friendly or unfriendly pets,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.001,1.794,68.355,CONDITIONAL,4.038
+clinc150,test,clinc_test_0117,my current location is what,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.001,3.829,1.791,68.479,CONDITIONAL,4.004
+clinc150,test,clinc_test_0118,is the review ned's have good,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.059,1.805,68.279,DIRECT,4.258
+clinc150,test,clinc_test_0119,i'm pretty sure i have a fraudulent transaction on my account,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.316,1.88,69.046,CONDITIONAL,4.22
+clinc150,test,clinc_test_0121,schedule a rental car starting monday the 5th thru friday the 9th at rent a car in town,CONDITIONAL,human_verified,human,False,CONDITIONAL,DIRECT,DIRECT,0.006,4.576,1.938,49.832,CONDITIONAL,4.791
+clinc150,test,clinc_test_0122,i think your a bot,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.882,1.88,68.456,CONDITIONAL,4.07
+clinc150,test,clinc_test_0123,i need a reminder to wash dishes,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.045,1.812,68.43,CONDITIONAL,4.201
+clinc150,test,clinc_test_0124,find out how to deodorize a car,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,4.123,1.797,89.617,CONDITIONAL,4.066
+clinc150,test,clinc_test_0125,i need to call my boss,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,DECOMPOSE,CONDITIONAL,0.002,3.905,1.792,68.607,CONDITIONAL,3.934
+clinc150,test,clinc_test_0126,what is the reason humans even exist,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.86,1.789,68.833,CONDITIONAL,4.09
+clinc150,test,clinc_test_0127,i would like to book a place to stay in phoenix from the 5th to the 9th of march,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.006,4.638,1.88,70.744,CONDITIONAL,4.6
+clinc150,test,clinc_test_0128,turn on my tunes,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DIRECT,0.001,4.009,1.795,47.38,CONDITIONAL,3.796
+clinc150,test,clinc_test_0129,look up the name of this song,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.926,1.837,89.307,CONDITIONAL,3.889
+clinc150,test,clinc_test_0130,whats the total of my taxes,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.176,1.804,68.287,CONDITIONAL,4.002
+clinc150,test,clinc_test_0131,set a 2 minute timer,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,DECOMPOSE,DIRECT,0.001,3.895,1.835,47.561,CONDITIONAL,4.079
+clinc150,test,clinc_test_0132,play the next one,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.001,3.928,1.835,89.436,CONDITIONAL,3.81
+clinc150,test,clinc_test_0133,"looking at this week only, have i overspent on hoagies",CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.42,1.876,68.728,CONDITIONAL,4.251
+clinc150,test,clinc_test_0135,"heads, coin flip",CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.001,3.704,1.813,68.383,CONDITIONAL,3.871
+clinc150,test,clinc_test_0136,my check engine light is on so is anyone available to check it out for me,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.005,4.362,1.862,69.032,CONDITIONAL,4.488
+clinc150,test,clinc_test_0137,"""which is the best way to improve the credit score",CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.337,1.807,68.597,CONDITIONAL,4.176
+clinc150,test,clinc_test_0139,include asparagus on the list,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.972,1.841,89.388,CONDITIONAL,3.952
+clinc150,test,clinc_test_0140,tell me the time in california,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.854,1.826,68.442,CONDITIONAL,4.039
+clinc150,test,clinc_test_0141,please reset to factory settings at once,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.978,1.824,89.364,CONDITIONAL,4.229
+clinc150,test,clinc_test_0142,text steve and tell him i am running late,CONDITIONAL,llm_agreed,llm_agreed,False,DECOMPOSE,DECOMPOSE,CONDITIONAL,0.001,0.004,0.002,68.543,CONDITIONAL,4.049
+clinc150,test,clinc_test_0143,i'm going to need an uber for 4 people to go to patty's bar,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.005,4.594,1.894,91.488,CONDITIONAL,4.434
+clinc150,test,clinc_test_0144,what is the right way to say excuse me in spanish,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.197,1.84,68.843,CONDITIONAL,4.311
+clinc150,test,clinc_test_0145,my bank needs to know about my traveling to georgia in europe,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.152,1.815,68.706,CONDITIONAL,4.507
+clinc150,test,clinc_test_0146,what is the highway mpg on this car like,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.083,1.8,68.491,CONDITIONAL,4.102
+clinc150,test,clinc_test_0148,it it possible to take pto from the 8th to the 11th,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,DIRECT,CONDITIONAL,0.004,4.293,1.839,70.636,DIRECT,4.197
+clinc150,test,clinc_test_0149,does bj's take reservations,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.839,1.779,68.404,CONDITIONAL,4.009
+clinc150,test,clinc_test_0151,what is the largest transaction i have made on video games this month,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.065,2.019,69.257,CONDITIONAL,4.394
+clinc150,test,clinc_test_0152,how would one make a vacation request,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.893,1.864,90.1,CONDITIONAL,3.917
+clinc150,test,clinc_test_0153,what's the definition of remunerative,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.155,1.839,68.976,CONDITIONAL,3.999
+clinc150,test,clinc_test_0154,speak more quickly,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.001,3.706,1.771,68.578,CONDITIONAL,3.86
+clinc150,test,clinc_test_0155,from where did you originate,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.773,1.813,68.471,CONDITIONAL,4.11
+clinc150,test,clinc_test_0156,what is the definiton of auspicious,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.027,1.832,68.561,CONDITIONAL,4.125
+clinc150,test,clinc_test_0157,i need the nutrition facts for ramen,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,4.057,1.809,89.451,CONDITIONAL,3.953
+clinc150,test,clinc_test_0158,i would like to know the status of my credit card application,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.221,1.792,68.975,CONDITIONAL,4.328
+clinc150,test,clinc_test_0159,change the code of my savings account to be 1234,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.003,4.103,1.798,89.58,CONDITIONAL,4.401
+clinc150,test,clinc_test_0160,how would i replace my oil and what sort of oil should i use,CONDITIONAL,llm_majority,llm_majority,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.004,0.002,89.826,CONDITIONAL,4.268
+clinc150,test,clinc_test_0161,i wanna know how low are my tires on air,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.788,1.803,68.387,CONDITIONAL,4.094
+clinc150,test,clinc_test_0162,remind me of the items on my list of things to remember,DIRECT,llm_majority,llm_majority,False,DIRECT,CONDITIONAL,CONDITIONAL,0.004,4.518,1.854,68.648,CONDITIONAL,4.371
+clinc150,test,clinc_test_0163,roll five sided dice,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.001,3.933,1.834,89.199,CONDITIONAL,4.091
+clinc150,test,clinc_test_0164,i want to report fraudulent activity on my navy federal card,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.08,1.932,68.711,CONDITIONAL,4.17
+clinc150,test,clinc_test_0165,does bank of america give credit cards to people like me,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.151,1.814,68.581,CONDITIONAL,4.211
+clinc150,test,clinc_test_0167,can you get paired to my phone right away,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.003,4.205,1.798,89.335,CONDITIONAL,4.222
+clinc150,test,clinc_test_0168,how many more miles can i drive on my current tank,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.164,1.785,68.475,CONDITIONAL,4.485
+clinc150,test,clinc_test_0169,can you repeat the question again,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.879,1.783,89.477,CONDITIONAL,4.039
+clinc150,test,clinc_test_0170,what would you be able to do with me,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.003,3.971,1.812,89.297,CONDITIONAL,4.052
+clinc150,test,clinc_test_0171,remove jess's party from my calendar,CONDITIONAL,llm_majority,llm_majority,False,DIRECT,DIRECT,DIRECT,0.003,4.082,1.778,47.52,CONDITIONAL,4.14
+clinc150,test,clinc_test_0172,what is my credit limit on my discover,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.068,1.845,68.589,CONDITIONAL,4.201
+clinc150,test,clinc_test_0173,do i need a visa for south korea,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.848,1.827,68.471,CONDITIONAL,3.943
+clinc150,test,clinc_test_0174,pay my gas bill with my checking account,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DIRECT,0.002,3.813,1.816,47.642,CONDITIONAL,3.943
+clinc150,test,clinc_test_0175,what are the best restaurants open tonight,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.051,1.815,68.627,CONDITIONAL,4.027
+clinc150,test,clinc_test_0176,can you tell me how long it will take to cook a lasagna,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.316,1.848,69.066,CONDITIONAL,4.553
+clinc150,test,clinc_test_0177,text laura i'll be late for dinner,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.89,1.8,89.691,CONDITIONAL,4.042
+clinc150,test,clinc_test_0178,how can i find a new credit card to apply to,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.023,1.798,68.941,CONDITIONAL,4.194
+clinc150,test,clinc_test_0179,what are some of your hobbies,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.031,1.778,68.436,CONDITIONAL,4.125
+clinc150,test,clinc_test_0180,what is the routing number of my checking account at first national bankj,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.004,4.148,1.839,89.998,CONDITIONAL,4.436
+clinc150,test,clinc_test_0181,how many dollars is 20 yen worth,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.816,2.222,68.624,CONDITIONAL,3.958
+clinc150,test,clinc_test_0182,"no, that is a falsehood",CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.804,1.891,68.638,CONDITIONAL,3.911
+clinc150,test,clinc_test_0183,i must understand the nearest gas station to glendale,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.09,1.893,68.553,CONDITIONAL,4.173
+clinc150,test,clinc_test_0185,what's my yearly salary,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.001,4.049,1.827,68.744,CONDITIONAL,4.191
+clinc150,test,clinc_test_0186,meeting rooms open between one and three pm,CONDITIONAL,llm_agreed,llm_agreed,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.004,0.002,89.755,CONDITIONAL,4.16
+clinc150,test,clinc_test_0188,can you let michael and julie know my location,CONDITIONAL,llm_agreed,llm_agreed,False,DECOMPOSE,DECOMPOSE,CONDITIONAL,0.001,0.002,0.001,68.876,CONDITIONAL,4.2
+clinc150,test,clinc_test_0189,what are some local attractions in portland,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.937,1.796,68.693,CONDITIONAL,4.097
+clinc150,test,clinc_test_0190,when's pay day for me,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.784,1.81,68.401,CONDITIONAL,4.184
+clinc150,test,clinc_test_0191,what's the status for my delta flight this afternoon,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.185,1.794,68.651,CONDITIONAL,4.188
+clinc150,test,clinc_test_0192,i need a reminder to take dinner out of the oven,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,DIRECT,0.005,4.301,1.79,47.645,CONDITIONAL,4.25
+clinc150,test,clinc_test_0193,what is the minimum payment on my water bill,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,3.994,2.197,68.9,CONDITIONAL,4.307
+clinc150,test,clinc_test_0194,start the next song,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,DIRECT,0.001,3.72,1.808,47.585,CONDITIONAL,4.031
+clinc150,test,clinc_test_0195,are there travel alerts in mexico,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.894,1.831,68.61,DIRECT,3.927
+clinc150,test,clinc_test_0196,what is the minimum i can pay on my gas bill,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.212,1.838,68.607,CONDITIONAL,4.193
+clinc150,test,clinc_test_0197,tell me what's on my todo list,DIRECT,llm_majority,llm_majority,False,DIRECT,CONDITIONAL,DIRECT,0.004,3.977,1.895,47.605,CONDITIONAL,4.311
+clinc150,test,clinc_test_0198,give me a list of places that serve the best wings in charlotte,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.07,1.845,68.826,CONDITIONAL,4.373
+clinc150,test,clinc_test_0199,where would i get my rewards for my master card,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.059,1.847,68.578,CONDITIONAL,4.055
+clinc150,test,clinc_test_0200,"on my reminders list, is there an item called conference call",DIRECT,llm_majority,llm_majority,False,DIRECT,DECOMPOSE,CONDITIONAL,0.003,4.325,1.847,68.74,CONDITIONAL,4.196
+clinc150,test,clinc_test_0201,what is the weather doing in austin,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.838,1.807,68.518,DECOMPOSE,4.117
+clinc150,test,clinc_test_0202,please read my shopping list,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,DIRECT,0.002,3.765,1.799,47.795,CONDITIONAL,4.023
+clinc150,test,clinc_test_0203,reserve a table at tropicana for 5 people under the name martins for 8pm,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.005,4.465,1.912,91.882,CONDITIONAL,4.535
+clinc150,test,clinc_test_0204,i must get a hotel in phoenix near chase field from january 4th to the 8th,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.005,4.485,1.955,70.99,CONDITIONAL,4.36
+clinc150,test,clinc_test_0205,what's 15% of 68,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.001,3.906,1.827,68.61,CONDITIONAL,4.171
+clinc150,test,clinc_test_0206,i need to know where my due date is for my lawn bill,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.004,4.083,1.847,89.433,CONDITIONAL,4.402
+clinc150,test,clinc_test_0207,what is the title of this song,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.855,1.81,68.501,CONDITIONAL,3.938
+clinc150,test,clinc_test_0208,"please play that song that goes, ""starships were meant to fly",CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.288,1.904,68.835,CONDITIONAL,4.218
+clinc150,test,clinc_test_0209,can i bring perfume on the plane or what is the size limit,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.226,1.847,68.568,CONDITIONAL,4.449
+clinc150,test,clinc_test_0210,how much of the gas do i have left,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,3.898,1.8,68.717,CONDITIONAL,4.176
+clinc150,test,clinc_test_0211,i spilled wine on my credit card and now its all mushy and needs to be replaced,CONDITIONAL,llm_majority,llm_majority,False,DECOMPOSE,DECOMPOSE,CONDITIONAL,0.001,0.004,0.002,71.223,CONDITIONAL,4.446
+clinc150,test,clinc_test_0212,find out when my next upcoming payday will be,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,3.957,1.817,69.316,CONDITIONAL,4.063
+clinc150,test,clinc_test_0213,how can i transfer my 401k,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.109,1.85,68.598,CONDITIONAL,4.169
+clinc150,test,clinc_test_0214,what will i make this year,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.903,1.849,89.901,CONDITIONAL,4.035
+clinc150,test,clinc_test_0215,what is the expiration date of my credit card,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,3.972,1.863,68.438,CONDITIONAL,4.086
+clinc150,test,clinc_test_0216,do i have any items on my calendar for march 21st,DIRECT,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,DIRECT,0.006,4.115,1.86,47.741,CONDITIONAL,4.507
+clinc150,test,clinc_test_0217,can you find me a salsa recipe,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,4.117,1.814,89.573,CONDITIONAL,4.187
+clinc150,test,clinc_test_0218,what preventative measures can i take to avoid a low credit score,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.272,1.85,68.787,CONDITIONAL,4.303
+clinc150,test,clinc_test_0219,are cool people at the bar at 9:00 pm,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.068,1.82,68.696,CONDITIONAL,4.176
+clinc150,test,clinc_test_0220,thank you for that reply,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.834,1.791,68.583,CONDITIONAL,3.942
+clinc150,test,clinc_test_0221,how many rewards points do i have on my rewards points i have on my mastercard,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.005,4.538,2.257,89.635,CONDITIONAL,4.676
+clinc150,test,clinc_test_0222,flip a coin for me and i call heads,CONDITIONAL,llm_agreed,llm_agreed,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.005,0.002,89.433,CONDITIONAL,4.11
+clinc150,test,clinc_test_0223,can you tell me your birthday,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.046,1.826,68.495,CONDITIONAL,4.199
+clinc150,test,clinc_test_0224,i would like to know where i can find my w2 for tax reasons,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.232,1.89,68.768,CONDITIONAL,4.542
+clinc150,test,clinc_test_0225,which health plan am i currently enrolled in,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.852,1.801,68.468,CONDITIONAL,4.328
+clinc150,test,clinc_test_0226,give me a joke about the subject of bugs,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.082,1.865,68.401,CONDITIONAL,4.072
+clinc150,test,clinc_test_0227,what company did this design,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.942,1.826,68.479,CONDITIONAL,3.905
+clinc150,test,clinc_test_0228,will you schedule a conference room for thursday at 4:00,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,DIRECT,DIRECT,0.003,4.155,1.839,47.674,CONDITIONAL,4.33
+clinc150,test,clinc_test_0230,i will say yes as my response,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.84,1.8,68.652,CONDITIONAL,4.281
+clinc150,test,clinc_test_0231,i lost my credit card recently  how long does take to get a new one in the mail,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.006,4.497,1.862,70.608,CONDITIONAL,4.534
+clinc150,test,clinc_test_0233,tell me where my package is currently,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.046,1.795,68.577,CONDITIONAL,3.963
+clinc150,test,clinc_test_0234,what's up with my order,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.85,1.841,68.446,CONDITIONAL,4.038
+clinc150,test,clinc_test_0235,i would like help moving money between accounts,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.003,3.868,1.809,89.54,CONDITIONAL,4.251
+clinc150,test,clinc_test_0236,calorie content of dr pepper,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.988,1.813,68.384,CONDITIONAL,3.989
+clinc150,test,clinc_test_0237,i would like to know my vacation days balance,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.159,1.817,68.511,CONDITIONAL,3.994
+clinc150,test,clinc_test_0239,is the marathon on friday added to my calendar,DIRECT,llm_majority,llm_majority,False,CONDITIONAL,DIRECT,DIRECT,0.005,4.128,1.846,47.593,CONDITIONAL,4.058
+clinc150,test,clinc_test_0240,can i just use oil instead of vinegar,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,4.178,1.811,89.679,CONDITIONAL,4.272
+clinc150,test,clinc_test_0241,give weather update now,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.001,4.16,1.819,68.5,CONDITIONAL,3.872
+clinc150,test,clinc_test_0242,unfortunately it would appear that my luggage is totally lost,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.312,1.897,68.475,CONDITIONAL,4.095
+clinc150,test,clinc_test_0243,what is the procedure for signing up for a new allstate plan,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.308,1.891,68.71,CONDITIONAL,4.259
+clinc150,test,clinc_test_0244,remove grocery shopping from todo list,CONDITIONAL,llm_majority,llm_majority,False,DIRECT,CONDITIONAL,DIRECT,0.002,4.101,1.833,47.531,CONDITIONAL,4.174
+clinc150,test,clinc_test_0246,not right now,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.001,4.261,1.879,68.377,CONDITIONAL,3.81
+clinc150,test,clinc_test_0247,which type of gas does this car take,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.528,1.853,68.399,CONDITIONAL,3.945
+clinc150,test,clinc_test_0249,can you let me know if my vacation was approved,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.386,1.841,68.318,CONDITIONAL,4.086
+clinc150,test,clinc_test_0250,exactly what time is my meeting with robin scheduled for on,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,DIRECT,CONDITIONAL,0.005,4.684,1.843,68.671,CONDITIONAL,4.461
+clinc150,test,clinc_test_0251,i must know the next holiday,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.211,1.807,68.529,CONDITIONAL,4.032
+clinc150,test,clinc_test_0252,place an order for my entire shopping list,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,DIRECT,0.003,4.184,1.795,47.589,CONDITIONAL,3.974
+clinc150,test,clinc_test_0253,when's the next time i ought to change my oil,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.177,1.811,68.533,CONDITIONAL,4.573
+clinc150,test,clinc_test_0254,"i'd like my checks to be deposited into my account directly, how do i do that",CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.005,4.521,1.892,91.519,CONDITIONAL,4.76
+clinc150,test,clinc_test_0255,how can i get get a copy of my w2 for tax purposes,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.462,1.876,68.554,CONDITIONAL,4.259
+clinc150,test,clinc_test_0256,i have to cancel my reservation after all,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,3.88,1.853,68.669,CONDITIONAL,3.965
+clinc150,test,clinc_test_0257,how long will i be on the bus to new orleans,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.04,1.829,68.459,CONDITIONAL,4.311
+clinc150,test,clinc_test_0259,would you please switch to the male voice,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.017,1.814,68.692,CONDITIONAL,4.273
+clinc150,test,clinc_test_0260,why didn't my card work,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.125,1.871,68.412,CONDITIONAL,3.933
+clinc150,test,clinc_test_0261,take toilet paper off my shopping list and add paper towels,DECOMPOSE,llm_agreed,llm_agreed,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.005,0.003,89.788,CONDITIONAL,4.149
+clinc150,test,clinc_test_0262,i replaced tires last june when should i do it again,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.1,1.846,68.527,CONDITIONAL,4.305
+clinc150,test,clinc_test_0263,add this song to my rock playlist,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.855,1.794,89.512,CONDITIONAL,4.258
+clinc150,test,clinc_test_0264,find out the next available date and time i can go to get my oil changed please,CONDITIONAL,llm_majority,llm_majority,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.004,0.002,89.59,CONDITIONAL,4.466
+clinc150,test,clinc_test_0265,reserve table for 5 at red robin under the name sara at 3,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.004,4.297,1.859,89.796,CONDITIONAL,4.261
+clinc150,test,clinc_test_0266,what is the current time in dallas,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.104,1.802,68.336,CONDITIONAL,4.137
+clinc150,test,clinc_test_0267,stop processing,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DIRECT,0.001,3.644,1.852,47.615,CONDITIONAL,3.896
+clinc150,test,clinc_test_0268,tell me my water bill please,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.791,1.864,68.588,CONDITIONAL,3.952
+clinc150,test,clinc_test_0269,pair yourself to my phone if you can,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.854,1.848,89.209,CONDITIONAL,3.969
+clinc150,test,clinc_test_0270,what are the nutrition facts for peanut butter,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.087,1.88,68.536,CONDITIONAL,4.065
+clinc150,test,clinc_test_0271,are there any travel advisories for the us,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,3.986,1.812,68.457,DIRECT,4.33
+clinc150,test,clinc_test_0272,how many times can 3 be divided into 1253,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,3.91,1.799,68.819,CONDITIONAL,4.079
+clinc150,test,clinc_test_0273,what ingredients are in filet mignon,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,3.822,1.803,89.142,DIRECT,3.952
+clinc150,test,clinc_test_0274,please put dusting on my list of things to do,DIRECT,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.003,4.207,1.809,89.773,CONDITIONAL,4.283
+clinc150,test,clinc_test_0275,"can you spell out ""wonderful",CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,4.01,2.203,89.289,CONDITIONAL,4.271
+clinc150,test,clinc_test_0276,what's the preparation time for this dish,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.941,1.858,68.691,CONDITIONAL,4.08
+clinc150,test,clinc_test_0277,help me transfer $100 from my checking to saving account,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DIRECT,0.003,4.03,1.909,47.578,DIRECT,4.184
+clinc150,test,clinc_test_0278,tell me how many days off i have taken so far,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.003,4.279,1.853,89.95,CONDITIONAL,4.322
+clinc150,test,clinc_test_0279,the temperature at ac is what,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.051,1.822,68.416,CONDITIONAL,4.186
+clinc150,test,clinc_test_0280,i would like to thank you ai,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,DIRECT,0.002,3.875,1.865,47.492,CONDITIONAL,4.104
+clinc150,test,clinc_test_0281,i no longer want my reservation anymore,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.775,1.811,68.797,CONDITIONAL,3.907
+clinc150,test,clinc_test_0282,"i would like to increase my credit limit, can i do so by 500 dollars",CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.357,1.86,70.732,CONDITIONAL,4.444
+clinc150,test,clinc_test_0283,"from sunday to wednesday, i will be in oakland, so should i call my bank to let them know",CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.006,4.844,1.901,70.747,CONDITIONAL,4.75
+clinc150,test,clinc_test_0285,i have a damaged card that needs replaced because my son dropped it in a blender,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.005,4.374,2.239,68.791,CONDITIONAL,4.458
+clinc150,test,clinc_test_0286,clear my calendar for november 11th,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,DIRECT,DIRECT,0.003,4.025,2.06,47.586,CONDITIONAL,4.0
+clinc150,test,clinc_test_0288,whom do you work for,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.001,4.02,1.833,68.482,CONDITIONAL,4.085
+clinc150,test,clinc_test_0289,what is my b of a credit card's apr,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,4.248,1.854,68.58,CONDITIONAL,4.318
+clinc150,test,clinc_test_0291,"if i use my card in x, will there be a charge",CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.18,1.917,68.586,CONDITIONAL,4.237
+clinc150,test,clinc_test_0292,any update on my vacation,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.777,1.806,68.573,CONDITIONAL,3.916
+clinc150,test,clinc_test_0293,can you please tell me about the status of my credit card application,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.37,1.837,68.573,CONDITIONAL,4.48
+clinc150,test,clinc_test_0294,let me know the date tomorrow,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.982,1.803,68.644,CONDITIONAL,4.191
+clinc150,test,clinc_test_0296,what is my visa credit limit,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,3.866,1.806,68.397,CONDITIONAL,3.974
+clinc150,test,clinc_test_0297,after how much time is it still safe to drink milk that is in the fridge,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.005,4.252,1.893,68.777,CONDITIONAL,4.37
+clinc150,test,clinc_test_0299,how do you refer to me,CONDITIONAL,llm_majority,llm_majority,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.002,4.06,1.891,68.416,CONDITIONAL,4.147
+clinc150,test,clinc_test_0300,what's the date,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.001,4.028,1.823,68.566,CONDITIONAL,4.063
+clinc150,test,clinc_test_0301,what's the estimated travel time to get to dc via bus,CONDITIONAL,llm_agreed,llm_agreed,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,4.164,1.874,68.698,DIRECT,4.249
+clinc150,test,clinc_test_0302,give me a summary of today's meetings,DIRECT,llm_majority,llm_majority,False,CONDITIONAL,DIRECT,DIRECT,0.002,3.898,1.87,47.553,CONDITIONAL,4.011
+constructed_in_domain,test,dora_rt_test_con_001,Sort out my notes and stuff.,CONDITIONAL,human_verified,human,True,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.004,0.004,0.003,89.383,CONDITIONAL,2.965
+constructed_in_domain,test,dora_rt_test_con_002,Update my dentist appointment to another room.,CONDITIONAL,human_verified,human,False,DIRECT,DIRECT,DECOMPOSE,0.003,2.999,3.913,89.331,CONDITIONAL,2.838
+constructed_in_domain,test,dora_rt_test_con_003,Change it to tomorrow evening.,CONDITIONAL,human_verified,human,False,CONDITIONAL,DIRECT,DECOMPOSE,0.002,2.798,3.201,89.46,CONDITIONAL,3.17
+constructed_in_domain,test,dora_rt_test_con_004,Remind me to take my medication.,CONDITIONAL,human_verified,human,False,CONDITIONAL,DECOMPOSE,DIRECT,0.003,2.81,2.026,47.449,CONDITIONAL,2.978
+constructed_in_domain,test,dora_rt_test_con_005,Send an email to Dr. Mehreen with the draft PDF.,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,DIRECT,0.003,3.045,1.875,47.621,CONDITIONAL,3.301
+constructed_in_domain,test,dora_rt_test_con_006,"Thanks, that helps a lot!",CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,DIRECT,0.002,3.017,2.02,47.7,CONDITIONAL,2.814
+constructed_in_domain,test,dora_rt_test_con_007,Compare precision and recall for imbalanced routing.,CONDITIONAL,human_verified,human,True,DECOMPOSE,DECOMPOSE,CONDITIONAL,0.001,0.003,0.002,68.663,DIRECT,2.935
+constructed_in_domain,test,dora_rt_test_con_008,Sign and encrypt the PDF contract.,CONDITIONAL,human_verified,human,True,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.0,0.001,0.0,89.732,CONDITIONAL,2.944
+constructed_in_domain,test,dora_rt_test_con_009,Cancel one of my tasks.,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,DIRECT,0.003,2.921,1.796,48.294,CONDITIONAL,2.831
+constructed_in_domain,test,dora_rt_test_con_010,Remove the old entry from my list.,CONDITIONAL,human_verified,human,False,CONDITIONAL,DIRECT,DECOMPOSE,0.002,2.822,1.787,90.384,CONDITIONAL,3.037
+constructed_in_domain,test,dora_rt_test_con_011,Book a train ticket from Islamabad to Lahore.,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,DIRECT,0.003,2.832,1.778,47.587,CONDITIONAL,2.987
+constructed_in_domain,test,dora_rt_test_con_012,Postpone reminder REM205.,CONDITIONAL,human_verified,human,False,CONDITIONAL,DECOMPOSE,DECOMPOSE,0.002,2.761,2.183,89.564,DIRECT,4.32
+constructed_in_domain,test,dora_rt_test_con_013,Maybe clean up my reminders later.,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.004,2.763,1.828,68.333,DIRECT,4.123
+constructed_in_domain,test,dora_rt_test_con_014,I might want to adjust the schedule for Friday.,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.003,3.204,1.786,89.605,CONDITIONAL,4.28
+constructed_in_domain,test,dora_rt_test_con_015,Create a note on pros and cons.,CONDITIONAL,human_verified,human,True,DECOMPOSE,DECOMPOSE,DIRECT,0.001,0.004,0.002,47.481,DECOMPOSE,4.279
+constructed_in_domain,test,dora_rt_test_con_016,Rename that report file.,CONDITIONAL,human_verified,human,False,DIRECT,DIRECT,DECOMPOSE,0.002,2.899,1.777,89.338,DIRECT,4.152
+constructed_in_domain,test,dora_rt_test_con_017,Save a quick note about the seminar.,CONDITIONAL,human_verified,human,False,CONDITIONAL,DIRECT,DIRECT,0.003,2.846,1.788,47.939,DIRECT,4.197
+constructed_in_domain,test,dora_rt_test_con_018,Schedule a research and development workshop.,CONDITIONAL,human_verified,human,True,DECOMPOSE,DECOMPOSE,DIRECT,0.001,0.004,0.002,47.525,DECOMPOSE,4.23
+constructed_in_domain,test,dora_rt_test_con_019,How does cosine similarity work in sentence embeddings?,CONDITIONAL,human_verified,human,False,CONDITIONAL,CONDITIONAL,CONDITIONAL,0.003,3.025,1.991,68.7,CONDITIONAL,4.463
+constructed_in_domain,test,dora_rt_test_con_020,Do something with the budget document.,CONDITIONAL,human_verified,human,False,CONDITIONAL,DIRECT,DECOMPOSE,0.002,4.757,1.828,89.373,DIRECT,3.968
+constructed_in_domain,test,dora_rt_test_dec_001,List my calendar events for 2026-12-20 and show my high-priority tasks.,DECOMPOSE,human_verified,human,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.005,0.002,92.043,DIRECT,4.437
+constructed_in_domain,test,dora_rt_test_dec_002,"Rename data/temp.csv to eval_v2.csv, then read data/eval_v2.csv.",DECOMPOSE,human_verified,human,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.002,0.001,91.386,DECOMPOSE,5.379
+constructed_in_domain,test,dora_rt_test_dec_003,Clear task TSK610 as done while creating a reminder to archive logs on 2026-12-30 at 18:00.,DECOMPOSE,human_verified,human,True,CONDITIONAL,DIRECT,DECOMPOSE,0.008,5.39,1.965,92.386,DIRECT,4.947
+constructed_in_domain,test,dora_rt_test_dec_004,Move reports/v1.pdf to archive/v1.pdf as well as update task TSK310 due date to 2026-12-24.,DECOMPOSE,human_verified,human,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.005,0.003,92.51,DIRECT,5.239
+constructed_in_domain,test,dora_rt_test_dec_005,Show all my reminders and list files in documents.,DECOMPOSE,human_verified,human,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.002,0.001,89.419,DECOMPOSE,4.379
+constructed_in_domain,test,dora_rt_test_dec_006,Create a calendar event for Flight Check-in on 2026-12-23 at 07:00 and set a reminder to pack passport on 2026-12-22 at 20:00.,DIRECT,human_verified,human,False,DECOMPOSE,DECOMPOSE,DIRECT,0.002,0.003,0.002,51.222,DIRECT,5.733
+constructed_in_domain,test,dora_rt_test_dec_007,Show my low-priority tasks and show my reminders for 2026-12-19.,DIRECT,human_verified,human,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.001,0.001,91.828,DIRECT,4.497
+constructed_in_domain,test,dora_rt_test_dec_008,Check my tasks for today; also remind me to back up the drive on 2026-12-25 at 21:00.,DECOMPOSE,human_verified,human,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.001,0.001,92.261,DIRECT,4.92
+constructed_in_domain,test,dora_rt_test_dec_009,"Create a note titled Groceries with content: Milk and bread, then add a task to visit the store.",DECOMPOSE,human_verified,human,True,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.002,0.001,91.685,CONDITIONAL,4.761
+constructed_in_domain,test,dora_rt_test_dec_010,"Set a reminder for tomorrow at 9 AM, then send a WhatsApp message to Ali.",DECOMPOSE,human_verified,human,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.002,0.001,91.362,CONDITIONAL,4.452
+constructed_in_domain,test,dora_rt_test_dec_011,Update note NOTE405 content to Finalized draft and complete task TSK405.,DECOMPOSE,human_verified,human,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.002,0.001,91.6,DIRECT,4.443
+constructed_in_domain,test,dora_rt_test_dec_012,Search my notes for dataset splits and search files for manifest.,DECOMPOSE,human_verified,human,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.001,0.001,89.63,DECOMPOSE,4.421
+constructed_in_domain,test,dora_rt_test_dec_013,"Read note NOTE201, also list all files in reports.",DECOMPOSE,human_verified,human,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.001,0.001,89.52,DIRECT,4.404
+constructed_in_domain,test,dora_rt_test_dec_014,Update task TSK204 priority to high and update event EVT209 time to 16:00.,DECOMPOSE,human_verified,human,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.001,0.001,91.911,DIRECT,4.56
+constructed_in_domain,test,dora_rt_test_dec_015,Search my notes for research and development and create a task to summarize findings.,DECOMPOSE,human_verified,human,True,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.001,0.001,89.509,DECOMPOSE,4.485
+constructed_in_domain,test,dora_rt_test_dec_016,Create a reminder to call the clinic on 2026-12-21 at 10:00 plus create a task to collect lab results.,DECOMPOSE,human_verified,human,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.002,0.003,0.002,92.496,DIRECT,5.118
+constructed_in_domain,test,dora_rt_test_dec_017,Delete reminder REM112 and remove calendar event EVT119.,DECOMPOSE,human_verified,human,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.001,0.001,89.548,DIRECT,4.487
+constructed_in_domain,test,dora_rt_test_dec_018,Rename logs/run1.txt to baseline.txt and move it to archive/baseline.txt.,DECOMPOSE,human_verified,human,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.002,0.001,89.844,DIRECT,4.879
+constructed_in_domain,test,dora_rt_test_dec_019,Read file notes/agenda.md and create a note titled Meeting Agenda with content: Review Q4 milestones.,DECOMPOSE,human_verified,human,False,DECOMPOSE,DECOMPOSE,DIRECT,0.001,0.001,0.001,49.654,DECOMPOSE,5.002
+constructed_in_domain,test,dora_rt_test_dec_020,"Create a note titled Sprint Summary with content: All tests green, then mark task TSK108 as completed.",DECOMPOSE,human_verified,human,False,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.002,0.003,0.002,92.038,DIRECT,4.924
+constructed_in_domain,test,dora_rt_test_dir_001,Finish up task TSK305.,DIRECT,human_verified,human,False,DIRECT,DIRECT,DIRECT,0.001,4.081,1.82,47.546,DIRECT,4.018
+constructed_in_domain,test,dora_rt_test_dir_002,Browse files stored inside the invoices directory.,DIRECT,human_verified,human,False,DIRECT,CONDITIONAL,DECOMPOSE,0.002,4.245,1.839,89.357,DECOMPOSE,4.201
+constructed_in_domain,test,dora_rt_test_dir_003,Check off reminder REM208 as finished.,DIRECT,human_verified,human,False,CONDITIONAL,DECOMPOSE,DIRECT,0.003,4.213,1.876,47.571,DIRECT,4.294
+constructed_in_domain,test,dora_rt_test_dir_004,Clear appointment EVT204 from my schedule.,DIRECT,human_verified,human,False,DIRECT,DIRECT,DIRECT,0.003,4.292,1.872,47.683,DIRECT,4.215
+constructed_in_domain,test,dora_rt_test_dir_005,Change filename notes/raw_log.txt to clean_log.txt.,DIRECT,human_verified,human,False,DIRECT,DIRECT,DECOMPOSE,0.002,4.422,1.865,89.592,DIRECT,4.429
+constructed_in_domain,test,dora_rt_test_dir_006,Schedule a dentist checkup on 2026-12-18 at 10:30.,DIRECT,human_verified,human,False,CONDITIONAL,DIRECT,DIRECT,0.003,4.444,1.904,49.792,DIRECT,4.466
+constructed_in_domain,test,dora_rt_test_dir_007,Change the venue of event EVT310 to Auditorium B.,DIRECT,human_verified,human,False,DIRECT,DIRECT,DIRECT,0.002,4.417,2.001,47.845,DIRECT,4.667
+constructed_in_domain,test,dora_rt_test_dir_008,Look up quarterly review sessions on my calendar.,DIRECT,human_verified,human,False,DIRECT,CONDITIONAL,DIRECT,0.003,4.195,1.808,47.802,DIRECT,4.115
+constructed_in_domain,test,dora_rt_test_dir_009,Erase alert REM312 from my reminders.,DIRECT,human_verified,human,False,CONDITIONAL,DECOMPOSE,DIRECT,0.004,4.171,1.77,47.772,DIRECT,4.218
+constructed_in_domain,test,dora_rt_test_dir_010,Create a note titled Arts and Crafts with content: Buy acrylic paint and brushes.,DIRECT,human_verified,human,True,DECOMPOSE,DECOMPOSE,DIRECT,0.001,0.005,0.003,48.09,CONDITIONAL,4.609
+constructed_in_domain,test,dora_rt_test_dir_011,Display the text saved in note NOTE215.,DIRECT,human_verified,human,False,DIRECT,CONDITIONAL,DIRECT,0.002,4.084,2.161,47.81,DIRECT,4.339
+constructed_in_domain,test,dora_rt_test_dir_012,Locate all csv spreadsheets inside datasets.,DIRECT,human_verified,human,False,CONDITIONAL,CONDITIONAL,DECOMPOSE,0.002,4.402,1.796,89.344,DIRECT,4.338
+constructed_in_domain,test,dora_rt_test_dir_013,Purge note NOTE418.,DIRECT,human_verified,human,False,CONDITIONAL,DIRECT,DIRECT,0.002,4.114,1.844,47.696,DIRECT,4.033
+constructed_in_domain,test,dora_rt_test_dir_014,Filter my task backlog to medium priority items.,DIRECT,human_verified,human,False,CONDITIONAL,DIRECT,DIRECT,0.004,4.091,1.835,47.723,DIRECT,4.242
+constructed_in_domain,test,dora_rt_test_dir_015,Create a task called Review supply and demand report.,DIRECT,human_verified,human,True,DECOMPOSE,DECOMPOSE,DIRECT,0.001,0.004,0.002,47.578,DECOMPOSE,4.355
+constructed_in_domain,test,dora_rt_test_dir_016,Pull up every calendar booking on 2026-12-22.,DIRECT,human_verified,human,False,DIRECT,DIRECT,DIRECT,0.002,4.175,1.832,49.72,DIRECT,4.252
+constructed_in_domain,test,dora_rt_test_dir_017,Book a calendar event for Research and Development sync on 2026-12-19 at 14:00.,DIRECT,human_verified,human,True,DECOMPOSE,DECOMPOSE,DIRECT,0.001,0.004,0.002,50.371,DIRECT,4.525
+constructed_in_domain,test,dora_rt_test_dir_018,Search my files for questions and answers.,DIRECT,human_verified,human,True,DECOMPOSE,DECOMPOSE,DECOMPOSE,0.001,0.002,0.001,89.439,CONDITIONAL,4.085
+constructed_in_domain,test,dora_rt_test_dir_019,Reschedule task TSK220 deadline to 2026-12-29.,DIRECT,human_verified,human,False,CONDITIONAL,DIRECT,DIRECT,0.004,4.668,2.018,49.774,DIRECT,4.725
+constructed_in_domain,test,dora_rt_test_dir_020,Shift reminder REM401 to 17:30.,DIRECT,human_verified,human,False,CONDITIONAL,DIRECT,DIRECT,0.003,4.356,1.824,47.816,DIRECT,4.267

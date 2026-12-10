@@ -1,0 +1,1169 @@
+{
+  "tracks": {
+    "clinc150": {
+      "n": 274,
+      "baseline_v1_th030": {
+        "n": 274,
+        "accuracy": 0.9015,
+        "macro_f1": 0.4664,
+        "present_class_macro_f1": 0.4664,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.865,
+            0.9343
+          ],
+          "macro_f1_ci95": [
+            0.3435,
+            0.5816
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.25,
+            "recall": 0.25,
+            "f1": 0.25,
+            "support": 8
+          },
+          "CONDITIONAL": {
+            "precision": 0.9798,
+            "recall": 0.9205,
+            "f1": 0.9492,
+            "support": 264
+          },
+          "DECOMPOSE": {
+            "precision": 0.1111,
+            "recall": 1.0,
+            "f1": 0.2,
+            "support": 2
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            5,
+            1
+          ],
+          [
+            6,
+            243,
+            15
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "executable_n": 10,
+        "false_abstentions_n": 5,
+        "false_abstention_rate": 0.5,
+        "direct_n": 8,
+        "direct_false_abstentions_n": 5,
+        "direct_false_abstention_rate": 0.625,
+        "conditional_n": 264,
+        "inappropriate_exec_n": 21,
+        "inappropriate_exec_rate": 0.0795,
+        "latency_ms": {
+          "mean": 2.365,
+          "median": 2.435,
+          "p95": 2.876
+        },
+        "gpu_latency_ms": {
+          "mean": 1.715,
+          "median": 1.773,
+          "p95": 2.088
+        }
+      },
+      "candidate_v2_th040": {
+        "n": 274,
+        "accuracy": 0.9051,
+        "macro_f1": 0.5385,
+        "present_class_macro_f1": 0.5385,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.8686,
+            0.938
+          ],
+          "macro_f1_ci95": [
+            0.4029,
+            0.6557
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.3125,
+            "recall": 0.625,
+            "f1": 0.4167,
+            "support": 8
+          },
+          "CONDITIONAL": {
+            "precision": 0.9877,
+            "recall": 0.9129,
+            "f1": 0.9488,
+            "support": 264
+          },
+          "DECOMPOSE": {
+            "precision": 0.1429,
+            "recall": 1.0,
+            "f1": 0.25,
+            "support": 2
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            5,
+            3,
+            0
+          ],
+          [
+            11,
+            241,
+            12
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "executable_n": 10,
+        "false_abstentions_n": 3,
+        "false_abstention_rate": 0.3,
+        "direct_n": 8,
+        "direct_false_abstentions_n": 3,
+        "direct_false_abstention_rate": 0.375,
+        "conditional_n": 264,
+        "inappropriate_exec_n": 23,
+        "inappropriate_exec_rate": 0.0871,
+        "latency_ms": {
+          "mean": 2.332,
+          "median": 2.411,
+          "p95": 2.832
+        },
+        "gpu_latency_ms": {
+          "mean": 1.717,
+          "median": 1.771,
+          "p95": 2.118
+        }
+      },
+      "paired_bootstrap_candidate_vs_baseline": {
+        "n": 274,
+        "alt_macro_f1": 0.5385,
+        "ref_macro_f1": 0.4664,
+        "diff_alt_minus_ref": 0.0721,
+        "bootstrap_95ci": [
+          -0.0253,
+          0.1684
+        ],
+        "significant_diff": false,
+        "significant_improvement": false
+      },
+      "reference_v6_baselines": {
+        "keyword_only": {
+          "n": 274,
+          "accuracy": 0.9307,
+          "macro_f1": 0.5583,
+          "bootstrap_95ci": {
+            "accuracy_ci95": [
+              0.8978,
+              0.9599
+            ],
+            "macro_f1_ci95": [
+              0.3749,
+              0.7046
+            ]
+          },
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.6,
+              "recall": 0.375,
+              "f1": 0.4615,
+              "support": 8
+            },
+            "CONDITIONAL": {
+              "precision": 0.9804,
+              "recall": 0.947,
+              "f1": 0.9634,
+              "support": 264
+            },
+            "DECOMPOSE": {
+              "precision": 0.1429,
+              "recall": 1.0,
+              "f1": 0.25,
+              "support": 2
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              3,
+              5,
+              0
+            ],
+            [
+              2,
+              250,
+              12
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "latency_ms": {
+            "mean": 0.003,
+            "median": 0.002,
+            "p95": 0.005
+          }
+        },
+        "qwen_zero_shot_gpu": {
+          "n": 274,
+          "accuracy": 0.7336,
+          "macro_f1": 0.3875,
+          "bootstrap_95ci": {
+            "accuracy_ci95": [
+              0.6787,
+              0.7848
+            ],
+            "macro_f1_ci95": [
+              0.3132,
+              0.4651
+            ]
+          },
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.16,
+              "recall": 0.5,
+              "f1": 0.2424,
+              "support": 8
+            },
+            "CONDITIONAL": {
+              "precision": 0.9898,
+              "recall": 0.7386,
+              "f1": 0.846,
+              "support": 264
+            },
+            "DECOMPOSE": {
+              "precision": 0.0385,
+              "recall": 1.0,
+              "f1": 0.0741,
+              "support": 2
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              4,
+              2,
+              2
+            ],
+            [
+              21,
+              195,
+              48
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "latency_ms": {
+            "mean": 70.744,
+            "median": 68.578,
+            "p95": 89.713
+          },
+          "peak_gpu_memory_gb": 5.94
+        },
+        "linear_head_v1_cpu": {
+          "n": 274,
+          "accuracy": 0.9161,
+          "macro_f1": 0.3187,
+          "bootstrap_95ci": {
+            "accuracy_ci95": [
+              0.8832,
+              0.9453
+            ],
+            "macro_f1_ci95": [
+              0.3127,
+              0.324
+            ]
+          },
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 8
+            },
+            "CONDITIONAL": {
+              "precision": 0.9617,
+              "recall": 0.9508,
+              "f1": 0.9562,
+              "support": 264
+            },
+            "DECOMPOSE": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              8,
+              0
+            ],
+            [
+              12,
+              251,
+              1
+            ],
+            [
+              0,
+              2,
+              0
+            ]
+          ],
+          "latency_ms": {
+            "mean": 4.124,
+            "median": 4.144,
+            "p95": 4.516
+          }
+        }
+      },
+      "tier_breakdown": {
+        "human_verified": {
+          "n": 27,
+          "baseline_v1_th030": {
+            "n": 27,
+            "accuracy": 0.8889,
+            "macro_f1": 0.3137,
+            "present_class_macro_f1": 0.4706,
+            "bootstrap_95ci": {
+              "accuracy_ci95": [
+                0.7407,
+                1.0
+              ],
+              "macro_f1_ci95": [
+                0.2837,
+                0.3333
+              ]
+            },
+            "per_class": {
+              "DIRECT": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1
+              },
+              "CONDITIONAL": {
+                "precision": 0.96,
+                "recall": 0.9231,
+                "f1": 0.9412,
+                "support": 26
+              },
+              "DECOMPOSE": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              }
+            },
+            "confusion_matrix_labels": [
+              "DIRECT",
+              "CONDITIONAL",
+              "DECOMPOSE"
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                24,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "executable_n": 1,
+            "false_abstentions_n": 1,
+            "false_abstention_rate": 1.0,
+            "direct_n": 1,
+            "direct_false_abstentions_n": 1,
+            "direct_false_abstention_rate": 1.0,
+            "conditional_n": 26,
+            "inappropriate_exec_n": 2,
+            "inappropriate_exec_rate": 0.0769
+          },
+          "candidate_v2_th040": {
+            "n": 27,
+            "accuracy": 0.7778,
+            "macro_f1": 0.2917,
+            "present_class_macro_f1": 0.4375,
+            "bootstrap_95ci": {
+              "accuracy_ci95": [
+                0.6296,
+                0.9259
+              ],
+              "macro_f1_ci95": [
+                0.2576,
+                0.3205
+              ]
+            },
+            "per_class": {
+              "DIRECT": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 1
+              },
+              "CONDITIONAL": {
+                "precision": 0.9545,
+                "recall": 0.8077,
+                "f1": 0.875,
+                "support": 26
+              },
+              "DECOMPOSE": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              }
+            },
+            "confusion_matrix_labels": [
+              "DIRECT",
+              "CONDITIONAL",
+              "DECOMPOSE"
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                5,
+                21,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "executable_n": 1,
+            "false_abstentions_n": 1,
+            "false_abstention_rate": 1.0,
+            "direct_n": 1,
+            "direct_false_abstentions_n": 1,
+            "direct_false_abstention_rate": 1.0,
+            "conditional_n": 26,
+            "inappropriate_exec_n": 5,
+            "inappropriate_exec_rate": 0.1923
+          },
+          "paired_bootstrap": {
+            "n": 27,
+            "alt_macro_f1": 0.2917,
+            "ref_macro_f1": 0.3137,
+            "diff_alt_minus_ref": -0.0221,
+            "bootstrap_95ci": [
+              -0.0538,
+              0.0
+            ],
+            "significant_diff": false,
+            "significant_improvement": false
+          }
+        },
+        "llm_agreed": {
+          "n": 201,
+          "baseline_v1_th030": {
+            "n": 201,
+            "accuracy": 0.9453,
+            "macro_f1": 0.3795,
+            "present_class_macro_f1": 0.5692,
+            "bootstrap_95ci": {
+              "accuracy_ci95": [
+                0.9104,
+                0.9751
+              ],
+              "macro_f1_ci95": [
+                0.3195,
+                0.4812
+              ]
+            },
+            "per_class": {
+              "DIRECT": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "CONDITIONAL": {
+                "precision": 1.0,
+                "recall": 0.945,
+                "f1": 0.9717,
+                "support": 200
+              },
+              "DECOMPOSE": {
+                "precision": 0.0909,
+                "recall": 1.0,
+                "f1": 0.1667,
+                "support": 1
+              }
+            },
+            "confusion_matrix_labels": [
+              "DIRECT",
+              "CONDITIONAL",
+              "DECOMPOSE"
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                189,
+                10
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "executable_n": 1,
+            "false_abstentions_n": 0,
+            "false_abstention_rate": 0.0,
+            "direct_n": 0,
+            "direct_false_abstentions_n": 0,
+            "direct_false_abstention_rate": null,
+            "conditional_n": 200,
+            "inappropriate_exec_n": 11,
+            "inappropriate_exec_rate": 0.055
+          },
+          "candidate_v2_th040": {
+            "n": 201,
+            "accuracy": 0.9552,
+            "macro_f1": 0.3923,
+            "present_class_macro_f1": 0.5885,
+            "bootstrap_95ci": {
+              "accuracy_ci95": [
+                0.9204,
+                0.9801
+              ],
+              "macro_f1_ci95": [
+                0.3213,
+                0.51
+              ]
+            },
+            "per_class": {
+              "DIRECT": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "CONDITIONAL": {
+                "precision": 1.0,
+                "recall": 0.955,
+                "f1": 0.977,
+                "support": 200
+              },
+              "DECOMPOSE": {
+                "precision": 0.1111,
+                "recall": 1.0,
+                "f1": 0.2,
+                "support": 1
+              }
+            },
+            "confusion_matrix_labels": [
+              "DIRECT",
+              "CONDITIONAL",
+              "DECOMPOSE"
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                191,
+                8
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "executable_n": 1,
+            "false_abstentions_n": 0,
+            "false_abstention_rate": 0.0,
+            "direct_n": 0,
+            "direct_false_abstentions_n": 0,
+            "direct_false_abstention_rate": null,
+            "conditional_n": 200,
+            "inappropriate_exec_n": 9,
+            "inappropriate_exec_rate": 0.045
+          },
+          "paired_bootstrap": {
+            "n": 201,
+            "alt_macro_f1": 0.3923,
+            "ref_macro_f1": 0.3795,
+            "diff_alt_minus_ref": 0.0129,
+            "bootstrap_95ci": [
+              0.0,
+              0.0481
+            ],
+            "significant_diff": false,
+            "significant_improvement": false
+          }
+        },
+        "llm_majority": {
+          "n": 46,
+          "baseline_v1_th030": {
+            "n": 46,
+            "accuracy": 0.7174,
+            "macro_f1": 0.4756,
+            "present_class_macro_f1": 0.4756,
+            "bootstrap_95ci": {
+              "accuracy_ci95": [
+                0.587,
+                0.8478
+              ],
+              "macro_f1_ci95": [
+                0.2833,
+                0.6787
+              ]
+            },
+            "per_class": {
+              "DIRECT": {
+                "precision": 0.3333,
+                "recall": 0.2857,
+                "f1": 0.3077,
+                "support": 7
+              },
+              "CONDITIONAL": {
+                "precision": 0.8824,
+                "recall": 0.7895,
+                "f1": 0.8333,
+                "support": 38
+              },
+              "DECOMPOSE": {
+                "precision": 0.1667,
+                "recall": 1.0,
+                "f1": 0.2857,
+                "support": 1
+              }
+            },
+            "confusion_matrix_labels": [
+              "DIRECT",
+              "CONDITIONAL",
+              "DECOMPOSE"
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                4,
+                1
+              ],
+              [
+                4,
+                30,
+                4
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "executable_n": 8,
+            "false_abstentions_n": 4,
+            "false_abstention_rate": 0.5,
+            "direct_n": 7,
+            "direct_false_abstentions_n": 4,
+            "direct_false_abstention_rate": 0.5714,
+            "conditional_n": 38,
+            "inappropriate_exec_n": 8,
+            "inappropriate_exec_rate": 0.2105
+          },
+          "candidate_v2_th040": {
+            "n": 46,
+            "accuracy": 0.7609,
+            "macro_f1": 0.5874,
+            "present_class_macro_f1": 0.5874,
+            "bootstrap_95ci": {
+              "accuracy_ci95": [
+                0.6304,
+                0.8696
+              ],
+              "macro_f1_ci95": [
+                0.3904,
+                0.7782
+              ]
+            },
+            "per_class": {
+              "DIRECT": {
+                "precision": 0.5,
+                "recall": 0.7143,
+                "f1": 0.5882,
+                "support": 7
+              },
+              "CONDITIONAL": {
+                "precision": 0.9355,
+                "recall": 0.7632,
+                "f1": 0.8406,
+                "support": 38
+              },
+              "DECOMPOSE": {
+                "precision": 0.2,
+                "recall": 1.0,
+                "f1": 0.3333,
+                "support": 1
+              }
+            },
+            "confusion_matrix_labels": [
+              "DIRECT",
+              "CONDITIONAL",
+              "DECOMPOSE"
+            ],
+            "confusion_matrix": [
+              [
+                5,
+                2,
+                0
+              ],
+              [
+                5,
+                29,
+                4
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "executable_n": 8,
+            "false_abstentions_n": 2,
+            "false_abstention_rate": 0.25,
+            "direct_n": 7,
+            "direct_false_abstentions_n": 2,
+            "direct_false_abstention_rate": 0.2857,
+            "conditional_n": 38,
+            "inappropriate_exec_n": 9,
+            "inappropriate_exec_rate": 0.2368
+          },
+          "paired_bootstrap": {
+            "n": 46,
+            "alt_macro_f1": 0.5874,
+            "ref_macro_f1": 0.4756,
+            "diff_alt_minus_ref": 0.1118,
+            "bootstrap_95ci": [
+              -0.0203,
+              0.2511
+            ],
+            "significant_diff": false,
+            "significant_improvement": false
+          }
+        }
+      }
+    },
+    "constructed_in_domain": {
+      "n": 60,
+      "baseline_v1_th030": {
+        "n": 60,
+        "accuracy": 0.5667,
+        "macro_f1": 0.5481,
+        "present_class_macro_f1": 0.5481,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.45,
+            0.6833
+          ],
+          "macro_f1_ci95": [
+            0.4227,
+            0.6573
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.5882,
+            "recall": 0.4545,
+            "f1": 0.5128,
+            "support": 22
+          },
+          "CONDITIONAL": {
+            "precision": 0.6364,
+            "recall": 0.35,
+            "f1": 0.4516,
+            "support": 20
+          },
+          "DECOMPOSE": {
+            "precision": 0.5312,
+            "recall": 0.9444,
+            "f1": 0.68,
+            "support": 18
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            10,
+            4,
+            8
+          ],
+          [
+            6,
+            7,
+            7
+          ],
+          [
+            1,
+            0,
+            17
+          ]
+        ],
+        "executable_n": 40,
+        "false_abstentions_n": 4,
+        "false_abstention_rate": 0.1,
+        "direct_n": 22,
+        "direct_false_abstentions_n": 4,
+        "direct_false_abstention_rate": 0.1818,
+        "conditional_n": 20,
+        "inappropriate_exec_n": 13,
+        "inappropriate_exec_rate": 0.65,
+        "latency_ms": {
+          "mean": 1.439,
+          "median": 2.338,
+          "p95": 3.039
+        },
+        "gpu_latency_ms": {
+          "mean": 0.978,
+          "median": 1.741,
+          "p95": 1.945
+        }
+      },
+      "candidate_v2_th040": {
+        "n": 60,
+        "accuracy": 0.5667,
+        "macro_f1": 0.5391,
+        "present_class_macro_f1": 0.5391,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.4496,
+            0.6833
+          ],
+          "macro_f1_ci95": [
+            0.4063,
+            0.6516
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.5217,
+            "recall": 0.5455,
+            "f1": 0.5333,
+            "support": 22
+          },
+          "CONDITIONAL": {
+            "precision": 0.5556,
+            "recall": 0.25,
+            "f1": 0.3448,
+            "support": 20
+          },
+          "DECOMPOSE": {
+            "precision": 0.6071,
+            "recall": 0.9444,
+            "f1": 0.7391,
+            "support": 18
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            12,
+            4,
+            6
+          ],
+          [
+            10,
+            5,
+            5
+          ],
+          [
+            1,
+            0,
+            17
+          ]
+        ],
+        "executable_n": 40,
+        "false_abstentions_n": 4,
+        "false_abstention_rate": 0.1,
+        "direct_n": 22,
+        "direct_false_abstentions_n": 4,
+        "direct_false_abstention_rate": 0.1818,
+        "conditional_n": 20,
+        "inappropriate_exec_n": 15,
+        "inappropriate_exec_rate": 0.75,
+        "latency_ms": {
+          "mean": 1.419,
+          "median": 2.324,
+          "p95": 3.052
+        },
+        "gpu_latency_ms": {
+          "mean": 0.971,
+          "median": 1.756,
+          "p95": 1.906
+        }
+      },
+      "paired_bootstrap_candidate_vs_baseline": {
+        "n": 60,
+        "alt_macro_f1": 0.5391,
+        "ref_macro_f1": 0.5481,
+        "diff_alt_minus_ref": -0.009,
+        "bootstrap_95ci": [
+          -0.1272,
+          0.1045
+        ],
+        "significant_diff": false,
+        "significant_improvement": false
+      },
+      "reference_v6_baselines": {
+        "keyword_only": {
+          "n": 60,
+          "accuracy": 0.6333,
+          "macro_f1": 0.6194,
+          "bootstrap_95ci": {
+            "accuracy_ci95": [
+              0.5167,
+              0.75
+            ],
+            "macro_f1_ci95": [
+              0.4997,
+              0.7357
+            ]
+          },
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.8,
+              "recall": 0.3636,
+              "f1": 0.5,
+              "support": 22
+            },
+            "CONDITIONAL": {
+              "precision": 0.5909,
+              "recall": 0.65,
+              "f1": 0.619,
+              "support": 20
+            },
+            "DECOMPOSE": {
+              "precision": 0.6071,
+              "recall": 0.9444,
+              "f1": 0.7391,
+              "support": 18
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              8,
+              8,
+              6
+            ],
+            [
+              2,
+              13,
+              5
+            ],
+            [
+              0,
+              1,
+              17
+            ]
+          ],
+          "latency_ms": {
+            "mean": 0.002,
+            "median": 0.002,
+            "p95": 0.004
+          }
+        },
+        "qwen_zero_shot_gpu": {
+          "n": 60,
+          "accuracy": 0.6167,
+          "macro_f1": 0.5544,
+          "bootstrap_95ci": {
+            "accuracy_ci95": [
+              0.5,
+              0.7333
+            ],
+            "macro_f1_ci95": [
+              0.4314,
+              0.6682
+            ]
+          },
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.6538,
+              "recall": 0.7727,
+              "f1": 0.7083,
+              "support": 22
+            },
+            "CONDITIONAL": {
+              "precision": 1.0,
+              "recall": 0.15,
+              "f1": 0.2609,
+              "support": 20
+            },
+            "DECOMPOSE": {
+              "precision": 0.5484,
+              "recall": 0.9444,
+              "f1": 0.6939,
+              "support": 18
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              17,
+              0,
+              5
+            ],
+            [
+              8,
+              3,
+              9
+            ],
+            [
+              1,
+              0,
+              17
+            ]
+          ],
+          "latency_ms": {
+            "mean": 71.094,
+            "median": 89.335,
+            "p95": 92.267
+          },
+          "peak_gpu_memory_gb": 5.943
+        },
+        "linear_head_v1_cpu": {
+          "n": 60,
+          "accuracy": 0.5833,
+          "macro_f1": 0.5562,
+          "bootstrap_95ci": {
+            "accuracy_ci95": [
+              0.4667,
+              0.7167
+            ],
+            "macro_f1_ci95": [
+              0.4274,
+              0.6774
+            ]
+          },
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.5143,
+              "recall": 0.8182,
+              "f1": 0.6316,
+              "support": 22
+            },
+            "CONDITIONAL": {
+              "precision": 0.75,
+              "recall": 0.6,
+              "f1": 0.6667,
+              "support": 20
+            },
+            "DECOMPOSE": {
+              "precision": 0.5556,
+              "recall": 0.2778,
+              "f1": 0.3704,
+              "support": 18
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              18,
+              2,
+              2
+            ],
+            [
+              6,
+              12,
+              2
+            ],
+            [
+              11,
+              2,
+              5
+            ]
+          ],
+          "latency_ms": {
+            "mean": 4.211,
+            "median": 4.329,
+            "p95": 5.124
+          }
+        }
+      }
+    }
+  }
+}

@@ -3,13 +3,15 @@
 
 Strictly derives labels from raw query text + DORA_ANNOTATION_POLICY prompt only.
 Never passes CLINC original_label, seed labels, MiniLM router outputs, or Qwen outputs.
+Persists smoke and full-run outputs separately, supports safe resume without duplicating
+or overwriting completed items, records per-item latency, and saves pass config + shuffle order.
 """
 
 import argparse
+import hashlib
 import json
 import random
 import re
-import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,7 +21,6 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RB_DIR = PROJECT_ROOT / "evaluation" / "router_benchmark"
-PROMPTS_DIR = RB_DIR / "prompts"
 
 PASS_CONFIGS = {
     1: {
@@ -29,10 +30,12 @@ PASS_CONFIGS = {
         "model_family": "Phi-3",
         "quantization": "float16",
         "use_4bit": False,
-        "prompt_file": "evaluation/router_benchmark/prompts/pass1_phi35_v2.txt",
-        "prompt_version": "pass1_phi35_v2",
+        "prompt_file": "evaluation/router_benchmark/prompts/pass1_phi35_v4.txt",
+        "prompt_version": "pass1_phi35_v4",
         "shuffle_seed": 101,
-        "output_file": "llm_pass1_phi35_v2.jsonl",
+        "output_file": "llm_pass1_phi35_v4.jsonl",
+        "smoke_file": "smoke_pass1_phi35_v4.jsonl",
+        "config_file": "llm_pass1_config_v4.json",
     },
     2: {
         "pass_id": "pass_2",
@@ -41,10 +44,12 @@ PASS_CONFIGS = {
         "model_family": "Mistral",
         "quantization": "4bit-nf4",
         "use_4bit": True,
-        "prompt_file": "evaluation/router_benchmark/prompts/pass2_mistral7b_v2.txt",
-        "prompt_version": "pass2_mistral7b_v2",
+        "prompt_file": "evaluation/router_benchmark/prompts/pass2_mistral7b_v4.txt",
+        "prompt_version": "pass2_mistral7b_v4",
         "shuffle_seed": 202,
-        "output_file": "llm_pass2_mistral7b_v2.jsonl",
+        "output_file": "llm_pass2_mistral7b_v4.jsonl",
+        "smoke_file": "smoke_pass2_mistral7b_v4.jsonl",
+        "config_file": "llm_pass2_config_v4.json",
     },
 }
 
@@ -57,6 +62,10 @@ INPUT_SPLITS = [
     ("constructed_in_domain", "validation", RB_DIR / "in_domain_validation_v2.jsonl"),
     ("constructed_in_domain", "test", RB_DIR / "in_domain_test_v2.jsonl"),
 ]
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def load_all_items() -> list[dict]:
@@ -79,11 +88,9 @@ def load_all_items() -> list[dict]:
 
 def parse_json_response(raw_text: str) -> tuple[dict | None, str]:
     cleaned = raw_text.strip()
-    # Strip markdown code fences if present
     cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
     cleaned = re.sub(r"\s*```$", "", cleaned)
 
-    # Try direct load, then first {...} block
     candidates = [cleaned]
     m = re.search(r"\{.*\}", cleaned, re.DOTALL)
     if m:
@@ -163,7 +170,7 @@ def normalize_output(parsed: dict | None, parse_status: str) -> dict:
 def load_model_and_tokenizer(cfg: dict):
     model_id = cfg["model_name"]
     rev = cfg["model_revision"]
-    print(f"Loading {model_id}@{rev} ({cfg['quantization']})...")
+    print(f"Loading {model_id}@{rev} ({cfg['quantization']})...", flush=True)
     tokenizer = AutoTokenizer.from_pretrained(model_id, revision=rev, trust_remote_code=False)
     tokenizer.padding_side = "left"
     if tokenizer.pad_token_id is None:
@@ -196,31 +203,107 @@ def load_model_and_tokenizer(cfg: dict):
     return model, tokenizer
 
 
-def run_pass(pass_num: int, limit: int | None = None, smoke: bool = False, batch_size: int = 8) -> None:
+def run_pass(
+    pass_num: int,
+    limit: int | None = None,
+    smoke: bool = False,
+    batch_size: int = 8,
+    resume: bool = False,
+) -> None:
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA required for local LLM annotation passes.")
 
     cfg = PASS_CONFIGS[pass_num]
-    prompt_template = (PROJECT_ROOT / cfg["prompt_file"]).read_text(encoding="utf-8")
+    prompt_path = PROJECT_ROOT / cfg["prompt_file"]
+    prompt_template = prompt_path.read_text(encoding="utf-8")
+    prompt_sha256 = sha256_text(prompt_template)
 
     items = load_all_items()
     rng = random.Random(cfg["shuffle_seed"])
     rng.shuffle(items)
-    if limit is not None:
+
+    # For smoke tests, sample diverse validation items (1 dora_rt_val_dir, 1 clinc_validation, 1 dora_rt_val_dec)
+    if smoke and limit is not None:
+        val_items = [it for it in items if it["source_split"] == "validation"]
+        selected = []
+        for target_pref in ("dora_rt_val_dir", "clinc_validation", "dora_rt_val_dec", "dora_rt_val_con"):
+            for it in val_items:
+                if it["example_id"].startswith(target_pref) and it not in selected:
+                    selected.append(it)
+                    break
+            if len(selected) == limit:
+                break
+        if len(selected) < limit:
+            for it in val_items:
+                if it not in selected:
+                    selected.append(it)
+                if len(selected) == limit:
+                    break
+        items = selected
+    elif limit is not None:
         items = items[:limit]
 
-    out_path = RB_DIR / cfg["output_file"]
-    if smoke:
-        out_path = RB_DIR / f"_smoke_{cfg['output_file']}"
+    out_path = RB_DIR / (cfg["smoke_file"] if smoke else cfg["output_file"])
+    config_path = RB_DIR / (f"_smoke_{cfg['config_file']}" if smoke else cfg["config_file"])
+
+    # Save config & exact shuffled item ID order
+    run_meta = {
+        "pass_id": cfg["pass_id"],
+        "smoke": smoke,
+        "model_name": cfg["model_name"],
+        "model_revision": cfg["model_revision"],
+        "model_family": cfg["model_family"],
+        "quantization": cfg["quantization"],
+        "temperature": 0.0,
+        "do_sample": False,
+        "max_new_tokens": 140,
+        "batch_size": batch_size,
+        "prompt_file": cfg["prompt_file"],
+        "prompt_version": cfg["prompt_version"],
+        "prompt_sha256": prompt_sha256,
+        "shuffle_seed": cfg["shuffle_seed"],
+        "total_items": len(items),
+        "shuffled_example_ids": [it["example_id"] for it in items],
+        "output_file": str(out_path.relative_to(PROJECT_ROOT)),
+        "started_at_utc": datetime.now(timezone.utc).isoformat(),
+    }
+    config_path.write_text(json.dumps(run_meta, indent=2) + "\n", encoding="utf-8")
+
+    existing_map: dict[str, dict] = {}
+    if resume and out_path.exists():
+        for line in out_path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                existing_map[r["example_id"]] = r
+        print(f"Resuming {cfg['pass_id']} from {out_path}: {len(existing_map)} already saved.", flush=True)
+    elif out_path.exists() and not smoke:
+        raise FileExistsError(
+            f"{out_path} already exists. Pass --resume to continue or use a new versioned filename."
+        )
+
+    pending_items = [
+        (order_idx, it)
+        for order_idx, it in enumerate(items, start=1)
+        if it["example_id"] not in existing_map
+    ]
+    results = [existing_map[it["example_id"]] for it in items if it["example_id"] in existing_map]
+
+    if not pending_items:
+        print(f"All {len(items)} items already completed in {out_path}.", flush=True)
+        return
 
     model, tokenizer = load_model_and_tokenizer(cfg)
+    # Warm-up 1 short call before timing
+    warm_msg = tokenizer.apply_chat_template([{"role": "user", "content": "Reply with {\"ok\": true}."}], tokenize=False, add_generation_prompt=True)
+    warm_in = tokenizer(warm_msg, return_tensors="pt").to(model.device)
+    with torch.inference_mode():
+        model.generate(**warm_in, max_new_tokens=10, do_sample=False, pad_token_id=tokenizer.pad_token_id)
 
-    results = []
     t_start = time.perf_counter()
-    for start in range(0, len(items), batch_size):
-        batch = items[start : start + batch_size]
+    for b_start in range(0, len(pending_items), batch_size):
+        batch_pairs = pending_items[b_start : b_start + batch_size]
         formatted_prompts = []
-        for item in batch:
+        for _, item in batch_pairs:
             prompt_text = prompt_template.replace("{query}", item["text"])
             messages = [{"role": "user", "content": prompt_text}]
             formatted_prompts.append(
@@ -229,6 +312,8 @@ def run_pass(pass_num: int, limit: int | None = None, smoke: bool = False, batch
         inputs = tokenizer(formatted_prompts, return_tensors="pt", padding=True).to(model.device)
         prompt_width = inputs["input_ids"].shape[1]
 
+        torch.cuda.synchronize()
+        b_t0 = time.perf_counter()
         with torch.inference_mode():
             out_ids = model.generate(
                 **inputs,
@@ -236,10 +321,13 @@ def run_pass(pass_num: int, limit: int | None = None, smoke: bool = False, batch
                 do_sample=False,
                 pad_token_id=tokenizer.pad_token_id,
             )
+        torch.cuda.synchronize()
+        batch_elapsed = time.perf_counter() - b_t0
+        per_item_latency = round(batch_elapsed / len(batch_pairs), 4)
 
         now_utc = datetime.now(timezone.utc).isoformat()
-        for offset, item in enumerate(batch):
-            idx = start + offset + 1
+        new_records = []
+        for offset, (order_idx, item) in enumerate(batch_pairs):
             gen_ids = out_ids[offset, prompt_width:]
             raw_resp = tokenizer.decode(gen_ids, skip_special_tokens=True).strip()
             parsed, parse_status = parse_json_response(raw_resp)
@@ -258,6 +346,8 @@ def run_pass(pass_num: int, limit: int | None = None, smoke: bool = False, batch
                 "component_actions": norm["component_actions"],
                 "rationale": norm["rationale"],
                 "confidence": norm["confidence"],
+                "latency_seconds": per_item_latency,
+                "batch_size": len(batch_pairs),
                 "model_name": cfg["model_name"],
                 "model_version": cfg["model_revision"],
                 "model_family": cfg["model_family"],
@@ -265,9 +355,10 @@ def run_pass(pass_num: int, limit: int | None = None, smoke: bool = False, batch
                 "temperature": 0.0,
                 "prompt_file": cfg["prompt_file"],
                 "prompt_version": cfg["prompt_version"],
+                "prompt_sha256": prompt_sha256,
                 "pass_id": cfg["pass_id"],
                 "shuffle_seed": cfg["shuffle_seed"],
-                "pass_order_index": idx,
+                "pass_order_index": order_idx,
                 "annotated_at_utc": now_utc,
                 "review_status": "pass_raw",
                 "parse_status": norm["parse_status"],
@@ -278,50 +369,49 @@ def run_pass(pass_num: int, limit: int | None = None, smoke: bool = False, batch
                     "model_revision": cfg["model_revision"],
                     "prompt_version": cfg["prompt_version"],
                     "prompt_file": cfg["prompt_file"],
-                    "pass_id": cfg["pass_id"],
+                    "prompt_sha256": prompt_sha256,
                     "temperature": 0.0,
+                    "pass_id": cfg["pass_id"],
                     "shuffle_seed": cfg["shuffle_seed"],
                     "policy_reference": "training/datasets/DORA_ANNOTATION_POLICY.md",
                     "derived_from_router_or_qwen": False,
                 },
             }
+            new_records.append(record)
             results.append(record)
 
+        # Append incrementally so nothing is lost on interruption and no duplicates occur
+        mode = "a" if (out_path.exists() and (resume or b_start > 0)) else "w"
+        with out_path.open(mode, encoding="utf-8") as f:
+            for r in new_records:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
         done_n = len(results)
-        if done_n % 32 == 0 or done_n == len(items):
+        if done_n % 32 == 0 or b_start + batch_size >= len(pending_items):
             elapsed = time.perf_counter() - t_start
             parse_ok = sum(r["parse_status"] == "ok" for r in results)
             print(
                 f"[{cfg['pass_id']}] {done_n}/{len(items)} | parse_ok={parse_ok}/{done_n} "
-                f"| elapsed={elapsed:.1f}s ({elapsed/done_n:.2f}s/item)"
+                f"| elapsed={elapsed:.1f}s | last_item_lat={per_item_latency:.2f}s",
+                flush=True,
             )
-            if not smoke:
-                with out_path.open("w", encoding="utf-8") as f:
-                    for r in results:
-                        f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     if smoke:
-        with out_path.open("w", encoding="utf-8") as f:
-         for r in results:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
-
-    print(f"Smoke test saved {len(results)} records to {out_path}")
-
-    for r in results:
-        print(json.dumps({
-            k: r[k] for k in (
-                "example_id",
-                "query",
-                "label",
-                "conditional_reason",
-                "tool_name",
-                "confidence",
-                "parse_status",
-                "rationale",
-            )
-        }, ensure_ascii=False))
+        print("\n=== SMOKE OUTPUT SAVED ===", out_path)
+        for r in results:
+            print(json.dumps({
+                "example_id": r["example_id"],
+                "query": r["query"],
+                "label": r["label"],
+                "conditional_reason": r["conditional_reason"],
+                "tool_name": r["tool_name"],
+                "confidence": r["confidence"],
+                "latency_seconds": r["latency_seconds"],
+                "parse_status": r["parse_status"],
+                "rationale": r["rationale"],
+            }, ensure_ascii=False))
     else:
-        print(f"Saved {len(results)} records to {out_path}")
+        print(f"Completed {len(results)} records -> {out_path}", flush=True)
 
 
 def main() -> None:
@@ -330,8 +420,15 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
-    run_pass(args.pass_id, limit=args.limit, smoke=args.smoke, batch_size=args.batch_size)
+    run_pass(
+        args.pass_id,
+        limit=args.limit,
+        smoke=args.smoke,
+        batch_size=args.batch_size,
+        resume=args.resume,
+    )
 
 
 if __name__ == "__main__":

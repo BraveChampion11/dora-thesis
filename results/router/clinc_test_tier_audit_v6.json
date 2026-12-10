@@ -1,0 +1,1044 @@
+{
+  "created_at_utc": "2026-12-10T10:34:00.325054+00:00",
+  "source_predictions_csv": "results/router/router_eval_test_v6_final_predictions.csv",
+  "subsets": {
+    "all_274": {
+      "n": 274,
+      "reference_class_counts": {
+        "CONDITIONAL": 264,
+        "DECOMPOSE": 2,
+        "DIRECT": 8
+      },
+      "routers": {
+        "keyword_pred": {
+          "label": "Keyword-only",
+          "n": 274,
+          "k_correct": 255,
+          "accuracy": 0.9307,
+          "accuracy_percent": 93.07,
+          "wilson_95ci_percent": [
+            89.42,
+            95.52
+          ],
+          "macro_f1_all_3_classes": 0.5583,
+          "macro_f1_present_classes_only": 0.5583,
+          "present_classes": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.6,
+              "recall": 0.375,
+              "f1": 0.4615,
+              "support": 8,
+              "predicted_count": 5
+            },
+            "CONDITIONAL": {
+              "precision": 0.9804,
+              "recall": 0.947,
+              "f1": 0.9634,
+              "support": 264,
+              "predicted_count": 255
+            },
+            "DECOMPOSE": {
+              "precision": 0.1429,
+              "recall": 1.0,
+              "f1": 0.25,
+              "support": 2,
+              "predicted_count": 14
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              3,
+              5,
+              0
+            ],
+            [
+              2,
+              250,
+              12
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        "minilm_pred": {
+          "label": "MiniLM SemanticRouter (th=0.30)",
+          "n": 274,
+          "k_correct": 247,
+          "accuracy": 0.9015,
+          "accuracy_percent": 90.15,
+          "wilson_95ci_percent": [
+            86.04,
+            93.14
+          ],
+          "macro_f1_all_3_classes": 0.4664,
+          "macro_f1_present_classes_only": 0.4664,
+          "present_classes": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.25,
+              "recall": 0.25,
+              "f1": 0.25,
+              "support": 8,
+              "predicted_count": 8
+            },
+            "CONDITIONAL": {
+              "precision": 0.9798,
+              "recall": 0.9205,
+              "f1": 0.9492,
+              "support": 264,
+              "predicted_count": 248
+            },
+            "DECOMPOSE": {
+              "precision": 0.1111,
+              "recall": 1.0,
+              "f1": 0.2,
+              "support": 2,
+              "predicted_count": 18
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              5,
+              1
+            ],
+            [
+              6,
+              243,
+              15
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        "linear_head_pred": {
+          "label": "LinearHeadRouterV1",
+          "n": 274,
+          "k_correct": 251,
+          "accuracy": 0.9161,
+          "accuracy_percent": 91.61,
+          "wilson_95ci_percent": [
+            87.72,
+            94.34
+          ],
+          "macro_f1_all_3_classes": 0.3187,
+          "macro_f1_present_classes_only": 0.3187,
+          "present_classes": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 8,
+              "predicted_count": 12
+            },
+            "CONDITIONAL": {
+              "precision": 0.9617,
+              "recall": 0.9508,
+              "f1": 0.9562,
+              "support": 264,
+              "predicted_count": 261
+            },
+            "DECOMPOSE": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "predicted_count": 1
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              8,
+              0
+            ],
+            [
+              12,
+              251,
+              1
+            ],
+            [
+              0,
+              2,
+              0
+            ]
+          ]
+        },
+        "qwen_pred": {
+          "label": "Qwen2.5-3B Zero-Shot",
+          "n": 274,
+          "k_correct": 201,
+          "accuracy": 0.7336,
+          "accuracy_percent": 73.36,
+          "wilson_95ci_percent": [
+            67.83,
+            78.24
+          ],
+          "macro_f1_all_3_classes": 0.3875,
+          "macro_f1_present_classes_only": 0.3875,
+          "present_classes": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.16,
+              "recall": 0.5,
+              "f1": 0.2424,
+              "support": 8,
+              "predicted_count": 25
+            },
+            "CONDITIONAL": {
+              "precision": 0.9898,
+              "recall": 0.7386,
+              "f1": 0.846,
+              "support": 264,
+              "predicted_count": 197
+            },
+            "DECOMPOSE": {
+              "precision": 0.0385,
+              "recall": 1.0,
+              "f1": 0.0741,
+              "support": 2,
+              "predicted_count": 52
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              4,
+              2,
+              2
+            ],
+            [
+              21,
+              195,
+              48
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "human_verified_27": {
+      "n": 27,
+      "reference_class_counts": {
+        "CONDITIONAL": 26,
+        "DIRECT": 1
+      },
+      "routers": {
+        "keyword_pred": {
+          "label": "Keyword-only",
+          "n": 27,
+          "k_correct": 26,
+          "accuracy": 0.963,
+          "accuracy_percent": 96.3,
+          "wilson_95ci_percent": [
+            81.72,
+            99.34
+          ],
+          "macro_f1_all_3_classes": 0.327,
+          "macro_f1_present_classes_only": 0.4906,
+          "present_classes": [
+            "DIRECT",
+            "CONDITIONAL"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "predicted_count": 0
+            },
+            "CONDITIONAL": {
+              "precision": 0.963,
+              "recall": 1.0,
+              "f1": 0.9811,
+              "support": 26,
+              "predicted_count": 27
+            },
+            "DECOMPOSE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "support": 0,
+              "predicted_count": 0
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              26,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "minilm_pred": {
+          "label": "MiniLM SemanticRouter (th=0.30)",
+          "n": 27,
+          "k_correct": 24,
+          "accuracy": 0.8889,
+          "accuracy_percent": 88.89,
+          "wilson_95ci_percent": [
+            71.94,
+            96.15
+          ],
+          "macro_f1_all_3_classes": 0.3137,
+          "macro_f1_present_classes_only": 0.4706,
+          "present_classes": [
+            "DIRECT",
+            "CONDITIONAL"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "predicted_count": 1
+            },
+            "CONDITIONAL": {
+              "precision": 0.96,
+              "recall": 0.9231,
+              "f1": 0.9412,
+              "support": 26,
+              "predicted_count": 25
+            },
+            "DECOMPOSE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "support": 0,
+              "predicted_count": 1
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              24,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "linear_head_pred": {
+          "label": "LinearHeadRouterV1",
+          "n": 27,
+          "k_correct": 26,
+          "accuracy": 0.963,
+          "accuracy_percent": 96.3,
+          "wilson_95ci_percent": [
+            81.72,
+            99.34
+          ],
+          "macro_f1_all_3_classes": 0.327,
+          "macro_f1_present_classes_only": 0.4906,
+          "present_classes": [
+            "DIRECT",
+            "CONDITIONAL"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "predicted_count": 0
+            },
+            "CONDITIONAL": {
+              "precision": 0.963,
+              "recall": 1.0,
+              "f1": 0.9811,
+              "support": 26,
+              "predicted_count": 27
+            },
+            "DECOMPOSE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "support": 0,
+              "predicted_count": 0
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              26,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "qwen_pred": {
+          "label": "Qwen2.5-3B Zero-Shot",
+          "n": 27,
+          "k_correct": 18,
+          "accuracy": 0.6667,
+          "accuracy_percent": 66.67,
+          "wilson_95ci_percent": [
+            47.82,
+            81.36
+          ],
+          "macro_f1_all_3_classes": 0.2727,
+          "macro_f1_present_classes_only": 0.4091,
+          "present_classes": [
+            "DIRECT",
+            "CONDITIONAL"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "predicted_count": 5
+            },
+            "CONDITIONAL": {
+              "precision": 1.0,
+              "recall": 0.6923,
+              "f1": 0.8182,
+              "support": 26,
+              "predicted_count": 18
+            },
+            "DECOMPOSE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "support": 0,
+              "predicted_count": 4
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              5,
+              18,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "llm_agreed_201": {
+      "n": 201,
+      "reference_class_counts": {
+        "CONDITIONAL": 200,
+        "DECOMPOSE": 1
+      },
+      "routers": {
+        "keyword_pred": {
+          "label": "Keyword-only",
+          "n": 201,
+          "k_correct": 193,
+          "accuracy": 0.9602,
+          "accuracy_percent": 96.02,
+          "wilson_95ci_percent": [
+            92.34,
+            97.97
+          ],
+          "macro_f1_all_3_classes": 0.3932,
+          "macro_f1_present_classes_only": 0.5898,
+          "present_classes": [
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "support": 0,
+              "predicted_count": 0
+            },
+            "CONDITIONAL": {
+              "precision": 1.0,
+              "recall": 0.96,
+              "f1": 0.9796,
+              "support": 200,
+              "predicted_count": 192
+            },
+            "DECOMPOSE": {
+              "precision": 0.1111,
+              "recall": 1.0,
+              "f1": 0.2,
+              "support": 1,
+              "predicted_count": 9
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              192,
+              8
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        "minilm_pred": {
+          "label": "MiniLM SemanticRouter (th=0.30)",
+          "n": 201,
+          "k_correct": 190,
+          "accuracy": 0.9453,
+          "accuracy_percent": 94.53,
+          "wilson_95ci_percent": [
+            90.47,
+            96.92
+          ],
+          "macro_f1_all_3_classes": 0.3795,
+          "macro_f1_present_classes_only": 0.5692,
+          "present_classes": [
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "support": 0,
+              "predicted_count": 1
+            },
+            "CONDITIONAL": {
+              "precision": 1.0,
+              "recall": 0.945,
+              "f1": 0.9717,
+              "support": 200,
+              "predicted_count": 189
+            },
+            "DECOMPOSE": {
+              "precision": 0.0909,
+              "recall": 1.0,
+              "f1": 0.1667,
+              "support": 1,
+              "predicted_count": 11
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              189,
+              10
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        "linear_head_pred": {
+          "label": "LinearHeadRouterV1",
+          "n": 201,
+          "k_correct": 189,
+          "accuracy": 0.9403,
+          "accuracy_percent": 94.03,
+          "wilson_95ci_percent": [
+            89.86,
+            96.55
+          ],
+          "macro_f1_all_3_classes": 0.3231,
+          "macro_f1_present_classes_only": 0.4846,
+          "present_classes": [
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "support": 0,
+              "predicted_count": 10
+            },
+            "CONDITIONAL": {
+              "precision": 0.9947,
+              "recall": 0.945,
+              "f1": 0.9692,
+              "support": 200,
+              "predicted_count": 190
+            },
+            "DECOMPOSE": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "predicted_count": 1
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              189,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        "qwen_pred": {
+          "label": "Qwen2.5-3B Zero-Shot",
+          "n": 201,
+          "k_correct": 159,
+          "accuracy": 0.791,
+          "accuracy_percent": 79.1,
+          "wilson_95ci_percent": [
+            72.96,
+            84.15
+          ],
+          "macro_f1_all_3_classes": 0.3133,
+          "macro_f1_present_classes_only": 0.4699,
+          "present_classes": [
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "support": 0,
+              "predicted_count": 9
+            },
+            "CONDITIONAL": {
+              "precision": 1.0,
+              "recall": 0.79,
+              "f1": 0.8827,
+              "support": 200,
+              "predicted_count": 158
+            },
+            "DECOMPOSE": {
+              "precision": 0.0294,
+              "recall": 1.0,
+              "f1": 0.0571,
+              "support": 1,
+              "predicted_count": 34
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              158,
+              33
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "llm_majority_46": {
+      "n": 46,
+      "reference_class_counts": {
+        "CONDITIONAL": 38,
+        "DECOMPOSE": 1,
+        "DIRECT": 7
+      },
+      "routers": {
+        "keyword_pred": {
+          "label": "Keyword-only",
+          "n": 46,
+          "k_correct": 36,
+          "accuracy": 0.7826,
+          "accuracy_percent": 78.26,
+          "wilson_95ci_percent": [
+            64.43,
+            87.74
+          ],
+          "macro_f1_all_3_classes": 0.5661,
+          "macro_f1_present_classes_only": 0.5661,
+          "present_classes": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.6,
+              "recall": 0.4286,
+              "f1": 0.5,
+              "support": 7,
+              "predicted_count": 5
+            },
+            "CONDITIONAL": {
+              "precision": 0.8889,
+              "recall": 0.8421,
+              "f1": 0.8649,
+              "support": 38,
+              "predicted_count": 36
+            },
+            "DECOMPOSE": {
+              "precision": 0.2,
+              "recall": 1.0,
+              "f1": 0.3333,
+              "support": 1,
+              "predicted_count": 5
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              3,
+              4,
+              0
+            ],
+            [
+              2,
+              32,
+              4
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        "minilm_pred": {
+          "label": "MiniLM SemanticRouter (th=0.30)",
+          "n": 46,
+          "k_correct": 33,
+          "accuracy": 0.7174,
+          "accuracy_percent": 71.74,
+          "wilson_95ci_percent": [
+            57.45,
+            82.68
+          ],
+          "macro_f1_all_3_classes": 0.4756,
+          "macro_f1_present_classes_only": 0.4756,
+          "present_classes": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.3333,
+              "recall": 0.2857,
+              "f1": 0.3077,
+              "support": 7,
+              "predicted_count": 6
+            },
+            "CONDITIONAL": {
+              "precision": 0.8824,
+              "recall": 0.7895,
+              "f1": 0.8333,
+              "support": 38,
+              "predicted_count": 34
+            },
+            "DECOMPOSE": {
+              "precision": 0.1667,
+              "recall": 1.0,
+              "f1": 0.2857,
+              "support": 1,
+              "predicted_count": 6
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              1
+            ],
+            [
+              4,
+              30,
+              4
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        "linear_head_pred": {
+          "label": "LinearHeadRouterV1",
+          "n": 46,
+          "k_correct": 36,
+          "accuracy": 0.7826,
+          "accuracy_percent": 78.26,
+          "wilson_95ci_percent": [
+            64.43,
+            87.74
+          ],
+          "macro_f1_all_3_classes": 0.2927,
+          "macro_f1_present_classes_only": 0.2927,
+          "present_classes": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 7,
+              "predicted_count": 2
+            },
+            "CONDITIONAL": {
+              "precision": 0.8182,
+              "recall": 0.9474,
+              "f1": 0.878,
+              "support": 38,
+              "predicted_count": 44
+            },
+            "DECOMPOSE": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "predicted_count": 0
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              7,
+              0
+            ],
+            [
+              2,
+              36,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        "qwen_pred": {
+          "label": "Qwen2.5-3B Zero-Shot",
+          "n": 46,
+          "k_correct": 24,
+          "accuracy": 0.5217,
+          "accuracy_percent": 52.17,
+          "wilson_95ci_percent": [
+            38.14,
+            65.88
+          ],
+          "macro_f1_all_3_classes": 0.4073,
+          "macro_f1_present_classes_only": 0.4073,
+          "present_classes": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "per_class": {
+            "DIRECT": {
+              "precision": 0.3636,
+              "recall": 0.5714,
+              "f1": 0.4444,
+              "support": 7,
+              "predicted_count": 11
+            },
+            "CONDITIONAL": {
+              "precision": 0.9048,
+              "recall": 0.5,
+              "f1": 0.6441,
+              "support": 38,
+              "predicted_count": 21
+            },
+            "DECOMPOSE": {
+              "precision": 0.0714,
+              "recall": 1.0,
+              "f1": 0.1333,
+              "support": 1,
+              "predicted_count": 14
+            }
+          },
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix": [
+            [
+              4,
+              2,
+              1
+            ],
+            [
+              7,
+              19,
+              12
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

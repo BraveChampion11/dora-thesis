@@ -1,11 +1,159 @@
 {
   "project": "DORA",
-  "artifact": "Router Benchmark Draft Manifest & Anchor Integrity Record",
-  "status": "draft",
-  "spec_version": "1.0-draft",
-  "created_at_utc": "2026-12-09T09:55:14.305824+00:00",
-  "random_seed": 42,
+  "artifact": "Frozen Router Benchmark Manifest & Integrity Record (v6)",
+  "status": "frozen",
+  "spec_version": "v6-frozen",
+  "frozen_at_utc": "2026-12-10T09:36:37.755989+00:00",
+  "prior_draft_backup": "evaluation/router_benchmark/benchmark_manifest_draft_pre_freeze_v1.json",
+  "random_seeds": {
+    "benchmark_split_and_spotcheck": 42,
+    "v6_opaque_shuffle": 20261210
+  },
+  "total_benchmark_examples": 497,
+  "overall_tier_counts": {
+    "human_verified": 130,
+    "llm_agreed": 301,
+    "llm_majority": 66
+  },
+  "reference_label_tiers": {
+    "human_verified": {
+      "description": "Blind human annotation by thesis author (v6 opaque CSVs). Overrides authored/LLM labels per pre-declared rule.",
+      "reference_label_source": "human",
+      "count": 130
+    },
+    "llm_agreed": {
+      "description": "Unreviewed CLINC150 items where Pass 1 (Phi-3.5-mini) and Pass 2 (Mistral-7B-Instruct-v0.3, normalized v5) agreed with min_confidence >= 0.8.",
+      "reference_label_source": "llm_agreed",
+      "count": 301
+    },
+    "llm_majority": {
+      "description": "Unreviewed CLINC150 items where Pass 1 and Pass 2 disagreed and the tie was broken by the v1 auto-draft (uses CLINC original_label; not independent of pipeline agent).",
+      "reference_label_source": "llm_majority",
+      "count": 66
+    }
+  },
+  "split_assignments": {
+    "clinc150_validation": {
+      "source": "clinc150",
+      "split": "validation",
+      "num_examples": 133,
+      "review_status_counts": {
+        "human_verified": 13,
+        "llm_agreed": 100,
+        "llm_majority": 20
+      },
+      "reference_label_source_counts": {
+        "human": 13,
+        "llm_agreed": 100,
+        "llm_majority": 20
+      },
+      "human_verified_examples": 13,
+      "llm_agreed_examples": 100,
+      "llm_majority_examples": 20
+    },
+    "clinc150_test": {
+      "source": "clinc150",
+      "split": "test",
+      "num_examples": 274,
+      "review_status_counts": {
+        "human_verified": 27,
+        "llm_agreed": 201,
+        "llm_majority": 46
+      },
+      "reference_label_source_counts": {
+        "human": 27,
+        "llm_agreed": 201,
+        "llm_majority": 46
+      },
+      "human_verified_examples": 27,
+      "llm_agreed_examples": 201,
+      "llm_majority_examples": 46
+    },
+    "constructed_in_domain_validation": {
+      "source": "constructed_in_domain",
+      "split": "validation",
+      "num_examples": 30,
+      "review_status_counts": {
+        "human_verified": 30
+      },
+      "reference_label_source_counts": {
+        "human": 30
+      },
+      "human_verified_examples": 30,
+      "llm_agreed_examples": 0,
+      "llm_majority_examples": 0
+    },
+    "constructed_in_domain_test": {
+      "source": "constructed_in_domain",
+      "split": "test",
+      "num_examples": 60,
+      "review_status_counts": {
+        "human_verified": 60
+      },
+      "reference_label_source_counts": {
+        "human": 60
+      },
+      "human_verified_examples": 60,
+      "llm_agreed_examples": 0,
+      "llm_majority_examples": 0
+    }
+  },
   "tracked_files": {
+    "evaluation/router_benchmark/adjudicated_benchmark_v6.jsonl": {
+      "sha256": "7082d3ccc11e7b777c27d6485aa1ba8a323e2f91cf31a063f20a699dcc855a08",
+      "bytes": 1131633,
+      "num_records": 497
+    },
+    "evaluation/router_benchmark/in_domain_90_blind_v6.csv": {
+      "sha256": "f0be872bcbe71640b9f1663e97e939efb6f1a62b648248a95321cf88231a0ead",
+      "bytes": 6036,
+      "num_records": 90
+    },
+    "evaluation/router_benchmark/in_domain_90_blind_v6_labelled.csv": {
+      "sha256": "ae34a205e3598df098e71a6f2e6767f0da8ac7548dcc182e2b08157f7c27518d",
+      "bytes": 7359,
+      "num_records": 90
+    },
+    "evaluation/router_benchmark/clinc_blind_spotcheck_v6.csv": {
+      "sha256": "ed2404b442ceb9bcc1afd8304457b1d53be26b282dd6fc613a2a64c2e3310557",
+      "bytes": 2006,
+      "num_records": 40
+    },
+    "evaluation/router_benchmark/clinc_blind_spotcheck_v6_labelled.csv": {
+      "sha256": "fcb70a880a389dff19a7c4e276ca35080ea973a68576bc6059b60db1a1503d32",
+      "bytes": 3263,
+      "num_records": 40
+    },
+    "evaluation/router_benchmark/v6_review_ingestion_log.json": {
+      "sha256": "d00d194a1d0136172a54df7e801b7f313dadda361b7b4c94d70f9f1d33390c3d",
+      "bytes": 1552,
+      "num_records": null
+    },
+    "evaluation/router_benchmark/V5_BLIND_FILES_LEAKAGE_NOTE.md": {
+      "sha256": "6795f3b10d5305b533e415e68476ec915755f945a530d6564f16034b6400ca30",
+      "bytes": 1226,
+      "num_records": null
+    },
+    "evaluation/router_benchmark/clinc_validation_clean_v2.jsonl": {
+      "sha256": "96e749241da4792ff68565d847ecaa1901b2afee76ce2f99549555e9dbb22259",
+      "bytes": 59966,
+      "num_records": 133
+    },
+    "evaluation/router_benchmark/clinc_test_clean_v2.jsonl": {
+      "sha256": "6bd3c953db3e2aa34e75a57602bf97337e79b04828840db2850aba872f20099d",
+      "bytes": 120393,
+      "num_records": 274
+    },
+    "evaluation/router_benchmark/in_domain_validation_v2.jsonl": {
+      "sha256": "10dc3ae52100bc331ccd62d896d40d29aba2c97af22f8b9eafdc4f361869a497",
+      "bytes": 11194,
+      "num_records": 30
+    },
+    "evaluation/router_benchmark/in_domain_test_v2.jsonl": {
+      "sha256": "dc8f6052166ef61826c816f53975b1fbf0a87af73048a3e9ca0099e81c500de5",
+      "bytes": 21888,
+      "num_records": 60
+    },
     "evaluation/router_benchmark/ROUTER_BENCHMARK_SPEC.md": {
       "sha256": "2e9500e87c442c24044ed85927afc2335699a97856a45a5dedbb89bfef9c08c7",
       "bytes": 6335,
@@ -27,8 +175,8 @@
       "num_records": null
     },
     "router/semantic_router.py": {
-      "sha256": "a1355e4af90aad5677ac2089a6518f32b512c68803ff96f626a3b246c98951b9",
-      "bytes": 18913,
+      "sha256": "d15f74900e2483fd61663c181b4375ec25fa4f7f740434dfe202111e189a0e13",
+      "bytes": 19006,
       "num_records": null
     },
     "training/datasets/raw/acquisition_manifest.json": {
@@ -72,11 +220,37 @@
       "num_records": 302
     }
   },
+  "restricted_files": {
+    "evaluation/router_benchmark/private/v6_item_id_mapping.jsonl": {
+      "sha256": "2510524a34485a899921f1a7c9dd942b876184e85a0ce2a6db5d9824be487d3e",
+      "bytes": 51586,
+      "num_records": 130,
+      "mode": "0o600",
+      "restricted": true,
+      "gitignored": true
+    },
+    "evaluation/router_benchmark/private/in_domain_90_authored_intended_v6.jsonl": {
+      "sha256": "d20e3b99c222212f49e8561944e505975d830e1e1b01bc889264c33b919cc3ce",
+      "bytes": 28672,
+      "num_records": 90,
+      "mode": "0o600",
+      "restricted": true,
+      "gitignored": true
+    },
+    "evaluation/router_benchmark/private/v6_adjudicated_and_pass_labels_restricted.jsonl": {
+      "sha256": "1f4cc158d7ef6f6bb0a8300d39763d8d9ca59558c7f0398b57878211f1ea1a71",
+      "bytes": 275818,
+      "num_records": 130,
+      "mode": "0o600",
+      "restricted": true,
+      "gitignored": true
+    }
+  },
   "router_anchors": {
     "source_file": "router/semantic_router.py",
-    "source_file_sha256": "a1355e4af90aad5677ac2089a6518f32b512c68803ff96f626a3b246c98951b9",
+    "source_file_sha256": "d15f74900e2483fd61663c181b4375ec25fa4f7f740434dfe202111e189a0e13",
     "embedding_model_name": "all-MiniLM-L6-v2",
-    "confidence_threshold": 0.4,
+    "confidence_threshold": 0.3,
     "decompose_markers": {
       "count": 8,
       "sha256": "fc1d90ac994c8861e780c0c18ca13a504550fc00963b570ba24c58845d90e159"
@@ -95,7 +269,6 @@
         "sha256": "1cd198064aefdae4004fe587d201be66d01e2017b3088fd68bb4c07ae23b1dda"
       }
     },
-    "combined_anchors_sha256": "98a335d1753045299806d7e99650560099d99a6288b21d98d4980496799e65cb",
-    "serialization_note": "SHA-256 of compact UTF-8 JSON array/object representation."
+    "combined_anchors_sha256": "98a335d1753045299806d7e99650560099d99a6288b21d98d4980496799e65cb"
   }
 }

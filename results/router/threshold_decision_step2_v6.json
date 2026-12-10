@@ -1,0 +1,206 @@
+{
+  "created_at_utc": "2026-12-10T09:37:30.457691+00:00",
+  "split": "validation_only",
+  "n_bootstrap": 2000,
+  "bootstrap_seed": 42,
+  "decision_rule": "Retain pre-declared default 0.30 unless an alternative demonstrates a macro-F1 improvement exceeding the paired bootstrap 95% CI (ci_low > 0).",
+  "final_decision": "RETAIN_0.30",
+  "retained_threshold": 0.3,
+  "paired_comparisons": {
+    "constructed_in_domain": {
+      "0.25_vs_0.30": {
+        "n": 30,
+        "alt_macro_f1": 0.4899,
+        "ref_macro_f1": 0.4749,
+        "observed_diff_alt_minus_ref": 0.015,
+        "bootstrap_95ci": [
+          -0.0718,
+          0.1137
+        ],
+        "distinguishable_from_zero": false,
+        "significant_improvement_over_ref": false
+      },
+      "0.20_vs_0.30": {
+        "n": 30,
+        "alt_macro_f1": 0.4936,
+        "ref_macro_f1": 0.4749,
+        "observed_diff_alt_minus_ref": 0.0187,
+        "bootstrap_95ci": [
+          -0.1101,
+          0.1508
+        ],
+        "distinguishable_from_zero": false,
+        "significant_improvement_over_ref": false
+      }
+    },
+    "clinc150": {
+      "0.25_vs_0.30": {
+        "n": 133,
+        "alt_macro_f1": 0.3176,
+        "ref_macro_f1": 0.3243,
+        "observed_diff_alt_minus_ref": -0.0067,
+        "bootstrap_95ci": [
+          -0.0135,
+          -0.0013
+        ],
+        "distinguishable_from_zero": true,
+        "significant_improvement_over_ref": false
+      },
+      "0.20_vs_0.30": {
+        "n": 133,
+        "alt_macro_f1": 0.3091,
+        "ref_macro_f1": 0.3243,
+        "observed_diff_alt_minus_ref": -0.0152,
+        "bootstrap_95ci": [
+          -0.025,
+          -0.0068
+        ],
+        "distinguishable_from_zero": true,
+        "significant_improvement_over_ref": false
+      }
+    }
+  },
+  "sensitivity_table": [
+    {
+      "track": "constructed_in_domain",
+      "n": 30,
+      "threshold": "0.20",
+      "accuracy": 0.5,
+      "macro_f1": 0.4936,
+      "direct_f1": 0.4,
+      "conditional_f1": 0.4444,
+      "decompose_f1": 0.6364
+    },
+    {
+      "track": "constructed_in_domain",
+      "n": 30,
+      "threshold": "0.25",
+      "accuracy": 0.5,
+      "macro_f1": 0.4899,
+      "direct_f1": 0.3333,
+      "conditional_f1": 0.5,
+      "decompose_f1": 0.6364
+    },
+    {
+      "track": "constructed_in_domain",
+      "n": 30,
+      "threshold": "0.30",
+      "accuracy": 0.5,
+      "macro_f1": 0.4749,
+      "direct_f1": 0.2667,
+      "conditional_f1": 0.5217,
+      "decompose_f1": 0.6364
+    },
+    {
+      "track": "constructed_in_domain",
+      "n": 30,
+      "threshold": "0.35",
+      "accuracy": 0.4667,
+      "macro_f1": 0.4298,
+      "direct_f1": 0.1429,
+      "conditional_f1": 0.48,
+      "decompose_f1": 0.6667
+    },
+    {
+      "track": "constructed_in_domain",
+      "n": 30,
+      "threshold": "0.40",
+      "accuracy": 0.4667,
+      "macro_f1": 0.3889,
+      "direct_f1": 0.0,
+      "conditional_f1": 0.5,
+      "decompose_f1": 0.6667
+    },
+    {
+      "track": "constructed_in_domain",
+      "n": 30,
+      "threshold": "0.45",
+      "accuracy": 0.4667,
+      "macro_f1": 0.3889,
+      "direct_f1": 0.0,
+      "conditional_f1": 0.5,
+      "decompose_f1": 0.6667
+    },
+    {
+      "track": "constructed_in_domain",
+      "n": 30,
+      "threshold": "0.50",
+      "accuracy": 0.5,
+      "macro_f1": 0.4061,
+      "direct_f1": 0.0,
+      "conditional_f1": 0.5517,
+      "decompose_f1": 0.6667
+    },
+    {
+      "track": "clinc150",
+      "n": 133,
+      "threshold": "0.20",
+      "accuracy": 0.8647,
+      "macro_f1": 0.3091,
+      "direct_f1": 0.0,
+      "conditional_f1": 0.9274,
+      "decompose_f1": 0.0
+    },
+    {
+      "track": "clinc150",
+      "n": 133,
+      "threshold": "0.25",
+      "accuracy": 0.9098,
+      "macro_f1": 0.3176,
+      "direct_f1": 0.0,
+      "conditional_f1": 0.9528,
+      "decompose_f1": 0.0
+    },
+    {
+      "track": "clinc150",
+      "n": 133,
+      "threshold": "0.30",
+      "accuracy": 0.9474,
+      "macro_f1": 0.3243,
+      "direct_f1": 0.0,
+      "conditional_f1": 0.973,
+      "decompose_f1": 0.0
+    },
+    {
+      "track": "clinc150",
+      "n": 133,
+      "threshold": "0.35",
+      "accuracy": 0.9474,
+      "macro_f1": 0.3243,
+      "direct_f1": 0.0,
+      "conditional_f1": 0.973,
+      "decompose_f1": 0.0
+    },
+    {
+      "track": "clinc150",
+      "n": 133,
+      "threshold": "0.40",
+      "accuracy": 0.9474,
+      "macro_f1": 0.3243,
+      "direct_f1": 0.0,
+      "conditional_f1": 0.973,
+      "decompose_f1": 0.0
+    },
+    {
+      "track": "clinc150",
+      "n": 133,
+      "threshold": "0.45",
+      "accuracy": 0.9474,
+      "macro_f1": 0.3243,
+      "direct_f1": 0.0,
+      "conditional_f1": 0.973,
+      "decompose_f1": 0.0
+    },
+    {
+      "track": "clinc150",
+      "n": 133,
+      "threshold": "0.50",
+      "accuracy": 0.9549,
+      "macro_f1": 0.3256,
+      "direct_f1": 0.0,
+      "conditional_f1": 0.9769,
+      "decompose_f1": 0.0
+    }
+  ],
+  "limitation_disclosure": "The macro-F1 selection criterion was not pre-declared before the initial threshold sweep. It was adopted after inspecting the results."
+}

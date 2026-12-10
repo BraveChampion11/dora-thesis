@@ -1,0 +1,35 @@
+{
+  "created_at_utc": "2026-12-10T11:13:53.466011+00:00",
+  "seed": 42,
+  "candidate_config": {
+    "variant": "v2_domain_subcentroids",
+    "threshold": 0.4
+  },
+  "baseline_config": {
+    "variant": "v1_baseline",
+    "threshold": 0.3
+  },
+  "short_circuit_conditional": true,
+  "executor_model": "Qwen/Qwen2.5-3B-Instruct",
+  "adapter_dir": "checkpoints/dora_lora/best_adapter",
+  "do_sample": false,
+  "max_new_tokens": 200,
+  "torch_version": "2.15.0+cu132",
+  "cuda_device": "NVIDIA RTX 4000 Ada Generation",
+  "integrity": {
+    "manifest_spec_version": "v6-frozen",
+    "hashes": {
+      "evaluation/router_benchmark/adjudicated_benchmark_v6.jsonl": "7082d3ccc11e7b777c27d6485aa1ba8a323e2f91cf31a063f20a699dcc855a08",
+      "router/semantic_router.py": "d15f74900e2483fd61663c181b4375ec25fa4f7f740434dfe202111e189a0e13",
+      "dora_config.py": "27616fd4d34237b8521171209784acca35cbeb9794c5c56fb4fb54dcd5c86de9",
+      "evaluation/schemas/tool_schemas.py": "72116e54fb1aca5cf5ec3f78983a6c6f44ba733e01087402a2bd6c1309c641de",
+      "router/semantic_router_variants_v1.py": "5f39d3db93f0bfb1f782f9bc5eeb79369c1d9186ca14fc9824652d36ea60c098",
+      "dora/pipeline.py": "23ff61551ffe8e0598f41931c6ea96ed38f0497af485c3e2f458b327baf7d4ec",
+      "evaluation/evaluate_router.py": "8046cd9a28f3ef4ab19f2629d6abfc8033246b35a833ed4b0b2a4626a7d05c48",
+      "evaluation/evaluate_pipeline_baselines.py": "35182bdf39c098360e9741a96aa9080c55b49b3377e6be1633336b8b793423f6",
+      "evaluation/datasets/base_eval_50.json": "902dba498dc2e410b83789bfa6cd6698f3ddbc24dd8673703d6abf97f8612d2b",
+      "evaluation/datasets/generalization_eval_45.json": "6d1087629b8e1e8c0c789399d6333f86f9318a77d92aaaa7dcaaf02523c22965",
+      "evaluation/router_benchmark/benchmark_manifest.json": "b1785ed889a569d5da00a368a7ca0eb316be01d8ded1f069a0f6b59eeafd786a"
+    }
+  }
+}

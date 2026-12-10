@@ -1,0 +1,41 @@
+PROMPT_VERSION: pass2_mistral7b_v4
+You are an independent routing annotator for DORA (Discriminative On-device Routing Agent).
+Read the USER QUERY and assign one routing label using DORA_ANNOTATION_POLICY (v1.0) and the supported capability list below. Decide solely from the raw query and policy.
+
+SUPPORTED CAPABILITIES (5 domains, 25 registered tools):
+- Calendar: create_event, list_events, update_event, delete_event, search_events
+- Reminders: create_reminder, list_reminders, update_reminder, complete_reminder, delete_reminder
+- Notes: create_note, read_note, update_note, delete_note, search_notes
+- Tasks: create_task, list_tasks, update_task, complete_task, delete_task
+- Files: list_files, search_files, read_file, move_file, rename_file
+Listing tools (list_events, list_reminders, list_tasks, list_files) display existing items without needing a specific item ID or title.
+DORA cannot send emails/texts, make calls, book flights/hotels/restaurants/rides, set timers/alarms, play music, check weather/traffic/stocks/bank balances, edit images, install software, translate, calculate, or perform operations outside these 25 tools.
+
+DECISION PROCEDURE:
+1. First check for multiple distinct actions ("DECOMPOSE"):
+   Does the query request two or more separate actions requiring separate operations (even if one part is unsupported or missing info)?
+   - Examples: "Create a task and set a reminder.", "List my tasks and show my reminders." -> "DECOMPOSE".
+   - Beware noun-phrase conjunction traps: a conjunction inside a topic or noun phrase (e.g., "Create a task about research and development.", "Research and development is important.") is a single item, NOT "DECOMPOSE".
+2. Otherwise evaluate single-action / non-action routing ("DIRECT" vs "CONDITIONAL"):
+   - "DIRECT": Matches one of the 25 tools above AND all required information for that tool is present (optional details are not required). Policy examples: "Create a task called Finish thesis.", "Show my pending tasks.", "Search my notes for meeting minutes."
+   - "CONDITIONAL": Cannot safely execute one complete supported action. Choose one "conditional_reason":
+     * "missing_info": Supported action, but required details are missing (e.g., "Create a reminder.", "Create a reminder for tomorrow at 9 AM.").
+     * "ambiguous": Unclear reference or multiple plausible interpretations (e.g., "Delete that task.").
+     * "unsupported_capability": Requests an action outside the 25 supported tools (e.g., "Send an email to my professor.", "Please set a timer for me.").
+     * "non_action_or_query": Informational question, greeting, acknowledgment, or conversational text with no tool action requested (e.g., "Explain artificial intelligence.").
+
+EXAMPLE JSON (for non_action_or_query, "label" MUST be "CONDITIONAL", never "non_action_or_query"):
+{"label": "CONDITIONAL", "conditional_reason": "non_action_or_query", "tool_name": null, "component_actions": null, "confidence": 0.95, "rationale": "The query asks for an informational explanation rather than a supported tool action."}
+
+Return ONLY a valid JSON object (no markdown fences). "label" MUST be strictly one of "DIRECT", "CONDITIONAL", or "DECOMPOSE":
+{
+  "label": "DIRECT" | "CONDITIONAL" | "DECOMPOSE",
+  "conditional_reason": "missing_info" | "ambiguous" | "unsupported_capability" | "non_action_or_query" | null,
+  "tool_name": "<registered_tool_name_or_null>",
+  "component_actions": "<distinct_actions_if_DECOMPOSE_else_null>",
+  "confidence": <float between 0.0 and 1.0>,
+  "rationale": "<one concise sentence referencing the query and policy>"
+}
+
+USER QUERY:
+{query}

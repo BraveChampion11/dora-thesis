@@ -1,0 +1,33 @@
+{
+  "created_at_utc": "2026-12-10T10:58:40.606119+00:00",
+  "seed": 42,
+  "n_boot": 2000,
+  "semantic_router_file": "router/semantic_router.py",
+  "semantic_router_sha256": "d15f74900e2483fd61663c181b4375ec25fa4f7f740434dfe202111e189a0e13",
+  "variants_module_file": "router/semantic_router_variants_v1.py",
+  "variants_module_sha256": "5f39d3db93f0bfb1f782f9bc5eeb79369c1d9186ca14fc9824652d36ea60c098",
+  "adjudicated_v6_sha256": "7082d3ccc11e7b777c27d6485aa1ba8a323e2f91cf31a063f20a699dcc855a08",
+  "dora_validation_sha256": "08838ffc2298b55050bcd38cb3d5c2b4c8836f2f4f3ba3ecdf6b7da8f3ff7cd0",
+  "direct_domain_anchor_counts": {
+    "calendar": 10,
+    "reminders": 6,
+    "tasks": 6,
+    "notes": 4,
+    "files": 13
+  },
+  "domain_neutral_conditional_anchors": [
+    "Do something later when you know the details",
+    "I am not sure which one or when yet",
+    "Handle that request for me please",
+    "Update the thing I mentioned earlier",
+    "Change that item to something else",
+    "Send an email or check the weather forecast",
+    "Book a flight and transfer money from my bank",
+    "Play music, set a timer, or translate this text",
+    "Can you explain how machine learning works",
+    "What is the capital city and who won the game"
+  ],
+  "torch_version": "2.15.0+cu132",
+  "cuda_available": true,
+  "cuda_device": "NVIDIA RTX 4000 Ada Generation"
+}

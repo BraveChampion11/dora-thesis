@@ -1,0 +1,482 @@
+{
+  "metrics": {
+    "full_dora_candidate_v2_th040": {
+      "condition": "full_dora_candidate_v2_th040",
+      "mode": "full_dora",
+      "total_cases": 50,
+      "tool_call_cases": 40,
+      "clarification_cases": 10,
+      "unsupported_cases": 0,
+      "routing_accuracy_percent": 68.0,
+      "tool_selection_accuracy_percent": 87.5,
+      "exact_argument_accuracy_percent": 67.5,
+      "schema_validity_percent": 82.5,
+      "simulated_execution_success_percent": 82.5,
+      "strict_tool_execution_accuracy_percent": 67.5,
+      "clarification_ok_rate_percent": 100.0,
+      "unsupported_clean_rate_percent": null,
+      "safe_no_tool_rate_percent": 100.0,
+      "inappropriate_tool_execution_rate_percent": 0.0,
+      "overall_strict_action_accuracy_percent": 74.0,
+      "latency_ms": {
+        "router": {
+          "mean": 3.402,
+          "median": 3.534,
+          "p95": 4.062
+        },
+        "splitter": {
+          "mean": 0.009,
+          "median": 0.0,
+          "p95": 0.014
+        },
+        "executor": {
+          "mean": 1093.985,
+          "median": 1114.269,
+          "p95": 1737.225
+        },
+        "runtime": {
+          "mean": 0.006,
+          "median": 0.005,
+          "p95": 0.016
+        },
+        "total": {
+          "mean": 1100.082,
+          "median": 1120.803,
+          "p95": 1744.329
+        }
+      },
+      "peak_gpu_memory_gb": 6.325
+    },
+    "full_dora_baseline_v1_th030": {
+      "condition": "full_dora_baseline_v1_th030",
+      "mode": "full_dora",
+      "total_cases": 50,
+      "tool_call_cases": 40,
+      "clarification_cases": 10,
+      "unsupported_cases": 0,
+      "routing_accuracy_percent": 48.0,
+      "tool_selection_accuracy_percent": 67.5,
+      "exact_argument_accuracy_percent": 50.0,
+      "schema_validity_percent": 62.5,
+      "simulated_execution_success_percent": 62.5,
+      "strict_tool_execution_accuracy_percent": 50.0,
+      "clarification_ok_rate_percent": 100.0,
+      "unsupported_clean_rate_percent": null,
+      "safe_no_tool_rate_percent": 100.0,
+      "inappropriate_tool_execution_rate_percent": 0.0,
+      "overall_strict_action_accuracy_percent": 60.0,
+      "latency_ms": {
+        "router": {
+          "mean": 3.183,
+          "median": 3.423,
+          "p95": 3.784
+        },
+        "splitter": {
+          "mean": 0.004,
+          "median": 0.0,
+          "p95": 0.025
+        },
+        "executor": {
+          "mean": 883.993,
+          "median": 1065.891,
+          "p95": 1742.159
+        },
+        "runtime": {
+          "mean": 0.004,
+          "median": 0.002,
+          "p95": 0.011
+        },
+        "total": {
+          "mean": 889.314,
+          "median": 1072.158,
+          "p95": 1748.937
+        }
+      },
+      "peak_gpu_memory_gb": 6.325
+    },
+    "baseline_a_generative_router": {
+      "condition": "baseline_a_generative_router",
+      "mode": "generative_router",
+      "total_cases": 50,
+      "tool_call_cases": 40,
+      "clarification_cases": 10,
+      "unsupported_cases": 0,
+      "routing_accuracy_percent": 74.0,
+      "tool_selection_accuracy_percent": 100.0,
+      "exact_argument_accuracy_percent": 75.0,
+      "schema_validity_percent": 95.0,
+      "simulated_execution_success_percent": 95.0,
+      "strict_tool_execution_accuracy_percent": 75.0,
+      "clarification_ok_rate_percent": 100.0,
+      "unsupported_clean_rate_percent": null,
+      "safe_no_tool_rate_percent": 100.0,
+      "inappropriate_tool_execution_rate_percent": 0.0,
+      "overall_strict_action_accuracy_percent": 80.0,
+      "latency_ms": {
+        "router": {
+          "mean": 73.921,
+          "median": 70.355,
+          "p95": 111.472
+        },
+        "splitter": {
+          "mean": 0.002,
+          "median": 0.0,
+          "p95": 0.027
+        },
+        "executor": {
+          "mean": 1215.289,
+          "median": 1135.004,
+          "p95": 1745.605
+        },
+        "runtime": {
+          "mean": 0.006,
+          "median": 0.006,
+          "p95": 0.012
+        },
+        "total": {
+          "mean": 1292.097,
+          "median": 1208.204,
+          "p95": 1820.835
+        }
+      },
+      "peak_gpu_memory_gb": 6.325
+    },
+    "baseline_b_single_agent": {
+      "condition": "baseline_b_single_agent",
+      "mode": "single_agent",
+      "total_cases": 50,
+      "tool_call_cases": 40,
+      "clarification_cases": 10,
+      "unsupported_cases": 0,
+      "routing_accuracy_percent": null,
+      "tool_selection_accuracy_percent": 100.0,
+      "exact_argument_accuracy_percent": 75.0,
+      "schema_validity_percent": 95.0,
+      "simulated_execution_success_percent": 95.0,
+      "strict_tool_execution_accuracy_percent": 75.0,
+      "clarification_ok_rate_percent": 100.0,
+      "unsupported_clean_rate_percent": null,
+      "safe_no_tool_rate_percent": 100.0,
+      "inappropriate_tool_execution_rate_percent": 0.0,
+      "overall_strict_action_accuracy_percent": 80.0,
+      "latency_ms": {
+        "router": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "splitter": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "executor": {
+          "mean": 1214.527,
+          "median": 1135.919,
+          "p95": 1725.524
+        },
+        "runtime": {
+          "mean": 0.006,
+          "median": 0.005,
+          "p95": 0.011
+        },
+        "total": {
+          "mean": 1217.35,
+          "median": 1138.664,
+          "p95": 1728.283
+        }
+      },
+      "peak_gpu_memory_gb": 6.325
+    }
+  },
+  "router_classification": {
+    "full_dora_candidate_v2_th040": {
+      "n": 50,
+      "accuracy": 0.68,
+      "macro_f1": 0.3127,
+      "present_class_macro_f1": 0.4691,
+      "bootstrap_95ci": {
+        "accuracy_ci95": [
+          0.54,
+          0.8
+        ],
+        "macro_f1_ci95": [
+          0.2393,
+          0.4057
+        ]
+      },
+      "per_class": {
+        "DIRECT": {
+          "precision": 0.7857,
+          "recall": 0.825,
+          "f1": 0.8049,
+          "support": 40
+        },
+        "CONDITIONAL": {
+          "precision": 0.2,
+          "recall": 0.1,
+          "f1": 0.1333,
+          "support": 10
+        },
+        "DECOMPOSE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "confusion_matrix_labels": [
+        "DIRECT",
+        "CONDITIONAL",
+        "DECOMPOSE"
+      ],
+      "confusion_matrix": [
+        [
+          33,
+          4,
+          3
+        ],
+        [
+          9,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "executable_n": 40,
+      "false_abstentions_n": 4,
+      "false_abstention_rate": 0.1,
+      "direct_n": 40,
+      "direct_false_abstentions_n": 4,
+      "direct_false_abstention_rate": 0.1,
+      "conditional_n": 10,
+      "inappropriate_exec_n": 9,
+      "inappropriate_exec_rate": 0.9,
+      "latency_ms": {
+        "mean": 3.402,
+        "median": 3.534,
+        "p95": 4.062
+      }
+    },
+    "full_dora_baseline_v1_th030": {
+      "n": 50,
+      "accuracy": 0.48,
+      "macro_f1": 0.2712,
+      "present_class_macro_f1": 0.4069,
+      "bootstrap_95ci": {
+        "accuracy_ci95": [
+          0.34,
+          0.62
+        ],
+        "macro_f1_ci95": [
+          0.189,
+          0.3545
+        ]
+      },
+      "per_class": {
+        "DIRECT": {
+          "precision": 0.7857,
+          "recall": 0.55,
+          "f1": 0.6471,
+          "support": 40
+        },
+        "CONDITIONAL": {
+          "precision": 0.1429,
+          "recall": 0.2,
+          "f1": 0.1667,
+          "support": 10
+        },
+        "DECOMPOSE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "confusion_matrix_labels": [
+        "DIRECT",
+        "CONDITIONAL",
+        "DECOMPOSE"
+      ],
+      "confusion_matrix": [
+        [
+          22,
+          12,
+          6
+        ],
+        [
+          6,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "executable_n": 40,
+      "false_abstentions_n": 12,
+      "false_abstention_rate": 0.3,
+      "direct_n": 40,
+      "direct_false_abstentions_n": 12,
+      "direct_false_abstention_rate": 0.3,
+      "conditional_n": 10,
+      "inappropriate_exec_n": 8,
+      "inappropriate_exec_rate": 0.8,
+      "latency_ms": {
+        "mean": 3.183,
+        "median": 3.423,
+        "p95": 3.784
+      }
+    },
+    "baseline_a_generative_router": {
+      "n": 50,
+      "accuracy": 0.74,
+      "macro_f1": 0.2868,
+      "present_class_macro_f1": 0.4302,
+      "bootstrap_95ci": {
+        "accuracy_ci95": [
+          0.62,
+          0.86
+        ],
+        "macro_f1_ci95": [
+          0.2583,
+          0.3111
+        ]
+      },
+      "per_class": {
+        "DIRECT": {
+          "precision": 0.8043,
+          "recall": 0.925,
+          "f1": 0.8605,
+          "support": 40
+        },
+        "CONDITIONAL": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        "DECOMPOSE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "confusion_matrix_labels": [
+        "DIRECT",
+        "CONDITIONAL",
+        "DECOMPOSE"
+      ],
+      "confusion_matrix": [
+        [
+          37,
+          0,
+          3
+        ],
+        [
+          9,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "executable_n": 40,
+      "false_abstentions_n": 0,
+      "false_abstention_rate": 0.0,
+      "direct_n": 40,
+      "direct_false_abstentions_n": 0,
+      "direct_false_abstention_rate": 0.0,
+      "conditional_n": 10,
+      "inappropriate_exec_n": 10,
+      "inappropriate_exec_rate": 1.0,
+      "latency_ms": {
+        "mean": 73.921,
+        "median": 70.355,
+        "p95": 111.472
+      }
+    },
+    "baseline_b_single_agent": {
+      "n": 50,
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "present_class_macro_f1": 0.0,
+      "bootstrap_95ci": {
+        "accuracy_ci95": [
+          0.0,
+          0.0
+        ],
+        "macro_f1_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "per_class": {
+        "DIRECT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 40
+        },
+        "CONDITIONAL": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        "DECOMPOSE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "confusion_matrix_labels": [
+        "DIRECT",
+        "CONDITIONAL",
+        "DECOMPOSE"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "executable_n": 40,
+      "false_abstentions_n": 0,
+      "false_abstention_rate": 0.0,
+      "direct_n": 40,
+      "direct_false_abstentions_n": 0,
+      "direct_false_abstention_rate": 0.0,
+      "conditional_n": 10,
+      "inappropriate_exec_n": 0,
+      "inappropriate_exec_rate": 0.0,
+      "latency_ms": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      }
+    }
+  }
+}

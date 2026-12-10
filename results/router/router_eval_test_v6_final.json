@@ -1,0 +1,760 @@
+{
+  "split": "test",
+  "adjudicated_file": "evaluation/router_benchmark/adjudicated_benchmark_v6.jsonl",
+  "adjudicated_sha256": "7082d3ccc11e7b777c27d6485aa1ba8a323e2f91cf31a063f20a699dcc855a08",
+  "semantic_router_sha256": "d15f74900e2483fd61663c181b4375ec25fa4f7f740434dfe202111e189a0e13",
+  "tracks": {
+    "clinc150": {
+      "threshold_used": 0.3,
+      "keyword_only": {
+        "n": 274,
+        "accuracy": 0.9307,
+        "macro_f1": 0.5583,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.8978,
+            0.9599
+          ],
+          "macro_f1_ci95": [
+            0.3749,
+            0.7046
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.6,
+            "recall": 0.375,
+            "f1": 0.4615,
+            "support": 8
+          },
+          "CONDITIONAL": {
+            "precision": 0.9804,
+            "recall": 0.947,
+            "f1": 0.9634,
+            "support": 264
+          },
+          "DECOMPOSE": {
+            "precision": 0.1429,
+            "recall": 1.0,
+            "f1": 0.25,
+            "support": 2
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            3,
+            5,
+            0
+          ],
+          [
+            2,
+            250,
+            12
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "latency_ms": {
+          "mean": 0.003,
+          "median": 0.002,
+          "p95": 0.005
+        }
+      },
+      "minilm_cpu": {
+        "n": 274,
+        "accuracy": 0.9015,
+        "macro_f1": 0.4664,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.865,
+            0.9343
+          ],
+          "macro_f1_ci95": [
+            0.3435,
+            0.5816
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.25,
+            "recall": 0.25,
+            "f1": 0.25,
+            "support": 8
+          },
+          "CONDITIONAL": {
+            "precision": 0.9798,
+            "recall": 0.9205,
+            "f1": 0.9492,
+            "support": 264
+          },
+          "DECOMPOSE": {
+            "precision": 0.1111,
+            "recall": 1.0,
+            "f1": 0.2,
+            "support": 2
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            5,
+            1
+          ],
+          [
+            6,
+            243,
+            15
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "latency_ms": {
+          "mean": 3.846,
+          "median": 4.045,
+          "p95": 4.517
+        }
+      },
+      "minilm_gpu": {
+        "n": 274,
+        "accuracy": 0.9015,
+        "macro_f1": 0.4664,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.865,
+            0.9343
+          ],
+          "macro_f1_ci95": [
+            0.3435,
+            0.5816
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.25,
+            "recall": 0.25,
+            "f1": 0.25,
+            "support": 8
+          },
+          "CONDITIONAL": {
+            "precision": 0.9798,
+            "recall": 0.9205,
+            "f1": 0.9492,
+            "support": 264
+          },
+          "DECOMPOSE": {
+            "precision": 0.1111,
+            "recall": 1.0,
+            "f1": 0.2,
+            "support": 2
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            5,
+            1
+          ],
+          [
+            6,
+            243,
+            15
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "latency_ms": {
+          "mean": 1.767,
+          "median": 1.831,
+          "p95": 2.05
+        }
+      },
+      "qwen_zero_shot_gpu": {
+        "n": 274,
+        "accuracy": 0.7336,
+        "macro_f1": 0.3875,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.6787,
+            0.7848
+          ],
+          "macro_f1_ci95": [
+            0.3132,
+            0.4651
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.16,
+            "recall": 0.5,
+            "f1": 0.2424,
+            "support": 8
+          },
+          "CONDITIONAL": {
+            "precision": 0.9898,
+            "recall": 0.7386,
+            "f1": 0.846,
+            "support": 264
+          },
+          "DECOMPOSE": {
+            "precision": 0.0385,
+            "recall": 1.0,
+            "f1": 0.0741,
+            "support": 2
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            4,
+            2,
+            2
+          ],
+          [
+            21,
+            195,
+            48
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "latency_ms": {
+          "mean": 70.744,
+          "median": 68.578,
+          "p95": 89.713
+        },
+        "peak_gpu_memory_gb": 5.94
+      },
+      "linear_head_v1_cpu": {
+        "n": 274,
+        "accuracy": 0.9161,
+        "macro_f1": 0.3187,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.8832,
+            0.9453
+          ],
+          "macro_f1_ci95": [
+            0.3127,
+            0.324
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "CONDITIONAL": {
+            "precision": 0.9617,
+            "recall": 0.9508,
+            "f1": 0.9562,
+            "support": 264
+          },
+          "DECOMPOSE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            12,
+            251,
+            1
+          ],
+          [
+            0,
+            2,
+            0
+          ]
+        ],
+        "latency_ms": {
+          "mean": 4.124,
+          "median": 4.144,
+          "p95": 4.516
+        }
+      },
+      "linear_head_v1_gpu": {
+        "n": 274,
+        "accuracy": 0.9161,
+        "macro_f1": 0.3187,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.8832,
+            0.9453
+          ],
+          "macro_f1_ci95": [
+            0.3127,
+            0.324
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "CONDITIONAL": {
+            "precision": 0.9617,
+            "recall": 0.9508,
+            "f1": 0.9562,
+            "support": 264
+          },
+          "DECOMPOSE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            12,
+            251,
+            1
+          ],
+          [
+            0,
+            2,
+            0
+          ]
+        ],
+        "latency_ms": {
+          "mean": 1.876,
+          "median": 1.833,
+          "p95": 2.161
+        }
+      }
+    },
+    "constructed_in_domain": {
+      "threshold_used": 0.3,
+      "keyword_only": {
+        "n": 60,
+        "accuracy": 0.6333,
+        "macro_f1": 0.6194,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.5167,
+            0.75
+          ],
+          "macro_f1_ci95": [
+            0.4997,
+            0.7357
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.8,
+            "recall": 0.3636,
+            "f1": 0.5,
+            "support": 22
+          },
+          "CONDITIONAL": {
+            "precision": 0.5909,
+            "recall": 0.65,
+            "f1": 0.619,
+            "support": 20
+          },
+          "DECOMPOSE": {
+            "precision": 0.6071,
+            "recall": 0.9444,
+            "f1": 0.7391,
+            "support": 18
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            8,
+            8,
+            6
+          ],
+          [
+            2,
+            13,
+            5
+          ],
+          [
+            0,
+            1,
+            17
+          ]
+        ],
+        "latency_ms": {
+          "mean": 0.002,
+          "median": 0.002,
+          "p95": 0.004
+        }
+      },
+      "minilm_cpu": {
+        "n": 60,
+        "accuracy": 0.5667,
+        "macro_f1": 0.5481,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.45,
+            0.6833
+          ],
+          "macro_f1_ci95": [
+            0.4227,
+            0.6573
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.5882,
+            "recall": 0.4545,
+            "f1": 0.5128,
+            "support": 22
+          },
+          "CONDITIONAL": {
+            "precision": 0.6364,
+            "recall": 0.35,
+            "f1": 0.4516,
+            "support": 20
+          },
+          "DECOMPOSE": {
+            "precision": 0.5312,
+            "recall": 0.9444,
+            "f1": 0.68,
+            "support": 18
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            10,
+            4,
+            8
+          ],
+          [
+            6,
+            7,
+            7
+          ],
+          [
+            1,
+            0,
+            17
+          ]
+        ],
+        "latency_ms": {
+          "mean": 1.989,
+          "median": 2.78,
+          "p95": 4.456
+        }
+      },
+      "minilm_gpu": {
+        "n": 60,
+        "accuracy": 0.5667,
+        "macro_f1": 0.5481,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.45,
+            0.6833
+          ],
+          "macro_f1_ci95": [
+            0.4227,
+            0.6573
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.5882,
+            "recall": 0.4545,
+            "f1": 0.5128,
+            "support": 22
+          },
+          "CONDITIONAL": {
+            "precision": 0.6364,
+            "recall": 0.35,
+            "f1": 0.4516,
+            "support": 20
+          },
+          "DECOMPOSE": {
+            "precision": 0.5312,
+            "recall": 0.9444,
+            "f1": 0.68,
+            "support": 18
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            10,
+            4,
+            8
+          ],
+          [
+            6,
+            7,
+            7
+          ],
+          [
+            1,
+            0,
+            17
+          ]
+        ],
+        "latency_ms": {
+          "mean": 1.061,
+          "median": 1.778,
+          "p95": 2.162
+        }
+      },
+      "qwen_zero_shot_gpu": {
+        "n": 60,
+        "accuracy": 0.6167,
+        "macro_f1": 0.5544,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.5,
+            0.7333
+          ],
+          "macro_f1_ci95": [
+            0.4314,
+            0.6682
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.6538,
+            "recall": 0.7727,
+            "f1": 0.7083,
+            "support": 22
+          },
+          "CONDITIONAL": {
+            "precision": 1.0,
+            "recall": 0.15,
+            "f1": 0.2609,
+            "support": 20
+          },
+          "DECOMPOSE": {
+            "precision": 0.5484,
+            "recall": 0.9444,
+            "f1": 0.6939,
+            "support": 18
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            17,
+            0,
+            5
+          ],
+          [
+            8,
+            3,
+            9
+          ],
+          [
+            1,
+            0,
+            17
+          ]
+        ],
+        "latency_ms": {
+          "mean": 71.094,
+          "median": 89.335,
+          "p95": 92.267
+        },
+        "peak_gpu_memory_gb": 5.943
+      },
+      "linear_head_v1_cpu": {
+        "n": 60,
+        "accuracy": 0.5833,
+        "macro_f1": 0.5562,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.4667,
+            0.7167
+          ],
+          "macro_f1_ci95": [
+            0.4274,
+            0.6774
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.5143,
+            "recall": 0.8182,
+            "f1": 0.6316,
+            "support": 22
+          },
+          "CONDITIONAL": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6667,
+            "support": 20
+          },
+          "DECOMPOSE": {
+            "precision": 0.5556,
+            "recall": 0.2778,
+            "f1": 0.3704,
+            "support": 18
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            18,
+            2,
+            2
+          ],
+          [
+            6,
+            12,
+            2
+          ],
+          [
+            11,
+            2,
+            5
+          ]
+        ],
+        "latency_ms": {
+          "mean": 4.211,
+          "median": 4.329,
+          "p95": 5.124
+        }
+      },
+      "linear_head_v1_gpu": {
+        "n": 60,
+        "accuracy": 0.5833,
+        "macro_f1": 0.5562,
+        "bootstrap_95ci": {
+          "accuracy_ci95": [
+            0.4667,
+            0.7167
+          ],
+          "macro_f1_ci95": [
+            0.4274,
+            0.6774
+          ]
+        },
+        "per_class": {
+          "DIRECT": {
+            "precision": 0.5143,
+            "recall": 0.8182,
+            "f1": 0.6316,
+            "support": 22
+          },
+          "CONDITIONAL": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6667,
+            "support": 20
+          },
+          "DECOMPOSE": {
+            "precision": 0.5556,
+            "recall": 0.2778,
+            "f1": 0.3704,
+            "support": 18
+          }
+        },
+        "confusion_matrix_labels": [
+          "DIRECT",
+          "CONDITIONAL",
+          "DECOMPOSE"
+        ],
+        "confusion_matrix": [
+          [
+            18,
+            2,
+            2
+          ],
+          [
+            6,
+            12,
+            2
+          ],
+          [
+            11,
+            2,
+            5
+          ]
+        ],
+        "latency_ms": {
+          "mean": 1.966,
+          "median": 1.895,
+          "p95": 2.32
+        }
+      }
+    }
+  }
+}

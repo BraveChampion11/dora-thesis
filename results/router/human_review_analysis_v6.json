@@ -1,0 +1,4329 @@
+{
+  "created_at_utc": "2026-12-10T09:30:18.247651+00:00",
+  "unsure_count": 0,
+  "unsure_item_ids": [],
+  "pre_declared_rule": "Where human label differs from authored intended label, human label is final (reference_label).",
+  "with_unsure": {
+    "subset": "with_unsure",
+    "in_domain_n": 90,
+    "clinc_spotcheck_n": 40,
+    "human_in_domain_class_distribution": {
+      "CONDITIONAL": 30,
+      "DECOMPOSE": 28,
+      "DIRECT": 32
+    },
+    "human_clinc_class_distribution": {
+      "CONDITIONAL": 39,
+      "DIRECT": 1
+    },
+    "1_in_domain_human_vs_authored": {
+      "n_total": 90,
+      "n_assigned": 90,
+      "accuracy_or_agreement": {
+        "k": 86,
+        "n": 90,
+        "rate": 0.9556,
+        "percent": 95.56,
+        "wilson_95ci": [
+          0.8912,
+          0.9826
+        ],
+        "wilson_95ci_percent": [
+          89.12,
+          98.26
+        ]
+      },
+      "assigned_only_agreement": {
+        "k": 86,
+        "n": 90,
+        "rate": 0.9556,
+        "percent": 95.56,
+        "wilson_95ci": [
+          0.8912,
+          0.9826
+        ],
+        "wilson_95ci_percent": [
+          89.12,
+          98.26
+        ]
+      },
+      "cohens_kappa": 0.9333,
+      "confusion_matrix_labels": [
+        "DIRECT",
+        "CONDITIONAL",
+        "DECOMPOSE"
+      ],
+      "confusion_matrix_human_rows_other_cols": [
+        [
+          29,
+          1,
+          2
+        ],
+        [
+          1,
+          29,
+          0
+        ],
+        [
+          0,
+          0,
+          28
+        ]
+      ],
+      "per_class": {
+        "DIRECT": {
+          "human_count": 32,
+          "other_count": 30,
+          "both_count": 29,
+          "union_count": 33,
+          "jaccard_agreement": 0.8788,
+          "recall_wrt_human": {
+            "k": 29,
+            "n": 32,
+            "rate": 0.9062,
+            "percent": 90.62,
+            "wilson_95ci": [
+              0.7578,
+              0.9676
+            ],
+            "wilson_95ci_percent": [
+              75.78,
+              96.76
+            ]
+          },
+          "precision_wrt_human": {
+            "k": 29,
+            "n": 30,
+            "rate": 0.9667,
+            "percent": 96.67,
+            "wilson_95ci": [
+              0.8333,
+              0.9941
+            ],
+            "wilson_95ci_percent": [
+              83.33,
+              99.41
+            ]
+          },
+          "one_vs_rest_agreement": {
+            "k": 86,
+            "n": 90,
+            "rate": 0.9556,
+            "percent": 95.56,
+            "wilson_95ci": [
+              0.8912,
+              0.9826
+            ],
+            "wilson_95ci_percent": [
+              89.12,
+              98.26
+            ]
+          },
+          "one_vs_rest_kappa": 0.9016
+        },
+        "CONDITIONAL": {
+          "human_count": 30,
+          "other_count": 30,
+          "both_count": 29,
+          "union_count": 31,
+          "jaccard_agreement": 0.9355,
+          "recall_wrt_human": {
+            "k": 29,
+            "n": 30,
+            "rate": 0.9667,
+            "percent": 96.67,
+            "wilson_95ci": [
+              0.8333,
+              0.9941
+            ],
+            "wilson_95ci_percent": [
+              83.33,
+              99.41
+            ]
+          },
+          "precision_wrt_human": {
+            "k": 29,
+            "n": 30,
+            "rate": 0.9667,
+            "percent": 96.67,
+            "wilson_95ci": [
+              0.8333,
+              0.9941
+            ],
+            "wilson_95ci_percent": [
+              83.33,
+              99.41
+            ]
+          },
+          "one_vs_rest_agreement": {
+            "k": 88,
+            "n": 90,
+            "rate": 0.9778,
+            "percent": 97.78,
+            "wilson_95ci": [
+              0.9226,
+              0.9939
+            ],
+            "wilson_95ci_percent": [
+              92.26,
+              99.39
+            ]
+          },
+          "one_vs_rest_kappa": 0.95
+        },
+        "DECOMPOSE": {
+          "human_count": 28,
+          "other_count": 30,
+          "both_count": 28,
+          "union_count": 30,
+          "jaccard_agreement": 0.9333,
+          "recall_wrt_human": {
+            "k": 28,
+            "n": 28,
+            "rate": 1.0,
+            "percent": 100.0,
+            "wilson_95ci": [
+              0.8794,
+              1.0
+            ],
+            "wilson_95ci_percent": [
+              87.94,
+              100.0
+            ]
+          },
+          "precision_wrt_human": {
+            "k": 28,
+            "n": 30,
+            "rate": 0.9333,
+            "percent": 93.33,
+            "wilson_95ci": [
+              0.7868,
+              0.9815
+            ],
+            "wilson_95ci_percent": [
+              78.68,
+              98.15
+            ]
+          },
+          "one_vs_rest_agreement": {
+            "k": 88,
+            "n": 90,
+            "rate": 0.9778,
+            "percent": 97.78,
+            "wilson_95ci": [
+              0.9226,
+              0.9939
+            ],
+            "wilson_95ci_percent": [
+              92.26,
+              99.39
+            ]
+          },
+          "one_vs_rest_kappa": 0.9492
+        }
+      }
+    },
+    "2_and_3_per_track_vs_annotators": {
+      "constructed_in_domain": {
+        "pass_1_normalized": {
+          "n_total": 90,
+          "n_assigned": 89,
+          "accuracy_or_agreement": {
+            "k": 46,
+            "n": 90,
+            "rate": 0.5111,
+            "percent": 51.11,
+            "wilson_95ci": [
+              0.4095,
+              0.6118
+            ],
+            "wilson_95ci_percent": [
+              40.95,
+              61.18
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 46,
+            "n": 89,
+            "rate": 0.5169,
+            "percent": 51.69,
+            "wilson_95ci": [
+              0.4145,
+              0.6178
+            ],
+            "wilson_95ci_percent": [
+              41.45,
+              61.78
+            ]
+          },
+          "cohens_kappa": 0.2761,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE",
+            "UNASSIGNED"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              5,
+              19,
+              8,
+              0
+            ],
+            [
+              1,
+              26,
+              3,
+              0
+            ],
+            [
+              0,
+              12,
+              15,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 32,
+              "other_count": 6,
+              "both_count": 5,
+              "union_count": 33,
+              "jaccard_agreement": 0.1515,
+              "recall_wrt_human": {
+                "k": 5,
+                "n": 32,
+                "rate": 0.1562,
+                "percent": 15.62,
+                "wilson_95ci": [
+                  0.0686,
+                  0.3175
+                ],
+                "wilson_95ci_percent": [
+                  6.86,
+                  31.75
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 5,
+                "n": 6,
+                "rate": 0.8333,
+                "percent": 83.33,
+                "wilson_95ci": [
+                  0.4365,
+                  0.9699
+                ],
+                "wilson_95ci_percent": [
+                  43.65,
+                  96.99
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 62,
+                "n": 90,
+                "rate": 0.6889,
+                "percent": 68.89,
+                "wilson_95ci": [
+                  0.5872,
+                  0.7751
+                ],
+                "wilson_95ci_percent": [
+                  58.72,
+                  77.51
+                ]
+              },
+              "one_vs_rest_kappa": 0.17
+            },
+            "CONDITIONAL": {
+              "human_count": 30,
+              "other_count": 57,
+              "both_count": 26,
+              "union_count": 61,
+              "jaccard_agreement": 0.4262,
+              "recall_wrt_human": {
+                "k": 26,
+                "n": 30,
+                "rate": 0.8667,
+                "percent": 86.67,
+                "wilson_95ci": [
+                  0.7032,
+                  0.9469
+                ],
+                "wilson_95ci_percent": [
+                  70.32,
+                  94.69
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 26,
+                "n": 57,
+                "rate": 0.4561,
+                "percent": 45.61,
+                "wilson_95ci": [
+                  0.3337,
+                  0.5841
+                ],
+                "wilson_95ci_percent": [
+                  33.37,
+                  58.41
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 55,
+                "n": 90,
+                "rate": 0.6111,
+                "percent": 61.11,
+                "wilson_95ci": [
+                  0.5078,
+                  0.7053
+                ],
+                "wilson_95ci_percent": [
+                  50.78,
+                  70.53
+                ]
+              },
+              "one_vs_rest_kappa": 0.2857
+            },
+            "DECOMPOSE": {
+              "human_count": 28,
+              "other_count": 26,
+              "both_count": 15,
+              "union_count": 39,
+              "jaccard_agreement": 0.3846,
+              "recall_wrt_human": {
+                "k": 15,
+                "n": 28,
+                "rate": 0.5357,
+                "percent": 53.57,
+                "wilson_95ci": [
+                  0.3581,
+                  0.7047
+                ],
+                "wilson_95ci_percent": [
+                  35.81,
+                  70.47
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 15,
+                "n": 26,
+                "rate": 0.5769,
+                "percent": 57.69,
+                "wilson_95ci": [
+                  0.3895,
+                  0.7446
+                ],
+                "wilson_95ci_percent": [
+                  38.95,
+                  74.46
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 66,
+                "n": 90,
+                "rate": 0.7333,
+                "percent": 73.33,
+                "wilson_95ci": [
+                  0.6338,
+                  0.8138
+                ],
+                "wilson_95ci_percent": [
+                  63.38,
+                  81.38
+                ]
+              },
+              "one_vs_rest_kappa": 0.3655
+            }
+          }
+        },
+        "pass_2_normalized": {
+          "n_total": 90,
+          "n_assigned": 90,
+          "accuracy_or_agreement": {
+            "k": 61,
+            "n": 90,
+            "rate": 0.6778,
+            "percent": 67.78,
+            "wilson_95ci": [
+              0.5757,
+              0.7653
+            ],
+            "wilson_95ci_percent": [
+              57.57,
+              76.53
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 61,
+            "n": 90,
+            "rate": 0.6778,
+            "percent": 67.78,
+            "wilson_95ci": [
+              0.5757,
+              0.7653
+            ],
+            "wilson_95ci_percent": [
+              57.57,
+              76.53
+            ]
+          },
+          "cohens_kappa": 0.5101,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              29,
+              1,
+              2
+            ],
+            [
+              15,
+              15,
+              0
+            ],
+            [
+              11,
+              0,
+              17
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 32,
+              "other_count": 55,
+              "both_count": 29,
+              "union_count": 58,
+              "jaccard_agreement": 0.5,
+              "recall_wrt_human": {
+                "k": 29,
+                "n": 32,
+                "rate": 0.9062,
+                "percent": 90.62,
+                "wilson_95ci": [
+                  0.7578,
+                  0.9676
+                ],
+                "wilson_95ci_percent": [
+                  75.78,
+                  96.76
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 29,
+                "n": 55,
+                "rate": 0.5273,
+                "percent": 52.73,
+                "wilson_95ci": [
+                  0.3979,
+                  0.6531
+                ],
+                "wilson_95ci_percent": [
+                  39.79,
+                  65.31
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 61,
+                "n": 90,
+                "rate": 0.6778,
+                "percent": 67.78,
+                "wilson_95ci": [
+                  0.5757,
+                  0.7653
+                ],
+                "wilson_95ci_percent": [
+                  57.57,
+                  76.53
+                ]
+              },
+              "one_vs_rest_kappa": 0.3944
+            },
+            "CONDITIONAL": {
+              "human_count": 30,
+              "other_count": 16,
+              "both_count": 15,
+              "union_count": 31,
+              "jaccard_agreement": 0.4839,
+              "recall_wrt_human": {
+                "k": 15,
+                "n": 30,
+                "rate": 0.5,
+                "percent": 50.0,
+                "wilson_95ci": [
+                  0.3315,
+                  0.6685
+                ],
+                "wilson_95ci_percent": [
+                  33.15,
+                  66.85
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 15,
+                "n": 16,
+                "rate": 0.9375,
+                "percent": 93.75,
+                "wilson_95ci": [
+                  0.7167,
+                  0.9889
+                ],
+                "wilson_95ci_percent": [
+                  71.67,
+                  98.89
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 74,
+                "n": 90,
+                "rate": 0.8222,
+                "percent": 82.22,
+                "wilson_95ci": [
+                  0.7306,
+                  0.8875
+                ],
+                "wilson_95ci_percent": [
+                  73.06,
+                  88.75
+                ]
+              },
+              "one_vs_rest_kappa": 0.5472
+            },
+            "DECOMPOSE": {
+              "human_count": 28,
+              "other_count": 19,
+              "both_count": 17,
+              "union_count": 30,
+              "jaccard_agreement": 0.5667,
+              "recall_wrt_human": {
+                "k": 17,
+                "n": 28,
+                "rate": 0.6071,
+                "percent": 60.71,
+                "wilson_95ci": [
+                  0.4241,
+                  0.7643
+                ],
+                "wilson_95ci_percent": [
+                  42.41,
+                  76.43
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 17,
+                "n": 19,
+                "rate": 0.8947,
+                "percent": 89.47,
+                "wilson_95ci": [
+                  0.6861,
+                  0.9706
+                ],
+                "wilson_95ci_percent": [
+                  68.61,
+                  97.06
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 77,
+                "n": 90,
+                "rate": 0.8556,
+                "percent": 85.56,
+                "wilson_95ci": [
+                  0.7684,
+                  0.9136
+                ],
+                "wilson_95ci_percent": [
+                  76.84,
+                  91.36
+                ]
+              },
+              "one_vs_rest_kappa": 0.6304
+            }
+          }
+        },
+        "v1_draft_matched_by_text": {
+          "n_total": 69,
+          "n_assigned": 69,
+          "accuracy_or_agreement": {
+            "k": 66,
+            "n": 69,
+            "rate": 0.9565,
+            "percent": 95.65,
+            "wilson_95ci": [
+              0.8798,
+              0.9851
+            ],
+            "wilson_95ci_percent": [
+              87.98,
+              98.51
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 66,
+            "n": 69,
+            "rate": 0.9565,
+            "percent": 95.65,
+            "wilson_95ci": [
+              0.8798,
+              0.9851
+            ],
+            "wilson_95ci_percent": [
+              87.98,
+              98.51
+            ]
+          },
+          "cohens_kappa": 0.9297,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              9,
+              1,
+              2
+            ],
+            [
+              0,
+              29,
+              0
+            ],
+            [
+              0,
+              0,
+              28
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 12,
+              "other_count": 9,
+              "both_count": 9,
+              "union_count": 12,
+              "jaccard_agreement": 0.75,
+              "recall_wrt_human": {
+                "k": 9,
+                "n": 12,
+                "rate": 0.75,
+                "percent": 75.0,
+                "wilson_95ci": [
+                  0.4677,
+                  0.9111
+                ],
+                "wilson_95ci_percent": [
+                  46.77,
+                  91.11
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 9,
+                "n": 9,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.7009,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  70.09,
+                  100.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 66,
+                "n": 69,
+                "rate": 0.9565,
+                "percent": 95.65,
+                "wilson_95ci": [
+                  0.8798,
+                  0.9851
+                ],
+                "wilson_95ci_percent": [
+                  87.98,
+                  98.51
+                ]
+              },
+              "one_vs_rest_kappa": 0.8321
+            },
+            "CONDITIONAL": {
+              "human_count": 29,
+              "other_count": 30,
+              "both_count": 29,
+              "union_count": 30,
+              "jaccard_agreement": 0.9667,
+              "recall_wrt_human": {
+                "k": 29,
+                "n": 29,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.883,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  88.3,
+                  100.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 29,
+                "n": 30,
+                "rate": 0.9667,
+                "percent": 96.67,
+                "wilson_95ci": [
+                  0.8333,
+                  0.9941
+                ],
+                "wilson_95ci_percent": [
+                  83.33,
+                  99.41
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 68,
+                "n": 69,
+                "rate": 0.9855,
+                "percent": 98.55,
+                "wilson_95ci": [
+                  0.9224,
+                  0.9974
+                ],
+                "wilson_95ci_percent": [
+                  92.24,
+                  99.74
+                ]
+              },
+              "one_vs_rest_kappa": 0.9704
+            },
+            "DECOMPOSE": {
+              "human_count": 28,
+              "other_count": 30,
+              "both_count": 28,
+              "union_count": 30,
+              "jaccard_agreement": 0.9333,
+              "recall_wrt_human": {
+                "k": 28,
+                "n": 28,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.8794,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  87.94,
+                  100.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 28,
+                "n": 30,
+                "rate": 0.9333,
+                "percent": 93.33,
+                "wilson_95ci": [
+                  0.7868,
+                  0.9815
+                ],
+                "wilson_95ci_percent": [
+                  78.68,
+                  98.15
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 67,
+                "n": 69,
+                "rate": 0.971,
+                "percent": 97.1,
+                "wilson_95ci": [
+                  0.9003,
+                  0.992
+                ],
+                "wilson_95ci_percent": [
+                  90.03,
+                  99.2
+                ]
+              },
+              "one_vs_rest_kappa": 0.9406
+            }
+          }
+        },
+        "v1_draft_matched_by_example_id_incl_pre_rewrite": {
+          "n_total": 90,
+          "n_assigned": 90,
+          "accuracy_or_agreement": {
+            "k": 86,
+            "n": 90,
+            "rate": 0.9556,
+            "percent": 95.56,
+            "wilson_95ci": [
+              0.8912,
+              0.9826
+            ],
+            "wilson_95ci_percent": [
+              89.12,
+              98.26
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 86,
+            "n": 90,
+            "rate": 0.9556,
+            "percent": 95.56,
+            "wilson_95ci": [
+              0.8912,
+              0.9826
+            ],
+            "wilson_95ci_percent": [
+              89.12,
+              98.26
+            ]
+          },
+          "cohens_kappa": 0.9333,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              29,
+              1,
+              2
+            ],
+            [
+              1,
+              29,
+              0
+            ],
+            [
+              0,
+              0,
+              28
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 32,
+              "other_count": 30,
+              "both_count": 29,
+              "union_count": 33,
+              "jaccard_agreement": 0.8788,
+              "recall_wrt_human": {
+                "k": 29,
+                "n": 32,
+                "rate": 0.9062,
+                "percent": 90.62,
+                "wilson_95ci": [
+                  0.7578,
+                  0.9676
+                ],
+                "wilson_95ci_percent": [
+                  75.78,
+                  96.76
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 29,
+                "n": 30,
+                "rate": 0.9667,
+                "percent": 96.67,
+                "wilson_95ci": [
+                  0.8333,
+                  0.9941
+                ],
+                "wilson_95ci_percent": [
+                  83.33,
+                  99.41
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 86,
+                "n": 90,
+                "rate": 0.9556,
+                "percent": 95.56,
+                "wilson_95ci": [
+                  0.8912,
+                  0.9826
+                ],
+                "wilson_95ci_percent": [
+                  89.12,
+                  98.26
+                ]
+              },
+              "one_vs_rest_kappa": 0.9016
+            },
+            "CONDITIONAL": {
+              "human_count": 30,
+              "other_count": 30,
+              "both_count": 29,
+              "union_count": 31,
+              "jaccard_agreement": 0.9355,
+              "recall_wrt_human": {
+                "k": 29,
+                "n": 30,
+                "rate": 0.9667,
+                "percent": 96.67,
+                "wilson_95ci": [
+                  0.8333,
+                  0.9941
+                ],
+                "wilson_95ci_percent": [
+                  83.33,
+                  99.41
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 29,
+                "n": 30,
+                "rate": 0.9667,
+                "percent": 96.67,
+                "wilson_95ci": [
+                  0.8333,
+                  0.9941
+                ],
+                "wilson_95ci_percent": [
+                  83.33,
+                  99.41
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 88,
+                "n": 90,
+                "rate": 0.9778,
+                "percent": 97.78,
+                "wilson_95ci": [
+                  0.9226,
+                  0.9939
+                ],
+                "wilson_95ci_percent": [
+                  92.26,
+                  99.39
+                ]
+              },
+              "one_vs_rest_kappa": 0.95
+            },
+            "DECOMPOSE": {
+              "human_count": 28,
+              "other_count": 30,
+              "both_count": 28,
+              "union_count": 30,
+              "jaccard_agreement": 0.9333,
+              "recall_wrt_human": {
+                "k": 28,
+                "n": 28,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.8794,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  87.94,
+                  100.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 28,
+                "n": 30,
+                "rate": 0.9333,
+                "percent": 93.33,
+                "wilson_95ci": [
+                  0.7868,
+                  0.9815
+                ],
+                "wilson_95ci_percent": [
+                  78.68,
+                  98.15
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 88,
+                "n": 90,
+                "rate": 0.9778,
+                "percent": 97.78,
+                "wilson_95ci": [
+                  0.9226,
+                  0.9939
+                ],
+                "wilson_95ci_percent": [
+                  92.26,
+                  99.39
+                ]
+              },
+              "one_vs_rest_kappa": 0.9492
+            }
+          }
+        },
+        "adjudicated_v5": {
+          "n_total": 90,
+          "n_assigned": 64,
+          "accuracy_or_agreement": {
+            "k": 60,
+            "n": 90,
+            "rate": 0.6667,
+            "percent": 66.67,
+            "wilson_95ci": [
+              0.5642,
+              0.7555
+            ],
+            "wilson_95ci_percent": [
+              56.42,
+              75.55
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 60,
+            "n": 64,
+            "rate": 0.9375,
+            "percent": 93.75,
+            "wilson_95ci": [
+              0.85,
+              0.9754
+            ],
+            "wilson_95ci_percent": [
+              85.0,
+              97.54
+            ]
+          },
+          "cohens_kappa": 0.5652,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE",
+            "UNASSIGNED"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              10,
+              1,
+              2,
+              19
+            ],
+            [
+              1,
+              26,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              24,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 32,
+              "other_count": 11,
+              "both_count": 10,
+              "union_count": 33,
+              "jaccard_agreement": 0.303,
+              "recall_wrt_human": {
+                "k": 10,
+                "n": 32,
+                "rate": 0.3125,
+                "percent": 31.25,
+                "wilson_95ci": [
+                  0.1795,
+                  0.4857
+                ],
+                "wilson_95ci_percent": [
+                  17.95,
+                  48.57
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 10,
+                "n": 11,
+                "rate": 0.9091,
+                "percent": 90.91,
+                "wilson_95ci": [
+                  0.6226,
+                  0.9838
+                ],
+                "wilson_95ci_percent": [
+                  62.26,
+                  98.38
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 67,
+                "n": 90,
+                "rate": 0.7444,
+                "percent": 74.44,
+                "wilson_95ci": [
+                  0.6456,
+                  0.8233
+                ],
+                "wilson_95ci_percent": [
+                  64.56,
+                  82.33
+                ]
+              },
+              "one_vs_rest_kappa": 0.3462
+            },
+            "CONDITIONAL": {
+              "human_count": 30,
+              "other_count": 27,
+              "both_count": 26,
+              "union_count": 31,
+              "jaccard_agreement": 0.8387,
+              "recall_wrt_human": {
+                "k": 26,
+                "n": 30,
+                "rate": 0.8667,
+                "percent": 86.67,
+                "wilson_95ci": [
+                  0.7032,
+                  0.9469
+                ],
+                "wilson_95ci_percent": [
+                  70.32,
+                  94.69
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 26,
+                "n": 27,
+                "rate": 0.963,
+                "percent": 96.3,
+                "wilson_95ci": [
+                  0.8172,
+                  0.9934
+                ],
+                "wilson_95ci_percent": [
+                  81.72,
+                  99.34
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 85,
+                "n": 90,
+                "rate": 0.9444,
+                "percent": 94.44,
+                "wilson_95ci": [
+                  0.8765,
+                  0.976
+                ],
+                "wilson_95ci_percent": [
+                  87.65,
+                  97.6
+                ]
+              },
+              "one_vs_rest_kappa": 0.8718
+            },
+            "DECOMPOSE": {
+              "human_count": 28,
+              "other_count": 26,
+              "both_count": 24,
+              "union_count": 30,
+              "jaccard_agreement": 0.8,
+              "recall_wrt_human": {
+                "k": 24,
+                "n": 28,
+                "rate": 0.8571,
+                "percent": 85.71,
+                "wilson_95ci": [
+                  0.6851,
+                  0.943
+                ],
+                "wilson_95ci_percent": [
+                  68.51,
+                  94.3
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 24,
+                "n": 26,
+                "rate": 0.9231,
+                "percent": 92.31,
+                "wilson_95ci": [
+                  0.7586,
+                  0.9786
+                ],
+                "wilson_95ci_percent": [
+                  75.86,
+                  97.86
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 84,
+                "n": 90,
+                "rate": 0.9333,
+                "percent": 93.33,
+                "wilson_95ci": [
+                  0.8621,
+                  0.9691
+                ],
+                "wilson_95ci_percent": [
+                  86.21,
+                  96.91
+                ]
+              },
+              "one_vs_rest_kappa": 0.8414
+            }
+          }
+        }
+      },
+      "clinc150": {
+        "pass_1_normalized": {
+          "n_total": 40,
+          "n_assigned": 40,
+          "accuracy_or_agreement": {
+            "k": 39,
+            "n": 40,
+            "rate": 0.975,
+            "percent": 97.5,
+            "wilson_95ci": [
+              0.8712,
+              0.9956
+            ],
+            "wilson_95ci_percent": [
+              87.12,
+              99.56
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 39,
+            "n": 40,
+            "rate": 0.975,
+            "percent": 97.5,
+            "wilson_95ci": [
+              0.8712,
+              0.9956
+            ],
+            "wilson_95ci_percent": [
+              87.12,
+              99.56
+            ]
+          },
+          "cohens_kappa": 0.0,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              39,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 1,
+              "other_count": 0,
+              "both_count": 0,
+              "union_count": 1,
+              "jaccard_agreement": 0.0,
+              "recall_wrt_human": {
+                "k": 0,
+                "n": 1,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.7935
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  79.35
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 39,
+                "n": 40,
+                "rate": 0.975,
+                "percent": 97.5,
+                "wilson_95ci": [
+                  0.8712,
+                  0.9956
+                ],
+                "wilson_95ci_percent": [
+                  87.12,
+                  99.56
+                ]
+              },
+              "one_vs_rest_kappa": 0.0
+            },
+            "CONDITIONAL": {
+              "human_count": 39,
+              "other_count": 40,
+              "both_count": 39,
+              "union_count": 40,
+              "jaccard_agreement": 0.975,
+              "recall_wrt_human": {
+                "k": 39,
+                "n": 39,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.9103,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  91.03,
+                  100.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 39,
+                "n": 40,
+                "rate": 0.975,
+                "percent": 97.5,
+                "wilson_95ci": [
+                  0.8712,
+                  0.9956
+                ],
+                "wilson_95ci_percent": [
+                  87.12,
+                  99.56
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 39,
+                "n": 40,
+                "rate": 0.975,
+                "percent": 97.5,
+                "wilson_95ci": [
+                  0.8712,
+                  0.9956
+                ],
+                "wilson_95ci_percent": [
+                  87.12,
+                  99.56
+                ]
+              },
+              "one_vs_rest_kappa": 0.0
+            },
+            "DECOMPOSE": {
+              "human_count": 0,
+              "other_count": 0,
+              "both_count": 0,
+              "union_count": 0,
+              "jaccard_agreement": null,
+              "recall_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 40,
+                "n": 40,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.9124,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  91.24,
+                  100.0
+                ]
+              },
+              "one_vs_rest_kappa": 1.0
+            }
+          }
+        },
+        "pass_2_normalized": {
+          "n_total": 40,
+          "n_assigned": 40,
+          "accuracy_or_agreement": {
+            "k": 26,
+            "n": 40,
+            "rate": 0.65,
+            "percent": 65.0,
+            "wilson_95ci": [
+              0.4951,
+              0.7787
+            ],
+            "wilson_95ci_percent": [
+              49.51,
+              77.87
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 26,
+            "n": 40,
+            "rate": 0.65,
+            "percent": 65.0,
+            "wilson_95ci": [
+              0.4951,
+              0.7787
+            ],
+            "wilson_95ci_percent": [
+              49.51,
+              77.87
+            ]
+          },
+          "cohens_kappa": 0.085,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              12,
+              25,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 1,
+              "other_count": 13,
+              "both_count": 1,
+              "union_count": 13,
+              "jaccard_agreement": 0.0769,
+              "recall_wrt_human": {
+                "k": 1,
+                "n": 1,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.2065,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  20.65,
+                  100.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 1,
+                "n": 13,
+                "rate": 0.0769,
+                "percent": 7.69,
+                "wilson_95ci": [
+                  0.0137,
+                  0.3331
+                ],
+                "wilson_95ci_percent": [
+                  1.37,
+                  33.31
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 28,
+                "n": 40,
+                "rate": 0.7,
+                "percent": 70.0,
+                "wilson_95ci": [
+                  0.5457,
+                  0.8193
+                ],
+                "wilson_95ci_percent": [
+                  54.57,
+                  81.93
+                ]
+              },
+              "one_vs_rest_kappa": 0.1011
+            },
+            "CONDITIONAL": {
+              "human_count": 39,
+              "other_count": 25,
+              "both_count": 25,
+              "union_count": 39,
+              "jaccard_agreement": 0.641,
+              "recall_wrt_human": {
+                "k": 25,
+                "n": 39,
+                "rate": 0.641,
+                "percent": 64.1,
+                "wilson_95ci": [
+                  0.4842,
+                  0.7726
+                ],
+                "wilson_95ci_percent": [
+                  48.42,
+                  77.26
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 25,
+                "n": 25,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.8668,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  86.68,
+                  100.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 26,
+                "n": 40,
+                "rate": 0.65,
+                "percent": 65.0,
+                "wilson_95ci": [
+                  0.4951,
+                  0.7787
+                ],
+                "wilson_95ci_percent": [
+                  49.51,
+                  77.87
+                ]
+              },
+              "one_vs_rest_kappa": 0.082
+            },
+            "DECOMPOSE": {
+              "human_count": 0,
+              "other_count": 2,
+              "both_count": 0,
+              "union_count": 2,
+              "jaccard_agreement": 0.0,
+              "recall_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 0,
+                "n": 2,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.6576
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  65.76
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 38,
+                "n": 40,
+                "rate": 0.95,
+                "percent": 95.0,
+                "wilson_95ci": [
+                  0.835,
+                  0.9862
+                ],
+                "wilson_95ci_percent": [
+                  83.5,
+                  98.62
+                ]
+              },
+              "one_vs_rest_kappa": 0.0
+            }
+          }
+        },
+        "v1_draft": {
+          "n_total": 40,
+          "n_assigned": 40,
+          "accuracy_or_agreement": {
+            "k": 39,
+            "n": 40,
+            "rate": 0.975,
+            "percent": 97.5,
+            "wilson_95ci": [
+              0.8712,
+              0.9956
+            ],
+            "wilson_95ci_percent": [
+              87.12,
+              99.56
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 39,
+            "n": 40,
+            "rate": 0.975,
+            "percent": 97.5,
+            "wilson_95ci": [
+              0.8712,
+              0.9956
+            ],
+            "wilson_95ci_percent": [
+              87.12,
+              99.56
+            ]
+          },
+          "cohens_kappa": 0.6552,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              38,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 1,
+              "other_count": 2,
+              "both_count": 1,
+              "union_count": 2,
+              "jaccard_agreement": 0.5,
+              "recall_wrt_human": {
+                "k": 1,
+                "n": 1,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.2065,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  20.65,
+                  100.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 1,
+                "n": 2,
+                "rate": 0.5,
+                "percent": 50.0,
+                "wilson_95ci": [
+                  0.0945,
+                  0.9055
+                ],
+                "wilson_95ci_percent": [
+                  9.45,
+                  90.55
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 39,
+                "n": 40,
+                "rate": 0.975,
+                "percent": 97.5,
+                "wilson_95ci": [
+                  0.8712,
+                  0.9956
+                ],
+                "wilson_95ci_percent": [
+                  87.12,
+                  99.56
+                ]
+              },
+              "one_vs_rest_kappa": 0.6552
+            },
+            "CONDITIONAL": {
+              "human_count": 39,
+              "other_count": 38,
+              "both_count": 38,
+              "union_count": 39,
+              "jaccard_agreement": 0.9744,
+              "recall_wrt_human": {
+                "k": 38,
+                "n": 39,
+                "rate": 0.9744,
+                "percent": 97.44,
+                "wilson_95ci": [
+                  0.8682,
+                  0.9955
+                ],
+                "wilson_95ci_percent": [
+                  86.82,
+                  99.55
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 38,
+                "n": 38,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.9082,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  90.82,
+                  100.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 39,
+                "n": 40,
+                "rate": 0.975,
+                "percent": 97.5,
+                "wilson_95ci": [
+                  0.8712,
+                  0.9956
+                ],
+                "wilson_95ci_percent": [
+                  87.12,
+                  99.56
+                ]
+              },
+              "one_vs_rest_kappa": 0.6552
+            },
+            "DECOMPOSE": {
+              "human_count": 0,
+              "other_count": 0,
+              "both_count": 0,
+              "union_count": 0,
+              "jaccard_agreement": null,
+              "recall_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 40,
+                "n": 40,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.9124,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  91.24,
+                  100.0
+                ]
+              },
+              "one_vs_rest_kappa": 1.0
+            }
+          }
+        },
+        "adjudicated_v5": {
+          "n_total": 40,
+          "n_assigned": 40,
+          "accuracy_or_agreement": {
+            "k": 39,
+            "n": 40,
+            "rate": 0.975,
+            "percent": 97.5,
+            "wilson_95ci": [
+              0.8712,
+              0.9956
+            ],
+            "wilson_95ci_percent": [
+              87.12,
+              99.56
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 39,
+            "n": 40,
+            "rate": 0.975,
+            "percent": 97.5,
+            "wilson_95ci": [
+              0.8712,
+              0.9956
+            ],
+            "wilson_95ci_percent": [
+              87.12,
+              99.56
+            ]
+          },
+          "cohens_kappa": 0.6552,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              38,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 1,
+              "other_count": 2,
+              "both_count": 1,
+              "union_count": 2,
+              "jaccard_agreement": 0.5,
+              "recall_wrt_human": {
+                "k": 1,
+                "n": 1,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.2065,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  20.65,
+                  100.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 1,
+                "n": 2,
+                "rate": 0.5,
+                "percent": 50.0,
+                "wilson_95ci": [
+                  0.0945,
+                  0.9055
+                ],
+                "wilson_95ci_percent": [
+                  9.45,
+                  90.55
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 39,
+                "n": 40,
+                "rate": 0.975,
+                "percent": 97.5,
+                "wilson_95ci": [
+                  0.8712,
+                  0.9956
+                ],
+                "wilson_95ci_percent": [
+                  87.12,
+                  99.56
+                ]
+              },
+              "one_vs_rest_kappa": 0.6552
+            },
+            "CONDITIONAL": {
+              "human_count": 39,
+              "other_count": 38,
+              "both_count": 38,
+              "union_count": 39,
+              "jaccard_agreement": 0.9744,
+              "recall_wrt_human": {
+                "k": 38,
+                "n": 39,
+                "rate": 0.9744,
+                "percent": 97.44,
+                "wilson_95ci": [
+                  0.8682,
+                  0.9955
+                ],
+                "wilson_95ci_percent": [
+                  86.82,
+                  99.55
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 38,
+                "n": 38,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.9082,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  90.82,
+                  100.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 39,
+                "n": 40,
+                "rate": 0.975,
+                "percent": 97.5,
+                "wilson_95ci": [
+                  0.8712,
+                  0.9956
+                ],
+                "wilson_95ci_percent": [
+                  87.12,
+                  99.56
+                ]
+              },
+              "one_vs_rest_kappa": 0.6552
+            },
+            "DECOMPOSE": {
+              "human_count": 0,
+              "other_count": 0,
+              "both_count": 0,
+              "union_count": 0,
+              "jaccard_agreement": null,
+              "recall_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 40,
+                "n": 40,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.9124,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  91.24,
+                  100.0
+                ]
+              },
+              "one_vs_rest_kappa": 1.0
+            }
+          }
+        }
+      }
+    },
+    "4_clinc_spotcheck_by_tier": {
+      "llm_agreed": {
+        "k": 25,
+        "n": 25,
+        "rate": 1.0,
+        "percent": 100.0,
+        "wilson_95ci": [
+          0.8668,
+          1.0
+        ],
+        "wilson_95ci_percent": [
+          86.68,
+          100.0
+        ],
+        "tier_description": "Pass 1 & Pass 2 agreed >= 0.8",
+        "mismatch_breakdown": {}
+      },
+      "llm_majority": {
+        "k": 14,
+        "n": 15,
+        "rate": 0.9333,
+        "percent": 93.33,
+        "wilson_95ci": [
+          0.7018,
+          0.9881
+        ],
+        "wilson_95ci_percent": [
+          70.18,
+          98.81
+        ],
+        "tier_description": "tie broken by v1 draft",
+        "mismatch_breakdown": {
+          "human:CONDITIONAL vs adj:DIRECT": 1
+        }
+      },
+      "overall": {
+        "k": 39,
+        "n": 40,
+        "rate": 0.975,
+        "percent": 97.5,
+        "wilson_95ci": [
+          0.8712,
+          0.9956
+        ],
+        "wilson_95ci_percent": [
+          87.12,
+          99.56
+        ]
+      }
+    }
+  },
+  "excluding_unsure": {
+    "subset": "excluding_unsure",
+    "in_domain_n": 90,
+    "clinc_spotcheck_n": 40,
+    "human_in_domain_class_distribution": {
+      "CONDITIONAL": 30,
+      "DECOMPOSE": 28,
+      "DIRECT": 32
+    },
+    "human_clinc_class_distribution": {
+      "CONDITIONAL": 39,
+      "DIRECT": 1
+    },
+    "1_in_domain_human_vs_authored": {
+      "n_total": 90,
+      "n_assigned": 90,
+      "accuracy_or_agreement": {
+        "k": 86,
+        "n": 90,
+        "rate": 0.9556,
+        "percent": 95.56,
+        "wilson_95ci": [
+          0.8912,
+          0.9826
+        ],
+        "wilson_95ci_percent": [
+          89.12,
+          98.26
+        ]
+      },
+      "assigned_only_agreement": {
+        "k": 86,
+        "n": 90,
+        "rate": 0.9556,
+        "percent": 95.56,
+        "wilson_95ci": [
+          0.8912,
+          0.9826
+        ],
+        "wilson_95ci_percent": [
+          89.12,
+          98.26
+        ]
+      },
+      "cohens_kappa": 0.9333,
+      "confusion_matrix_labels": [
+        "DIRECT",
+        "CONDITIONAL",
+        "DECOMPOSE"
+      ],
+      "confusion_matrix_human_rows_other_cols": [
+        [
+          29,
+          1,
+          2
+        ],
+        [
+          1,
+          29,
+          0
+        ],
+        [
+          0,
+          0,
+          28
+        ]
+      ],
+      "per_class": {
+        "DIRECT": {
+          "human_count": 32,
+          "other_count": 30,
+          "both_count": 29,
+          "union_count": 33,
+          "jaccard_agreement": 0.8788,
+          "recall_wrt_human": {
+            "k": 29,
+            "n": 32,
+            "rate": 0.9062,
+            "percent": 90.62,
+            "wilson_95ci": [
+              0.7578,
+              0.9676
+            ],
+            "wilson_95ci_percent": [
+              75.78,
+              96.76
+            ]
+          },
+          "precision_wrt_human": {
+            "k": 29,
+            "n": 30,
+            "rate": 0.9667,
+            "percent": 96.67,
+            "wilson_95ci": [
+              0.8333,
+              0.9941
+            ],
+            "wilson_95ci_percent": [
+              83.33,
+              99.41
+            ]
+          },
+          "one_vs_rest_agreement": {
+            "k": 86,
+            "n": 90,
+            "rate": 0.9556,
+            "percent": 95.56,
+            "wilson_95ci": [
+              0.8912,
+              0.9826
+            ],
+            "wilson_95ci_percent": [
+              89.12,
+              98.26
+            ]
+          },
+          "one_vs_rest_kappa": 0.9016
+        },
+        "CONDITIONAL": {
+          "human_count": 30,
+          "other_count": 30,
+          "both_count": 29,
+          "union_count": 31,
+          "jaccard_agreement": 0.9355,
+          "recall_wrt_human": {
+            "k": 29,
+            "n": 30,
+            "rate": 0.9667,
+            "percent": 96.67,
+            "wilson_95ci": [
+              0.8333,
+              0.9941
+            ],
+            "wilson_95ci_percent": [
+              83.33,
+              99.41
+            ]
+          },
+          "precision_wrt_human": {
+            "k": 29,
+            "n": 30,
+            "rate": 0.9667,
+            "percent": 96.67,
+            "wilson_95ci": [
+              0.8333,
+              0.9941
+            ],
+            "wilson_95ci_percent": [
+              83.33,
+              99.41
+            ]
+          },
+          "one_vs_rest_agreement": {
+            "k": 88,
+            "n": 90,
+            "rate": 0.9778,
+            "percent": 97.78,
+            "wilson_95ci": [
+              0.9226,
+              0.9939
+            ],
+            "wilson_95ci_percent": [
+              92.26,
+              99.39
+            ]
+          },
+          "one_vs_rest_kappa": 0.95
+        },
+        "DECOMPOSE": {
+          "human_count": 28,
+          "other_count": 30,
+          "both_count": 28,
+          "union_count": 30,
+          "jaccard_agreement": 0.9333,
+          "recall_wrt_human": {
+            "k": 28,
+            "n": 28,
+            "rate": 1.0,
+            "percent": 100.0,
+            "wilson_95ci": [
+              0.8794,
+              1.0
+            ],
+            "wilson_95ci_percent": [
+              87.94,
+              100.0
+            ]
+          },
+          "precision_wrt_human": {
+            "k": 28,
+            "n": 30,
+            "rate": 0.9333,
+            "percent": 93.33,
+            "wilson_95ci": [
+              0.7868,
+              0.9815
+            ],
+            "wilson_95ci_percent": [
+              78.68,
+              98.15
+            ]
+          },
+          "one_vs_rest_agreement": {
+            "k": 88,
+            "n": 90,
+            "rate": 0.9778,
+            "percent": 97.78,
+            "wilson_95ci": [
+              0.9226,
+              0.9939
+            ],
+            "wilson_95ci_percent": [
+              92.26,
+              99.39
+            ]
+          },
+          "one_vs_rest_kappa": 0.9492
+        }
+      }
+    },
+    "2_and_3_per_track_vs_annotators": {
+      "constructed_in_domain": {
+        "pass_1_normalized": {
+          "n_total": 90,
+          "n_assigned": 89,
+          "accuracy_or_agreement": {
+            "k": 46,
+            "n": 90,
+            "rate": 0.5111,
+            "percent": 51.11,
+            "wilson_95ci": [
+              0.4095,
+              0.6118
+            ],
+            "wilson_95ci_percent": [
+              40.95,
+              61.18
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 46,
+            "n": 89,
+            "rate": 0.5169,
+            "percent": 51.69,
+            "wilson_95ci": [
+              0.4145,
+              0.6178
+            ],
+            "wilson_95ci_percent": [
+              41.45,
+              61.78
+            ]
+          },
+          "cohens_kappa": 0.2761,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE",
+            "UNASSIGNED"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              5,
+              19,
+              8,
+              0
+            ],
+            [
+              1,
+              26,
+              3,
+              0
+            ],
+            [
+              0,
+              12,
+              15,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 32,
+              "other_count": 6,
+              "both_count": 5,
+              "union_count": 33,
+              "jaccard_agreement": 0.1515,
+              "recall_wrt_human": {
+                "k": 5,
+                "n": 32,
+                "rate": 0.1562,
+                "percent": 15.62,
+                "wilson_95ci": [
+                  0.0686,
+                  0.3175
+                ],
+                "wilson_95ci_percent": [
+                  6.86,
+                  31.75
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 5,
+                "n": 6,
+                "rate": 0.8333,
+                "percent": 83.33,
+                "wilson_95ci": [
+                  0.4365,
+                  0.9699
+                ],
+                "wilson_95ci_percent": [
+                  43.65,
+                  96.99
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 62,
+                "n": 90,
+                "rate": 0.6889,
+                "percent": 68.89,
+                "wilson_95ci": [
+                  0.5872,
+                  0.7751
+                ],
+                "wilson_95ci_percent": [
+                  58.72,
+                  77.51
+                ]
+              },
+              "one_vs_rest_kappa": 0.17
+            },
+            "CONDITIONAL": {
+              "human_count": 30,
+              "other_count": 57,
+              "both_count": 26,
+              "union_count": 61,
+              "jaccard_agreement": 0.4262,
+              "recall_wrt_human": {
+                "k": 26,
+                "n": 30,
+                "rate": 0.8667,
+                "percent": 86.67,
+                "wilson_95ci": [
+                  0.7032,
+                  0.9469
+                ],
+                "wilson_95ci_percent": [
+                  70.32,
+                  94.69
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 26,
+                "n": 57,
+                "rate": 0.4561,
+                "percent": 45.61,
+                "wilson_95ci": [
+                  0.3337,
+                  0.5841
+                ],
+                "wilson_95ci_percent": [
+                  33.37,
+                  58.41
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 55,
+                "n": 90,
+                "rate": 0.6111,
+                "percent": 61.11,
+                "wilson_95ci": [
+                  0.5078,
+                  0.7053
+                ],
+                "wilson_95ci_percent": [
+                  50.78,
+                  70.53
+                ]
+              },
+              "one_vs_rest_kappa": 0.2857
+            },
+            "DECOMPOSE": {
+              "human_count": 28,
+              "other_count": 26,
+              "both_count": 15,
+              "union_count": 39,
+              "jaccard_agreement": 0.3846,
+              "recall_wrt_human": {
+                "k": 15,
+                "n": 28,
+                "rate": 0.5357,
+                "percent": 53.57,
+                "wilson_95ci": [
+                  0.3581,
+                  0.7047
+                ],
+                "wilson_95ci_percent": [
+                  35.81,
+                  70.47
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 15,
+                "n": 26,
+                "rate": 0.5769,
+                "percent": 57.69,
+                "wilson_95ci": [
+                  0.3895,
+                  0.7446
+                ],
+                "wilson_95ci_percent": [
+                  38.95,
+                  74.46
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 66,
+                "n": 90,
+                "rate": 0.7333,
+                "percent": 73.33,
+                "wilson_95ci": [
+                  0.6338,
+                  0.8138
+                ],
+                "wilson_95ci_percent": [
+                  63.38,
+                  81.38
+                ]
+              },
+              "one_vs_rest_kappa": 0.3655
+            }
+          }
+        },
+        "pass_2_normalized": {
+          "n_total": 90,
+          "n_assigned": 90,
+          "accuracy_or_agreement": {
+            "k": 61,
+            "n": 90,
+            "rate": 0.6778,
+            "percent": 67.78,
+            "wilson_95ci": [
+              0.5757,
+              0.7653
+            ],
+            "wilson_95ci_percent": [
+              57.57,
+              76.53
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 61,
+            "n": 90,
+            "rate": 0.6778,
+            "percent": 67.78,
+            "wilson_95ci": [
+              0.5757,
+              0.7653
+            ],
+            "wilson_95ci_percent": [
+              57.57,
+              76.53
+            ]
+          },
+          "cohens_kappa": 0.5101,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              29,
+              1,
+              2
+            ],
+            [
+              15,
+              15,
+              0
+            ],
+            [
+              11,
+              0,
+              17
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 32,
+              "other_count": 55,
+              "both_count": 29,
+              "union_count": 58,
+              "jaccard_agreement": 0.5,
+              "recall_wrt_human": {
+                "k": 29,
+                "n": 32,
+                "rate": 0.9062,
+                "percent": 90.62,
+                "wilson_95ci": [
+                  0.7578,
+                  0.9676
+                ],
+                "wilson_95ci_percent": [
+                  75.78,
+                  96.76
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 29,
+                "n": 55,
+                "rate": 0.5273,
+                "percent": 52.73,
+                "wilson_95ci": [
+                  0.3979,
+                  0.6531
+                ],
+                "wilson_95ci_percent": [
+                  39.79,
+                  65.31
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 61,
+                "n": 90,
+                "rate": 0.6778,
+                "percent": 67.78,
+                "wilson_95ci": [
+                  0.5757,
+                  0.7653
+                ],
+                "wilson_95ci_percent": [
+                  57.57,
+                  76.53
+                ]
+              },
+              "one_vs_rest_kappa": 0.3944
+            },
+            "CONDITIONAL": {
+              "human_count": 30,
+              "other_count": 16,
+              "both_count": 15,
+              "union_count": 31,
+              "jaccard_agreement": 0.4839,
+              "recall_wrt_human": {
+                "k": 15,
+                "n": 30,
+                "rate": 0.5,
+                "percent": 50.0,
+                "wilson_95ci": [
+                  0.3315,
+                  0.6685
+                ],
+                "wilson_95ci_percent": [
+                  33.15,
+                  66.85
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 15,
+                "n": 16,
+                "rate": 0.9375,
+                "percent": 93.75,
+                "wilson_95ci": [
+                  0.7167,
+                  0.9889
+                ],
+                "wilson_95ci_percent": [
+                  71.67,
+                  98.89
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 74,
+                "n": 90,
+                "rate": 0.8222,
+                "percent": 82.22,
+                "wilson_95ci": [
+                  0.7306,
+                  0.8875
+                ],
+                "wilson_95ci_percent": [
+                  73.06,
+                  88.75
+                ]
+              },
+              "one_vs_rest_kappa": 0.5472
+            },
+            "DECOMPOSE": {
+              "human_count": 28,
+              "other_count": 19,
+              "both_count": 17,
+              "union_count": 30,
+              "jaccard_agreement": 0.5667,
+              "recall_wrt_human": {
+                "k": 17,
+                "n": 28,
+                "rate": 0.6071,
+                "percent": 60.71,
+                "wilson_95ci": [
+                  0.4241,
+                  0.7643
+                ],
+                "wilson_95ci_percent": [
+                  42.41,
+                  76.43
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 17,
+                "n": 19,
+                "rate": 0.8947,
+                "percent": 89.47,
+                "wilson_95ci": [
+                  0.6861,
+                  0.9706
+                ],
+                "wilson_95ci_percent": [
+                  68.61,
+                  97.06
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 77,
+                "n": 90,
+                "rate": 0.8556,
+                "percent": 85.56,
+                "wilson_95ci": [
+                  0.7684,
+                  0.9136
+                ],
+                "wilson_95ci_percent": [
+                  76.84,
+                  91.36
+                ]
+              },
+              "one_vs_rest_kappa": 0.6304
+            }
+          }
+        },
+        "v1_draft_matched_by_text": {
+          "n_total": 69,
+          "n_assigned": 69,
+          "accuracy_or_agreement": {
+            "k": 66,
+            "n": 69,
+            "rate": 0.9565,
+            "percent": 95.65,
+            "wilson_95ci": [
+              0.8798,
+              0.9851
+            ],
+            "wilson_95ci_percent": [
+              87.98,
+              98.51
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 66,
+            "n": 69,
+            "rate": 0.9565,
+            "percent": 95.65,
+            "wilson_95ci": [
+              0.8798,
+              0.9851
+            ],
+            "wilson_95ci_percent": [
+              87.98,
+              98.51
+            ]
+          },
+          "cohens_kappa": 0.9297,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              9,
+              1,
+              2
+            ],
+            [
+              0,
+              29,
+              0
+            ],
+            [
+              0,
+              0,
+              28
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 12,
+              "other_count": 9,
+              "both_count": 9,
+              "union_count": 12,
+              "jaccard_agreement": 0.75,
+              "recall_wrt_human": {
+                "k": 9,
+                "n": 12,
+                "rate": 0.75,
+                "percent": 75.0,
+                "wilson_95ci": [
+                  0.4677,
+                  0.9111
+                ],
+                "wilson_95ci_percent": [
+                  46.77,
+                  91.11
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 9,
+                "n": 9,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.7009,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  70.09,
+                  100.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 66,
+                "n": 69,
+                "rate": 0.9565,
+                "percent": 95.65,
+                "wilson_95ci": [
+                  0.8798,
+                  0.9851
+                ],
+                "wilson_95ci_percent": [
+                  87.98,
+                  98.51
+                ]
+              },
+              "one_vs_rest_kappa": 0.8321
+            },
+            "CONDITIONAL": {
+              "human_count": 29,
+              "other_count": 30,
+              "both_count": 29,
+              "union_count": 30,
+              "jaccard_agreement": 0.9667,
+              "recall_wrt_human": {
+                "k": 29,
+                "n": 29,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.883,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  88.3,
+                  100.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 29,
+                "n": 30,
+                "rate": 0.9667,
+                "percent": 96.67,
+                "wilson_95ci": [
+                  0.8333,
+                  0.9941
+                ],
+                "wilson_95ci_percent": [
+                  83.33,
+                  99.41
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 68,
+                "n": 69,
+                "rate": 0.9855,
+                "percent": 98.55,
+                "wilson_95ci": [
+                  0.9224,
+                  0.9974
+                ],
+                "wilson_95ci_percent": [
+                  92.24,
+                  99.74
+                ]
+              },
+              "one_vs_rest_kappa": 0.9704
+            },
+            "DECOMPOSE": {
+              "human_count": 28,
+              "other_count": 30,
+              "both_count": 28,
+              "union_count": 30,
+              "jaccard_agreement": 0.9333,
+              "recall_wrt_human": {
+                "k": 28,
+                "n": 28,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.8794,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  87.94,
+                  100.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 28,
+                "n": 30,
+                "rate": 0.9333,
+                "percent": 93.33,
+                "wilson_95ci": [
+                  0.7868,
+                  0.9815
+                ],
+                "wilson_95ci_percent": [
+                  78.68,
+                  98.15
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 67,
+                "n": 69,
+                "rate": 0.971,
+                "percent": 97.1,
+                "wilson_95ci": [
+                  0.9003,
+                  0.992
+                ],
+                "wilson_95ci_percent": [
+                  90.03,
+                  99.2
+                ]
+              },
+              "one_vs_rest_kappa": 0.9406
+            }
+          }
+        },
+        "v1_draft_matched_by_example_id_incl_pre_rewrite": {
+          "n_total": 90,
+          "n_assigned": 90,
+          "accuracy_or_agreement": {
+            "k": 86,
+            "n": 90,
+            "rate": 0.9556,
+            "percent": 95.56,
+            "wilson_95ci": [
+              0.8912,
+              0.9826
+            ],
+            "wilson_95ci_percent": [
+              89.12,
+              98.26
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 86,
+            "n": 90,
+            "rate": 0.9556,
+            "percent": 95.56,
+            "wilson_95ci": [
+              0.8912,
+              0.9826
+            ],
+            "wilson_95ci_percent": [
+              89.12,
+              98.26
+            ]
+          },
+          "cohens_kappa": 0.9333,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              29,
+              1,
+              2
+            ],
+            [
+              1,
+              29,
+              0
+            ],
+            [
+              0,
+              0,
+              28
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 32,
+              "other_count": 30,
+              "both_count": 29,
+              "union_count": 33,
+              "jaccard_agreement": 0.8788,
+              "recall_wrt_human": {
+                "k": 29,
+                "n": 32,
+                "rate": 0.9062,
+                "percent": 90.62,
+                "wilson_95ci": [
+                  0.7578,
+                  0.9676
+                ],
+                "wilson_95ci_percent": [
+                  75.78,
+                  96.76
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 29,
+                "n": 30,
+                "rate": 0.9667,
+                "percent": 96.67,
+                "wilson_95ci": [
+                  0.8333,
+                  0.9941
+                ],
+                "wilson_95ci_percent": [
+                  83.33,
+                  99.41
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 86,
+                "n": 90,
+                "rate": 0.9556,
+                "percent": 95.56,
+                "wilson_95ci": [
+                  0.8912,
+                  0.9826
+                ],
+                "wilson_95ci_percent": [
+                  89.12,
+                  98.26
+                ]
+              },
+              "one_vs_rest_kappa": 0.9016
+            },
+            "CONDITIONAL": {
+              "human_count": 30,
+              "other_count": 30,
+              "both_count": 29,
+              "union_count": 31,
+              "jaccard_agreement": 0.9355,
+              "recall_wrt_human": {
+                "k": 29,
+                "n": 30,
+                "rate": 0.9667,
+                "percent": 96.67,
+                "wilson_95ci": [
+                  0.8333,
+                  0.9941
+                ],
+                "wilson_95ci_percent": [
+                  83.33,
+                  99.41
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 29,
+                "n": 30,
+                "rate": 0.9667,
+                "percent": 96.67,
+                "wilson_95ci": [
+                  0.8333,
+                  0.9941
+                ],
+                "wilson_95ci_percent": [
+                  83.33,
+                  99.41
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 88,
+                "n": 90,
+                "rate": 0.9778,
+                "percent": 97.78,
+                "wilson_95ci": [
+                  0.9226,
+                  0.9939
+                ],
+                "wilson_95ci_percent": [
+                  92.26,
+                  99.39
+                ]
+              },
+              "one_vs_rest_kappa": 0.95
+            },
+            "DECOMPOSE": {
+              "human_count": 28,
+              "other_count": 30,
+              "both_count": 28,
+              "union_count": 30,
+              "jaccard_agreement": 0.9333,
+              "recall_wrt_human": {
+                "k": 28,
+                "n": 28,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.8794,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  87.94,
+                  100.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 28,
+                "n": 30,
+                "rate": 0.9333,
+                "percent": 93.33,
+                "wilson_95ci": [
+                  0.7868,
+                  0.9815
+                ],
+                "wilson_95ci_percent": [
+                  78.68,
+                  98.15
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 88,
+                "n": 90,
+                "rate": 0.9778,
+                "percent": 97.78,
+                "wilson_95ci": [
+                  0.9226,
+                  0.9939
+                ],
+                "wilson_95ci_percent": [
+                  92.26,
+                  99.39
+                ]
+              },
+              "one_vs_rest_kappa": 0.9492
+            }
+          }
+        },
+        "adjudicated_v5": {
+          "n_total": 90,
+          "n_assigned": 64,
+          "accuracy_or_agreement": {
+            "k": 60,
+            "n": 90,
+            "rate": 0.6667,
+            "percent": 66.67,
+            "wilson_95ci": [
+              0.5642,
+              0.7555
+            ],
+            "wilson_95ci_percent": [
+              56.42,
+              75.55
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 60,
+            "n": 64,
+            "rate": 0.9375,
+            "percent": 93.75,
+            "wilson_95ci": [
+              0.85,
+              0.9754
+            ],
+            "wilson_95ci_percent": [
+              85.0,
+              97.54
+            ]
+          },
+          "cohens_kappa": 0.5652,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE",
+            "UNASSIGNED"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              10,
+              1,
+              2,
+              19
+            ],
+            [
+              1,
+              26,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              24,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 32,
+              "other_count": 11,
+              "both_count": 10,
+              "union_count": 33,
+              "jaccard_agreement": 0.303,
+              "recall_wrt_human": {
+                "k": 10,
+                "n": 32,
+                "rate": 0.3125,
+                "percent": 31.25,
+                "wilson_95ci": [
+                  0.1795,
+                  0.4857
+                ],
+                "wilson_95ci_percent": [
+                  17.95,
+                  48.57
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 10,
+                "n": 11,
+                "rate": 0.9091,
+                "percent": 90.91,
+                "wilson_95ci": [
+                  0.6226,
+                  0.9838
+                ],
+                "wilson_95ci_percent": [
+                  62.26,
+                  98.38
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 67,
+                "n": 90,
+                "rate": 0.7444,
+                "percent": 74.44,
+                "wilson_95ci": [
+                  0.6456,
+                  0.8233
+                ],
+                "wilson_95ci_percent": [
+                  64.56,
+                  82.33
+                ]
+              },
+              "one_vs_rest_kappa": 0.3462
+            },
+            "CONDITIONAL": {
+              "human_count": 30,
+              "other_count": 27,
+              "both_count": 26,
+              "union_count": 31,
+              "jaccard_agreement": 0.8387,
+              "recall_wrt_human": {
+                "k": 26,
+                "n": 30,
+                "rate": 0.8667,
+                "percent": 86.67,
+                "wilson_95ci": [
+                  0.7032,
+                  0.9469
+                ],
+                "wilson_95ci_percent": [
+                  70.32,
+                  94.69
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 26,
+                "n": 27,
+                "rate": 0.963,
+                "percent": 96.3,
+                "wilson_95ci": [
+                  0.8172,
+                  0.9934
+                ],
+                "wilson_95ci_percent": [
+                  81.72,
+                  99.34
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 85,
+                "n": 90,
+                "rate": 0.9444,
+                "percent": 94.44,
+                "wilson_95ci": [
+                  0.8765,
+                  0.976
+                ],
+                "wilson_95ci_percent": [
+                  87.65,
+                  97.6
+                ]
+              },
+              "one_vs_rest_kappa": 0.8718
+            },
+            "DECOMPOSE": {
+              "human_count": 28,
+              "other_count": 26,
+              "both_count": 24,
+              "union_count": 30,
+              "jaccard_agreement": 0.8,
+              "recall_wrt_human": {
+                "k": 24,
+                "n": 28,
+                "rate": 0.8571,
+                "percent": 85.71,
+                "wilson_95ci": [
+                  0.6851,
+                  0.943
+                ],
+                "wilson_95ci_percent": [
+                  68.51,
+                  94.3
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 24,
+                "n": 26,
+                "rate": 0.9231,
+                "percent": 92.31,
+                "wilson_95ci": [
+                  0.7586,
+                  0.9786
+                ],
+                "wilson_95ci_percent": [
+                  75.86,
+                  97.86
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 84,
+                "n": 90,
+                "rate": 0.9333,
+                "percent": 93.33,
+                "wilson_95ci": [
+                  0.8621,
+                  0.9691
+                ],
+                "wilson_95ci_percent": [
+                  86.21,
+                  96.91
+                ]
+              },
+              "one_vs_rest_kappa": 0.8414
+            }
+          }
+        }
+      },
+      "clinc150": {
+        "pass_1_normalized": {
+          "n_total": 40,
+          "n_assigned": 40,
+          "accuracy_or_agreement": {
+            "k": 39,
+            "n": 40,
+            "rate": 0.975,
+            "percent": 97.5,
+            "wilson_95ci": [
+              0.8712,
+              0.9956
+            ],
+            "wilson_95ci_percent": [
+              87.12,
+              99.56
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 39,
+            "n": 40,
+            "rate": 0.975,
+            "percent": 97.5,
+            "wilson_95ci": [
+              0.8712,
+              0.9956
+            ],
+            "wilson_95ci_percent": [
+              87.12,
+              99.56
+            ]
+          },
+          "cohens_kappa": 0.0,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              39,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 1,
+              "other_count": 0,
+              "both_count": 0,
+              "union_count": 1,
+              "jaccard_agreement": 0.0,
+              "recall_wrt_human": {
+                "k": 0,
+                "n": 1,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.7935
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  79.35
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 39,
+                "n": 40,
+                "rate": 0.975,
+                "percent": 97.5,
+                "wilson_95ci": [
+                  0.8712,
+                  0.9956
+                ],
+                "wilson_95ci_percent": [
+                  87.12,
+                  99.56
+                ]
+              },
+              "one_vs_rest_kappa": 0.0
+            },
+            "CONDITIONAL": {
+              "human_count": 39,
+              "other_count": 40,
+              "both_count": 39,
+              "union_count": 40,
+              "jaccard_agreement": 0.975,
+              "recall_wrt_human": {
+                "k": 39,
+                "n": 39,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.9103,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  91.03,
+                  100.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 39,
+                "n": 40,
+                "rate": 0.975,
+                "percent": 97.5,
+                "wilson_95ci": [
+                  0.8712,
+                  0.9956
+                ],
+                "wilson_95ci_percent": [
+                  87.12,
+                  99.56
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 39,
+                "n": 40,
+                "rate": 0.975,
+                "percent": 97.5,
+                "wilson_95ci": [
+                  0.8712,
+                  0.9956
+                ],
+                "wilson_95ci_percent": [
+                  87.12,
+                  99.56
+                ]
+              },
+              "one_vs_rest_kappa": 0.0
+            },
+            "DECOMPOSE": {
+              "human_count": 0,
+              "other_count": 0,
+              "both_count": 0,
+              "union_count": 0,
+              "jaccard_agreement": null,
+              "recall_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 40,
+                "n": 40,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.9124,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  91.24,
+                  100.0
+                ]
+              },
+              "one_vs_rest_kappa": 1.0
+            }
+          }
+        },
+        "pass_2_normalized": {
+          "n_total": 40,
+          "n_assigned": 40,
+          "accuracy_or_agreement": {
+            "k": 26,
+            "n": 40,
+            "rate": 0.65,
+            "percent": 65.0,
+            "wilson_95ci": [
+              0.4951,
+              0.7787
+            ],
+            "wilson_95ci_percent": [
+              49.51,
+              77.87
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 26,
+            "n": 40,
+            "rate": 0.65,
+            "percent": 65.0,
+            "wilson_95ci": [
+              0.4951,
+              0.7787
+            ],
+            "wilson_95ci_percent": [
+              49.51,
+              77.87
+            ]
+          },
+          "cohens_kappa": 0.085,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              12,
+              25,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 1,
+              "other_count": 13,
+              "both_count": 1,
+              "union_count": 13,
+              "jaccard_agreement": 0.0769,
+              "recall_wrt_human": {
+                "k": 1,
+                "n": 1,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.2065,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  20.65,
+                  100.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 1,
+                "n": 13,
+                "rate": 0.0769,
+                "percent": 7.69,
+                "wilson_95ci": [
+                  0.0137,
+                  0.3331
+                ],
+                "wilson_95ci_percent": [
+                  1.37,
+                  33.31
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 28,
+                "n": 40,
+                "rate": 0.7,
+                "percent": 70.0,
+                "wilson_95ci": [
+                  0.5457,
+                  0.8193
+                ],
+                "wilson_95ci_percent": [
+                  54.57,
+                  81.93
+                ]
+              },
+              "one_vs_rest_kappa": 0.1011
+            },
+            "CONDITIONAL": {
+              "human_count": 39,
+              "other_count": 25,
+              "both_count": 25,
+              "union_count": 39,
+              "jaccard_agreement": 0.641,
+              "recall_wrt_human": {
+                "k": 25,
+                "n": 39,
+                "rate": 0.641,
+                "percent": 64.1,
+                "wilson_95ci": [
+                  0.4842,
+                  0.7726
+                ],
+                "wilson_95ci_percent": [
+                  48.42,
+                  77.26
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 25,
+                "n": 25,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.8668,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  86.68,
+                  100.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 26,
+                "n": 40,
+                "rate": 0.65,
+                "percent": 65.0,
+                "wilson_95ci": [
+                  0.4951,
+                  0.7787
+                ],
+                "wilson_95ci_percent": [
+                  49.51,
+                  77.87
+                ]
+              },
+              "one_vs_rest_kappa": 0.082
+            },
+            "DECOMPOSE": {
+              "human_count": 0,
+              "other_count": 2,
+              "both_count": 0,
+              "union_count": 2,
+              "jaccard_agreement": 0.0,
+              "recall_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 0,
+                "n": 2,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.6576
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  65.76
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 38,
+                "n": 40,
+                "rate": 0.95,
+                "percent": 95.0,
+                "wilson_95ci": [
+                  0.835,
+                  0.9862
+                ],
+                "wilson_95ci_percent": [
+                  83.5,
+                  98.62
+                ]
+              },
+              "one_vs_rest_kappa": 0.0
+            }
+          }
+        },
+        "v1_draft": {
+          "n_total": 40,
+          "n_assigned": 40,
+          "accuracy_or_agreement": {
+            "k": 39,
+            "n": 40,
+            "rate": 0.975,
+            "percent": 97.5,
+            "wilson_95ci": [
+              0.8712,
+              0.9956
+            ],
+            "wilson_95ci_percent": [
+              87.12,
+              99.56
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 39,
+            "n": 40,
+            "rate": 0.975,
+            "percent": 97.5,
+            "wilson_95ci": [
+              0.8712,
+              0.9956
+            ],
+            "wilson_95ci_percent": [
+              87.12,
+              99.56
+            ]
+          },
+          "cohens_kappa": 0.6552,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              38,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 1,
+              "other_count": 2,
+              "both_count": 1,
+              "union_count": 2,
+              "jaccard_agreement": 0.5,
+              "recall_wrt_human": {
+                "k": 1,
+                "n": 1,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.2065,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  20.65,
+                  100.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 1,
+                "n": 2,
+                "rate": 0.5,
+                "percent": 50.0,
+                "wilson_95ci": [
+                  0.0945,
+                  0.9055
+                ],
+                "wilson_95ci_percent": [
+                  9.45,
+                  90.55
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 39,
+                "n": 40,
+                "rate": 0.975,
+                "percent": 97.5,
+                "wilson_95ci": [
+                  0.8712,
+                  0.9956
+                ],
+                "wilson_95ci_percent": [
+                  87.12,
+                  99.56
+                ]
+              },
+              "one_vs_rest_kappa": 0.6552
+            },
+            "CONDITIONAL": {
+              "human_count": 39,
+              "other_count": 38,
+              "both_count": 38,
+              "union_count": 39,
+              "jaccard_agreement": 0.9744,
+              "recall_wrt_human": {
+                "k": 38,
+                "n": 39,
+                "rate": 0.9744,
+                "percent": 97.44,
+                "wilson_95ci": [
+                  0.8682,
+                  0.9955
+                ],
+                "wilson_95ci_percent": [
+                  86.82,
+                  99.55
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 38,
+                "n": 38,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.9082,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  90.82,
+                  100.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 39,
+                "n": 40,
+                "rate": 0.975,
+                "percent": 97.5,
+                "wilson_95ci": [
+                  0.8712,
+                  0.9956
+                ],
+                "wilson_95ci_percent": [
+                  87.12,
+                  99.56
+                ]
+              },
+              "one_vs_rest_kappa": 0.6552
+            },
+            "DECOMPOSE": {
+              "human_count": 0,
+              "other_count": 0,
+              "both_count": 0,
+              "union_count": 0,
+              "jaccard_agreement": null,
+              "recall_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 40,
+                "n": 40,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.9124,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  91.24,
+                  100.0
+                ]
+              },
+              "one_vs_rest_kappa": 1.0
+            }
+          }
+        },
+        "adjudicated_v5": {
+          "n_total": 40,
+          "n_assigned": 40,
+          "accuracy_or_agreement": {
+            "k": 39,
+            "n": 40,
+            "rate": 0.975,
+            "percent": 97.5,
+            "wilson_95ci": [
+              0.8712,
+              0.9956
+            ],
+            "wilson_95ci_percent": [
+              87.12,
+              99.56
+            ]
+          },
+          "assigned_only_agreement": {
+            "k": 39,
+            "n": 40,
+            "rate": 0.975,
+            "percent": 97.5,
+            "wilson_95ci": [
+              0.8712,
+              0.9956
+            ],
+            "wilson_95ci_percent": [
+              87.12,
+              99.56
+            ]
+          },
+          "cohens_kappa": 0.6552,
+          "confusion_matrix_labels": [
+            "DIRECT",
+            "CONDITIONAL",
+            "DECOMPOSE"
+          ],
+          "confusion_matrix_human_rows_other_cols": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              38,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "DIRECT": {
+              "human_count": 1,
+              "other_count": 2,
+              "both_count": 1,
+              "union_count": 2,
+              "jaccard_agreement": 0.5,
+              "recall_wrt_human": {
+                "k": 1,
+                "n": 1,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.2065,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  20.65,
+                  100.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 1,
+                "n": 2,
+                "rate": 0.5,
+                "percent": 50.0,
+                "wilson_95ci": [
+                  0.0945,
+                  0.9055
+                ],
+                "wilson_95ci_percent": [
+                  9.45,
+                  90.55
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 39,
+                "n": 40,
+                "rate": 0.975,
+                "percent": 97.5,
+                "wilson_95ci": [
+                  0.8712,
+                  0.9956
+                ],
+                "wilson_95ci_percent": [
+                  87.12,
+                  99.56
+                ]
+              },
+              "one_vs_rest_kappa": 0.6552
+            },
+            "CONDITIONAL": {
+              "human_count": 39,
+              "other_count": 38,
+              "both_count": 38,
+              "union_count": 39,
+              "jaccard_agreement": 0.9744,
+              "recall_wrt_human": {
+                "k": 38,
+                "n": 39,
+                "rate": 0.9744,
+                "percent": 97.44,
+                "wilson_95ci": [
+                  0.8682,
+                  0.9955
+                ],
+                "wilson_95ci_percent": [
+                  86.82,
+                  99.55
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 38,
+                "n": 38,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.9082,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  90.82,
+                  100.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 39,
+                "n": 40,
+                "rate": 0.975,
+                "percent": 97.5,
+                "wilson_95ci": [
+                  0.8712,
+                  0.9956
+                ],
+                "wilson_95ci_percent": [
+                  87.12,
+                  99.56
+                ]
+              },
+              "one_vs_rest_kappa": 0.6552
+            },
+            "DECOMPOSE": {
+              "human_count": 0,
+              "other_count": 0,
+              "both_count": 0,
+              "union_count": 0,
+              "jaccard_agreement": null,
+              "recall_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "precision_wrt_human": {
+                "k": 0,
+                "n": 0,
+                "rate": 0.0,
+                "percent": 0.0,
+                "wilson_95ci": [
+                  0.0,
+                  0.0
+                ],
+                "wilson_95ci_percent": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "one_vs_rest_agreement": {
+                "k": 40,
+                "n": 40,
+                "rate": 1.0,
+                "percent": 100.0,
+                "wilson_95ci": [
+                  0.9124,
+                  1.0
+                ],
+                "wilson_95ci_percent": [
+                  91.24,
+                  100.0
+                ]
+              },
+              "one_vs_rest_kappa": 1.0
+            }
+          }
+        }
+      }
+    },
+    "4_clinc_spotcheck_by_tier": {
+      "llm_agreed": {
+        "k": 25,
+        "n": 25,
+        "rate": 1.0,
+        "percent": 100.0,
+        "wilson_95ci": [
+          0.8668,
+          1.0
+        ],
+        "wilson_95ci_percent": [
+          86.68,
+          100.0
+        ],
+        "tier_description": "Pass 1 & Pass 2 agreed >= 0.8",
+        "mismatch_breakdown": {}
+      },
+      "llm_majority": {
+        "k": 14,
+        "n": 15,
+        "rate": 0.9333,
+        "percent": 93.33,
+        "wilson_95ci": [
+          0.7018,
+          0.9881
+        ],
+        "wilson_95ci_percent": [
+          70.18,
+          98.81
+        ],
+        "tier_description": "tie broken by v1 draft",
+        "mismatch_breakdown": {
+          "human:CONDITIONAL vs adj:DIRECT": 1
+        }
+      },
+      "overall": {
+        "k": 39,
+        "n": 40,
+        "rate": 0.975,
+        "percent": 97.5,
+        "wilson_95ci": [
+          0.8712,
+          0.9956
+        ],
+        "wilson_95ci_percent": [
+          87.12,
+          99.56
+        ]
+      }
+    }
+  },
+  "human_vs_authored_disagreement_count": 4,
+  "disagreements_csv": "results/router/human_authored_disagreements_v6.csv",
+  "threshold_sweep_file": "results/router/router_threshold_sweep_v6_validation.json"
+}

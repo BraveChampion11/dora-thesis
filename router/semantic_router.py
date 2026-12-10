@@ -22,7 +22,7 @@ Architecture (matches thesis diagram):
             Argmax Selection
                   |
                   v
-            Confidence Check (threshold = 0.40)
+            Confidence Check (threshold = 0.30)
                /        \
             PASS         FAIL
              |             |
@@ -37,7 +37,7 @@ Design decisions:
   2. Keyword pre-check runs before embedding to save latency on obvious compound requests.
      False-positive risk: "and" in non-compound phrases (e.g. "research and development").
      Mitigated by: whole-word boundary matching (\b) only.
-  3. Confidence decision: argmax score >= 0.40 → route; else CONDITIONAL fallback.
+  3. Confidence decision: argmax score >= 0.30 → route; else CONDITIONAL fallback.
   4. RoutingResult carries: category, score, method, latency_ms, reason, all_scores.
   5. Input validation: empty / whitespace-only requests are rejected.
   6. Device: explicit CUDA selection; actual device reported in result.
@@ -71,7 +71,7 @@ RoutingCategory = Literal["DIRECT", "CONDITIONAL", "DECOMPOSE"]
 # ---------------------------------------------------------------------------
 
 MODEL_NAME           = "all-MiniLM-L6-v2"
-CONFIDENCE_THRESHOLD = 0.40
+CONFIDENCE_THRESHOLD = 0.30  # Final fixed threshold selected on validation sweep (router_eval_validation_v1_draft.json)
 
 
 

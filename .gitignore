@@ -1,11 +1,69 @@
+# Python environments
+.venv/
+venv/
 dora_env/
-checkpoints/
-*.bin
-*.safetensors
-*.pt
+
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Secrets & local OS/IDE
 .env
-wandb/
-*.ckpt
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+.ipynb_checkpoints/
+
+# Model checkpoints & weights
+checkpoints/
+*.safetensors
+*.bin
+*.pt
 *.pth
+*.ckpt
+
+# Research data not for public release (mapping, authored keys, restricted labels)
+evaluation/router_benchmark/private/
+evaluation/router_benchmark/internal/
+evaluation/router_benchmark/adjudicated_benchmark_v6.jsonl
+evaluation/router_benchmark/in_domain_90_blind_v5.csv
+evaluation/router_benchmark/clinc_blind_spotcheck_10pct_seed42_v5.*
+evaluation/router_benchmark/blind_spotcheck_10pct_seed42_v4.*
+evaluation/router_benchmark/blind_spotcheck_10pct_seed42_v5.*
+evaluation/router_benchmark/adjudicated_benchmark_v4.jsonl
+evaluation/router_benchmark/adjudicated_benchmark_v5.jsonl
+evaluation/router_benchmark/llm_pass*_v4.jsonl
+evaluation/router_benchmark/llm_pass*_v5.jsonl
+evaluation/router_benchmark/pass_disagreements_v4.jsonl
+evaluation/router_benchmark/pass_disagreements_v5.jsonl
+evaluation/router_benchmark/needs_review_v4.*
+evaluation/router_benchmark/needs_review_v5.*
+evaluation/router_benchmark/annotation_agreement_report_v4.*
+evaluation/router_benchmark/annotation_agreement_report_v5.*
+evaluation/router_benchmark/_smoke_*
+evaluation/router_benchmark/smoke_*
+evaluation/router_benchmark/prompts/*_v3.txt
+
+# Pre-freeze draft validation figures
+outputs/figures/*_validation.*
+logs/
+
+# Non-essential intermediate logs, labelled sheets, duplicate manifests, and superseded runs (Phase 3C)
+evaluation/router_benchmark/v6_review_ingestion_log.json
+evaluation/router_benchmark/in_domain_90_blind_v6_labelled.csv
+evaluation/router_benchmark/clinc_blind_spotcheck_v6_labelled.csv
+evaluation/router_benchmark/benchmark_manifest_frozen_v6.json
+evaluation/router_benchmark/benchmark_manifest_draft_pre_freeze_v1.json
+evaluation/router_benchmark/llm_pass1_config_v4.json
+evaluation/router_benchmark/llm_pass2_config_v4.json
+results/router/router_eval_validation_v1_draft*
+results/router/router_eval_test_v6_final_misrouted*
+results/pipeline_base50_v1/
+results/pipeline_base50_v2_th030/
+results/generalization_v1/
+results/generalization_v2_th030/
+reports/log_2026-12-10.md
+reports/PROJECT_STATUS_DEC10.md
+reports/blind_files_audit_2026-12-10.md

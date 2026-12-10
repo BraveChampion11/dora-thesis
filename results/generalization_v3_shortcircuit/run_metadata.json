@@ -1,0 +1,24 @@
+{
+  "router_file": "router/semantic_router.py",
+  "router_sha256": "d15f74900e2483fd61663c181b4375ec25fa4f7f740434dfe202111e189a0e13",
+  "pipeline_file": "dora/pipeline.py",
+  "pipeline_sha256": "23ff61551ffe8e0598f41931c6ea96ed38f0497af485c3e2f458b327baf7d4ec",
+  "router_threshold": 0.3,
+  "short_circuit_conditional": true,
+  "router_device": "cpu",
+  "model_name": "Qwen/Qwen2.5-3B-Instruct",
+  "adapter_dir": "checkpoints/dora_lora/best_adapter",
+  "torch_dtype": "float16",
+  "do_sample": false,
+  "max_new_tokens": 200,
+  "torch_version": "2.15.0+cu132",
+  "cuda_device": "NVIDIA RTX 4000 Ada Generation",
+  "dataset_file": "evaluation/datasets/generalization_eval_45.json",
+  "dataset_sha256": "6d1087629b8e1e8c0c789399d6333f86f9318a77d92aaaa7dcaaf02523c22965",
+  "n_cases": 45,
+  "conditions": [
+    "lora_single_agent",
+    "full_dora",
+    "base_qwen_single_agent"
+  ]
+}

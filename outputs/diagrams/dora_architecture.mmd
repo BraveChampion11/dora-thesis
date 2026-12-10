@@ -1,0 +1,11 @@
+flowchart TD
+    U["User Request (On-Device, No Cloud Calls)"] --> R{"Discriminative SemanticRouter\n(all-MiniLM-L6-v2, CPU/GPU) [Implemented]\nCandidate v2: 5 DIRECT Sub-Centroids (th=0.40)\nBaseline v1: Single Prototype (th=0.30)"}
+    R -- "Keyword pre-check\n(DECOMPOSE_MARKERS)" --> S["Rule-Based Compound Splitter\n(dora/pipeline.py) [Implemented]"]
+    R -- "Score >= th\n& argmax = DIRECT" --> E["Qwen2.5-3B-Instruct (float16) + Epoch-1 LoRA\n(25 Registered Tools) [Implemented]"]
+    R -- "Low confidence (< th)\nor argmax = CONDITIONAL" --> C["Clarification / Abstention Gate\n(0 ms Short-Circuit, No LLM Call) [Implemented]"]
+    S -- "Sub-queries" --> E
+    E --> V{"Schema & Safety Validator\n(tool_schemas.py) [Implemented]"}
+    V -- "Valid" --> A{"Destructive Action\nApproval Flag [Implemented]"}
+    V -- "Invalid / No Tool Call" --> C
+    A --> SIM["In-Memory Simulated Tool Runtime\n(Calendar, Reminders, Notes, Tasks, Files) [Implemented]"]
+    SIM -. "Future Work" .-> PROD["Live OS / SQLite / FastAPI Backend [Planned]"]

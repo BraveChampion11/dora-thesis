@@ -1,0 +1,5 @@
+item_id,my_label,authored_label,my_reason,authored_reason,source_split,is_trap,query
+IND-054,DIRECT,DECOMPOSE,,,test,False,Create a calendar event for Flight Check-in on 2026-12-23 at 07:00 and set a reminder to pack passport on 2026-12-22 at 20:00.
+IND-057,DIRECT,DECOMPOSE,,,test,False,Show my low-priority tasks and show my reminders for 2026-12-19.
+IND-065,CONDITIONAL,DIRECT,unsupported_capability,,validation,False,Print out configs/pipeline.yaml.
+IND-079,DIRECT,CONDITIONAL,,unsupported_capability,validation,False,Compress the logs folder into a zip archive.

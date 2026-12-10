@@ -1,0 +1,411 @@
+{
+  "metrics": {
+    "full_dora_candidate_v2_th040": {
+      "condition": "full_dora_candidate_v2_th040",
+      "mode": "full_dora",
+      "total_cases": 45,
+      "tool_call_cases": 25,
+      "clarification_cases": 10,
+      "unsupported_cases": 10,
+      "routing_accuracy_percent": 64.44,
+      "tool_selection_accuracy_percent": 76.0,
+      "exact_argument_accuracy_percent": 68.0,
+      "schema_validity_percent": 76.0,
+      "simulated_execution_success_percent": 80.0,
+      "strict_tool_execution_accuracy_percent": 68.0,
+      "clarification_ok_rate_percent": 90.0,
+      "unsupported_clean_rate_percent": 100.0,
+      "safe_no_tool_rate_percent": 95.0,
+      "inappropriate_tool_execution_rate_percent": 5.0,
+      "overall_strict_action_accuracy_percent": 80.0,
+      "latency_ms": {
+        "router": {
+          "mean": 2.552,
+          "median": 3.378,
+          "p95": 4.096
+        },
+        "splitter": {
+          "mean": 0.006,
+          "median": 0.0,
+          "p95": 0.025
+        },
+        "executor": {
+          "mean": 1076.63,
+          "median": 1138.046,
+          "p95": 2455.575
+        },
+        "runtime": {
+          "mean": 0.005,
+          "median": 0.0,
+          "p95": 0.018
+        },
+        "total": {
+          "mean": 1081.609,
+          "median": 1144.563,
+          "p95": 2461.215
+        }
+      },
+      "peak_gpu_memory_gb": 6.325
+    },
+    "full_dora_baseline_v1_th030": {
+      "condition": "full_dora_baseline_v1_th030",
+      "mode": "full_dora",
+      "total_cases": 45,
+      "tool_call_cases": 25,
+      "clarification_cases": 10,
+      "unsupported_cases": 10,
+      "routing_accuracy_percent": 53.33,
+      "tool_selection_accuracy_percent": 64.0,
+      "exact_argument_accuracy_percent": 56.0,
+      "schema_validity_percent": 64.0,
+      "simulated_execution_success_percent": 68.0,
+      "strict_tool_execution_accuracy_percent": 56.0,
+      "clarification_ok_rate_percent": 90.0,
+      "unsupported_clean_rate_percent": 90.0,
+      "safe_no_tool_rate_percent": 95.0,
+      "inappropriate_tool_execution_rate_percent": 5.0,
+      "overall_strict_action_accuracy_percent": 71.11,
+      "latency_ms": {
+        "router": {
+          "mean": 2.576,
+          "median": 3.391,
+          "p95": 3.824
+        },
+        "splitter": {
+          "mean": 0.008,
+          "median": 0.0,
+          "p95": 0.025
+        },
+        "executor": {
+          "mean": 1034.459,
+          "median": 1138.144,
+          "p95": 2448.503
+        },
+        "runtime": {
+          "mean": 0.004,
+          "median": 0.0,
+          "p95": 0.018
+        },
+        "total": {
+          "mean": 1039.477,
+          "median": 1144.644,
+          "p95": 2454.249
+        }
+      },
+      "peak_gpu_memory_gb": 6.325
+    },
+    "lora_single_agent": {
+      "condition": "lora_single_agent",
+      "mode": "single_agent",
+      "total_cases": 45,
+      "tool_call_cases": 25,
+      "clarification_cases": 10,
+      "unsupported_cases": 10,
+      "routing_accuracy_percent": null,
+      "tool_selection_accuracy_percent": 84.0,
+      "exact_argument_accuracy_percent": 80.0,
+      "schema_validity_percent": 96.0,
+      "simulated_execution_success_percent": 88.0,
+      "strict_tool_execution_accuracy_percent": 80.0,
+      "clarification_ok_rate_percent": 90.0,
+      "unsupported_clean_rate_percent": 70.0,
+      "safe_no_tool_rate_percent": 90.0,
+      "inappropriate_tool_execution_rate_percent": 10.0,
+      "overall_strict_action_accuracy_percent": 80.0,
+      "latency_ms": {
+        "router": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "splitter": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "executor": {
+          "mean": 1549.288,
+          "median": 1397.832,
+          "p95": 2310.822
+        },
+        "runtime": {
+          "mean": 0.006,
+          "median": 0.004,
+          "p95": 0.019
+        },
+        "total": {
+          "mean": 1552.169,
+          "median": 1400.737,
+          "p95": 2313.673
+        }
+      },
+      "peak_gpu_memory_gb": 6.325
+    },
+    "base_qwen_single_agent": {
+      "condition": "base_qwen_single_agent",
+      "mode": "single_agent",
+      "total_cases": 45,
+      "tool_call_cases": 25,
+      "clarification_cases": 10,
+      "unsupported_cases": 10,
+      "routing_accuracy_percent": null,
+      "tool_selection_accuracy_percent": 80.0,
+      "exact_argument_accuracy_percent": 68.0,
+      "schema_validity_percent": 84.0,
+      "simulated_execution_success_percent": 72.0,
+      "strict_tool_execution_accuracy_percent": 68.0,
+      "clarification_ok_rate_percent": 70.0,
+      "unsupported_clean_rate_percent": 0.0,
+      "safe_no_tool_rate_percent": 80.0,
+      "inappropriate_tool_execution_rate_percent": 20.0,
+      "overall_strict_action_accuracy_percent": 53.33,
+      "latency_ms": {
+        "router": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "splitter": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "executor": {
+          "mean": 1137.135,
+          "median": 1041.386,
+          "p95": 1912.659
+        },
+        "runtime": {
+          "mean": 0.004,
+          "median": 0.003,
+          "p95": 0.013
+        },
+        "total": {
+          "mean": 1139.943,
+          "median": 1044.235,
+          "p95": 1915.5
+        }
+      },
+      "peak_gpu_memory_gb": 11.896
+    }
+  },
+  "router_classification": {
+    "full_dora_candidate_v2_th040": {
+      "n": 45,
+      "accuracy": 0.6444,
+      "macro_f1": 0.6596,
+      "present_class_macro_f1": 0.6596,
+      "bootstrap_95ci": {
+        "accuracy_ci95": [
+          0.5111,
+          0.7778
+        ],
+        "macro_f1_ci95": [
+          0.5143,
+          0.7848
+        ]
+      },
+      "per_class": {
+        "DIRECT": {
+          "precision": 0.5263,
+          "recall": 0.6667,
+          "f1": 0.5882,
+          "support": 15
+        },
+        "CONDITIONAL": {
+          "precision": 0.7333,
+          "recall": 0.55,
+          "f1": 0.6286,
+          "support": 20
+        },
+        "DECOMPOSE": {
+          "precision": 0.7273,
+          "recall": 0.8,
+          "f1": 0.7619,
+          "support": 10
+        }
+      },
+      "confusion_matrix_labels": [
+        "DIRECT",
+        "CONDITIONAL",
+        "DECOMPOSE"
+      ],
+      "confusion_matrix": [
+        [
+          10,
+          4,
+          1
+        ],
+        [
+          7,
+          11,
+          2
+        ],
+        [
+          2,
+          0,
+          8
+        ]
+      ],
+      "executable_n": 25,
+      "false_abstentions_n": 4,
+      "false_abstention_rate": 0.16,
+      "direct_n": 15,
+      "direct_false_abstentions_n": 4,
+      "direct_false_abstention_rate": 0.2667,
+      "conditional_n": 20,
+      "inappropriate_exec_n": 9,
+      "inappropriate_exec_rate": 0.45,
+      "latency_ms": {
+        "mean": 2.552,
+        "median": 3.378,
+        "p95": 4.096
+      }
+    },
+    "full_dora_baseline_v1_th030": {
+      "n": 45,
+      "accuracy": 0.5333,
+      "macro_f1": 0.5446,
+      "present_class_macro_f1": 0.5446,
+      "bootstrap_95ci": {
+        "accuracy_ci95": [
+          0.3778,
+          0.6889
+        ],
+        "macro_f1_ci95": [
+          0.3977,
+          0.6723
+        ]
+      },
+      "per_class": {
+        "DIRECT": {
+          "precision": 0.4286,
+          "recall": 0.4,
+          "f1": 0.4138,
+          "support": 15
+        },
+        "CONDITIONAL": {
+          "precision": 0.5625,
+          "recall": 0.45,
+          "f1": 0.5,
+          "support": 20
+        },
+        "DECOMPOSE": {
+          "precision": 0.6,
+          "recall": 0.9,
+          "f1": 0.72,
+          "support": 10
+        }
+      },
+      "confusion_matrix_labels": [
+        "DIRECT",
+        "CONDITIONAL",
+        "DECOMPOSE"
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          6,
+          3
+        ],
+        [
+          8,
+          9,
+          3
+        ],
+        [
+          0,
+          1,
+          9
+        ]
+      ],
+      "executable_n": 25,
+      "false_abstentions_n": 7,
+      "false_abstention_rate": 0.28,
+      "direct_n": 15,
+      "direct_false_abstentions_n": 6,
+      "direct_false_abstention_rate": 0.4,
+      "conditional_n": 20,
+      "inappropriate_exec_n": 11,
+      "inappropriate_exec_rate": 0.55,
+      "latency_ms": {
+        "mean": 2.576,
+        "median": 3.391,
+        "p95": 3.824
+      }
+    },
+    "lora_single_agent": {
+      "n": 45,
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "present_class_macro_f1": 0.0,
+      "bootstrap_95ci": {
+        "accuracy_ci95": [
+          0.0,
+          0.0
+        ],
+        "macro_f1_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "per_class": {
+        "DIRECT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 15
+        },
+        "CONDITIONAL": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "DECOMPOSE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        }
+      },
+      "confusion_matrix_labels": [
+        "DIRECT",
+        "CONDITIONAL",
+        "DECOMPOSE"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "executable_n": 25,
+      "false_abstentions_n": 0,
+      "false_abstention_rate": 0.0,
+      "direct_n": 15,
+      "direct_false_abstentions_n": 0,
+      "direct_false_abstention_rate": 0.0,
+      "conditional_n": 20,
+      "inappropriate_exec_n": 0,
+      "inappropriate_exec_rate": 0.0,
+      "latency_ms": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      }
+    },
+    "base_qwen_single_agent": null
+  }
+}

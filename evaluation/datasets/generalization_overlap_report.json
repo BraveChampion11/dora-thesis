@@ -1,0 +1,20 @@
+{
+  "created_at_utc": "2026-12-10T07:29:20.053059+00:00",
+  "generalization_count": 45,
+  "dora_train_unique_count": 616,
+  "dora_template_prefix_matches": 0,
+  "exact_matches_vs_dora_train": 0,
+  "exact_matches_vs_val_test_eval50": 0,
+  "max_4gram_jaccard_vs_dora_train": 0.1429,
+  "max_4gram_pair": [
+    "Save a note titled Lab Checklist with content: Verify GPU cooling, then list my high-priority tasks.",
+    "List my high-priority tasks."
+  ],
+  "embedding_model": "all-MiniLM-L6-v2",
+  "max_cosine_similarity_vs_dora_train": 0.8331,
+  "max_cosine_pair": [
+    "Discard reminder REM819.",
+    "Delete reminder REM101."
+  ],
+  "threshold_0_85_passed": true
+}
