@@ -1,0 +1,170 @@
+%======================================================================
+\chapter{Methodology}
+\label{chap:methodology}
+%======================================================================
+
+\noindent This chapter specifies the DORA system architecture, its four principal logical components, the validation-only architectural refinement addressing centroid dilution, dataset and benchmark curation with leakage safeguards, and the unified evaluation methodology used across all baselines. All implementation details trace directly to the repository source modules (\texttt{dora/pipeline.py}, \texttt{router/semantic\_router.py}, \texttt{router/semantic\_router\_variants\_v1.py}, \texttt{evaluation/schemas/tool\_schemas.py}, and \texttt{training/train\_dora\_lora\_fixed.py}).
+
+%----------------------------------------------------------------------
+\section{System Architecture Overview}
+%----------------------------------------------------------------------
+
+\noindent DORA is structured as a modular, deterministic four-component sequential pipeline operating locally on a single host without cloud API calls (Figure~\ref{fig:arch}):
+\begin{enumerate}
+    \item \textbf{Discriminative Semantic Router} (\texttt{router/semantic\_router.py} and \texttt{router/semantic\_router\_variants\_v1.py}): Classifies every incoming query into \texttt{DIRECT}, \texttt{CONDITIONAL}, or \texttt{DECOMPOSE} using a whole-word conjunctive regex pre-check followed by a frozen \texttt{all-MiniLM-L6-v2} encoder ($22\text{M}$ parameters, $384\text{d}$ L2-normalized embeddings, $87.34\text{ MiB}$ snapshot on disk).
+    \item \textbf{Rule-Based Compound Decomposer} (\texttt{split\_compound\_request} in \texttt{dora/pipeline.py}): Segments \texttt{DECOMPOSE} queries into sequential atomic sub-queries using ordered conjunctive patterns and action-lead verbs while protecting noun-phrase conjunctions such as ``research and development''.
+    \item \textbf{Generative Function-Calling Executor} (\texttt{Qwen/Qwen2.5-3B-Instruct}, $5.76\text{ GiB}$ snapshot on disk): Fine-tuned via assistant-masked QLoRA (\texttt{4-bit NF4}, rank $r=16$, $\alpha=32$) and loaded at inference in \texttt{torch.float16} with the Epoch-1 adapter (\texttt{114.25 MiB} \texttt{adapter\_model.safetensors}) using greedy decoding (\texttt{do\_sample=False}, \texttt{max\_new\_tokens=200}) to emit typed XML-wrapped JSON \texttt{<tool\_call>} blocks or clarification questions.
+    \item \textbf{Schema Validation Gate and In-Memory Tool Layer} (\texttt{validate\_tool\_call} and \texttt{SimulatedToolRuntime}): Enforces strict schema, type, date/time/priority regex rules, and update-field checks across $25$ tools in five domains (Calendar, Reminders, Notes, Tasks, Files), sets a \texttt{requires\_approval} flag on destructive tools, and executes validated actions strictly in memory without OS side effects. A FastAPI/SQLite production backend remains deferred future work and is not part of the evaluated runtime.
+\end{enumerate}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/dora_architecture.png}
+    % Replace with exported vector PDF when available:
+    % \includegraphics[width=0.98\textwidth]{figures/01_system_architecture.pdf}
+    \caption{DORA four-component local system architecture (\texttt{diagrams/01\_system\_architecture.drawio}; legacy overview raster shown via \texttt{figures/dora\_architecture.png}): regex keyword bypass of frozen \texttt{all-MiniLM-L6-v2}, $59$ curated anchors ($39/10/10$) comparing separate \texttt{v1} ($\tau=0.30$) vs.\ \texttt{v2} sub-centroids ($\tau=0.40$), rule-based \texttt{split\_compound\_request()}, \texttt{Qwen2.5-3B-Instruct} + Epoch-1 LoRA (\texttt{torch.float16} eval / 4-bit NF4 QLoRA train), \texttt{CONDITIONAL} generic clarification short-circuit, \texttt{validate\_tool\_call()} + \texttt{requires\_approval}, \texttt{SimulatedToolRuntime} ($25$ tools), and \texttt{PipelineResult} output with zero cloud user-text transmission.}
+    \label{fig:arch}
+\end{figure}
+
+%----------------------------------------------------------------------
+\section{Discriminative Routing and Centroid-Dilution Formulation}
+%----------------------------------------------------------------------
+
+\subsection{Baseline Prototype Router (\texttt{v1\_baseline}, $\tau = 0.30$)}
+
+\noindent Given user text $x$, \texttt{SemanticRouter.route()} in \texttt{router/semantic\_router.py} executes two sequential stages:
+\begin{enumerate}
+    \item \textbf{Regex Keyword Pre-Check:} Matches whole-word boundaries across eight conjunctive patterns (\texttt{DECOMPOSE\_MARKERS}: \texttt{and}, \texttt{also}, \texttt{then}, \texttt{plus}, \texttt{as well as}, \texttt{additionally}, \texttt{after that}, \texttt{at the same time}). Any match immediately returns \texttt{DECOMPOSE} (\texttt{method="keyword"}, \texttt{score=0.0}), bypassing \texttt{all-MiniLM-L6-v2} encoding altogether.
+    \item \textbf{Prototype Cosine Scoring:} Otherwise, $x$ is encoded into unit vector $\mathbf{e}(x) \in \mathbb{R}^{384}$ and scored via dot product against three L2-normalized mean centroids computed once at initialization from $59$ manually curated anchor sentences ($39$ \texttt{DIRECT}, $10$ \texttt{CONDITIONAL}, $10$ \texttt{DECOMPOSE}):
+    \begin{equation}
+        s_c(x) = \mathbf{e}(x)^\top \hat{\boldsymbol{\mu}}_c, \qquad \hat{\boldsymbol{\mu}}_c = \frac{\sum_{a \in \mathcal{A}_c}\mathbf{e}(a)}{\left\|\sum_{a \in \mathcal{A}_c}\mathbf{e}(a)\right\|_2}, \qquad c \in \{\texttt{DIRECT}, \texttt{CONDITIONAL}, \texttt{DECOMPOSE}\}.
+    \end{equation}
+    If $\max_c s_c(x) \ge \tau$, the winning category is emitted; otherwise the router falls back to \texttt{CONDITIONAL}. On validation sweeps over $\{0.20, \dots, 0.50\}$ (\texttt{results/router/threshold\_decision\_step2\_v6.json}), the pre-declared retention rule kept $\tau = 0.30$ for \texttt{v1\_baseline}.
+\end{enumerate}
+
+\subsection{Centroid Dilution and Domain Sub-Centroids (\texttt{v2\_domain\_subcentroids}, $\tau = 0.40$)}
+
+\noindent Post-validation error diagnosis revealed that averaging all $39$ \texttt{DIRECT} anchors across five heterogeneous domains (Calendar, Reminders, Tasks, Notes, Files) pulls the single \texttt{DIRECT} centroid $\hat{\boldsymbol{\mu}}_{\texttt{DIRECT}}$ toward the semantic origin between domains, lowering cosine similarity for domain-specific user queries and triggering false abstentions. Using validation data strictly without modifying canonical \texttt{router/semantic\_router.py}, \texttt{router/semantic\_router\_variants\_v1.py} evaluated five controlled variants over the exact same $39$ \texttt{DIRECT} anchors: \texttt{v1\_baseline}, \texttt{v2\_domain\_subcentroids}, \texttt{v3\_max\_anchor} (1-NN), \texttt{v4\_neutral\_conditional}, and \texttt{v5\_subcentroids\_neutral\_cond}. Variant \texttt{v2\_domain\_subcentroids} partitions \texttt{DIRECT\_ANCHORS} into five per-domain sub-centroids ($\mathcal{A}_{\texttt{DIRECT}, d}$ for $d \in \{\text{calendar}:10, \text{reminders}:6, \text{tasks}:6, \text{notes}:4, \text{files}:13\}$) with zero text changes:
+\begin{equation}
+    s_{\texttt{DIRECT}}^{(v2)}(x) = \max_{d \in \{1..5\}} \mathbf{e}(x)^\top \hat{\boldsymbol{\mu}}_{\texttt{DIRECT}, d}.
+\end{equation}
+Based strictly on validation performance (\texttt{results/router/router\_architecture\_experiment\_v1/}), \texttt{v2\_domain\_subcentroids} at threshold $\tau = 0.40$ was frozen as the candidate configuration and evaluated once on frozen test splits alongside the unmodified \texttt{v1\_baseline} ($\tau = 0.30$)---never run simultaneously (Figure~\ref{fig:router_arch}). Figure~\ref{fig:dec_tree} contrasts this exact runtime decision tree against the four offline \texttt{CONDITIONAL} annotation taxonomy labels defined in \texttt{DORA\_ANNOTATION\_POLICY.md}, which are never predicted at runtime.
+
+\begin{figure}[ht]
+    \centering
+    \fbox{\begin{minipage}{0.94\textwidth}\centering\vspace{0.6em}
+        \textbf{Diagram Source:} \texttt{diagrams/02\_router\_architecture.drawio}\\
+        {\small Keyword Pre-Check (\texttt{DECOMPOSE\_MARKERS}) $\to$ Frozen \texttt{all-MiniLM-L6-v2} ($384\text{d}$) $\to$ $59$ Curated Anchors ($39$ \texttt{DIRECT} [$10/6/6/4/13$] / $10$ \texttt{CONDITIONAL} / $10$ \texttt{DECOMPOSE}) $\to$ Separate Cosine Evaluation (\texttt{v1} $\tau=0.30$ vs.\ \texttt{v2} $\tau=0.40$; CPU $1.42$--$2.37\text{ ms}$ mean) $\to$ Argmax \& Threshold Gate.}
+        \vspace{0.6em}
+    \end{minipage}}
+    % Replace \fbox placeholder above with exported vector PDF when available:
+    % \includegraphics[width=0.98\textwidth]{figures/02_router_architecture.pdf}
+    \caption{Discriminative semantic router architecture (\texttt{diagrams/02\_router\_architecture.drawio}): whole-word regex bypass, frozen \texttt{all-MiniLM-L6-v2} embedding, $59$ curated reference anchors ($39$ \texttt{DIRECT} across five domains [$10/6/6/4/13$], $10$ \texttt{CONDITIONAL}, $10$ \texttt{DECOMPOSE}), separate validation-selected \texttt{v1} ($\tau=0.30$) and \texttt{v2} domain sub-centroid ($\tau=0.40$) configurations ($1.42$--$2.37\text{ ms}$ CPU mean), and dispatch to the Rule-Based Decomposer, Function-Call Executor, or generic clarification template.}
+    \label{fig:router_arch}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \fbox{\begin{minipage}{0.94\textwidth}\centering\vspace{0.6em}
+        \textbf{Diagram Source:} \texttt{diagrams/04\_decision\_tree.drawio}\\
+        {\small Solid Runtime Path: Empty Check $\to$ \texttt{DECOMPOSE\_MARKERS} Regex Bypass $\to$ MiniLM Embed + Argmax $\to$ Gate ($\text{score} \ge \tau \land \text{best} \neq \texttt{CONDITIONAL}$) $\to$ Generic Clarification Short-Circuit (\texttt{0 ms} executor).\\
+        Dashed Offline Annotation Taxonomy: \texttt{missing\_info}, \texttt{ambiguous}, \texttt{unsupported\_capability}, \texttt{non\_action\_or\_query}.}
+        \vspace{0.6em}
+    \end{minipage}}
+    % Replace \fbox placeholder above with exported vector PDF when available:
+    % \includegraphics[width=0.98\textwidth]{figures/04_decision_tree.pdf}
+    \caption{Runtime routing decision tree vs.\ offline policy taxonomy (\texttt{diagrams/04\_decision\_tree.drawio}). Solid nodes show exact runtime behavior in \texttt{router/semantic\_router.py} and \texttt{dora/pipeline.py}; dashed leaves (\texttt{missing\_info}, \texttt{ambiguous}, \texttt{unsupported\_capability}, \texttt{non\_action\_or\_query}) denote \texttt{DORA\_ANNOTATION\_POLICY.md} benchmark labels assigned offline only.}
+    \label{fig:dec_tree}
+\end{figure}
+
+\subsection{Step 4 Alternative: Supervised Linear Head (\texttt{LinearHeadRouterV1})}
+
+\noindent To test whether a supervised linear classifier outperforms training-free prototypes, \texttt{scripts/step4\_linear\_head\_experiment.py} trained a single PyTorch layer (\texttt{nn.Linear(384, 3)}, AdamW, $250$ epochs, \texttt{lr=0.05}) on frozen \texttt{all-MiniLM-L6-v2} embeddings using labels derived structurally from \texttt{training/datasets/dora\_train.jsonl} ($n=640$: $360$ single-tool $\to$ \texttt{DIRECT}, $80$ multi-tool $\to$ \texttt{DECOMPOSE}, $200$ clarification/unsupported $\to$ \texttt{CONDITIONAL}) combined with validation splits ($803$ total items) under 5-fold \texttt{StratifiedGroupKFold} with $\cos \ge 0.80$ duplicate grouping. Because selected configuration \texttt{weight\_decay=0.1} improved validation track mean Macro-F1 slightly ($0.3996 \to 0.4132$), it was evaluated once on frozen test as a comparative reference (\texttt{router/linear\_head\_router\_v1.py}).
+
+%----------------------------------------------------------------------
+\section{Conditional Short-Circuiting, Decomposer, and Tool Runtime}
+%----------------------------------------------------------------------
+
+\noindent Inside \texttt{Pipeline.handle(text)} (\texttt{dora/pipeline.py}), routing decisions control downstream execution strictly deterministically across four sequential stages (Figure~\ref{fig:seq_diag}):
+\begin{itemize}
+    \item \textbf{\texttt{CONDITIONAL} Short-Circuit Gate:} Under \texttt{short\_circuit\_conditional=True}, any query routed to \texttt{CONDITIONAL} skips \texttt{\_run\_executor()} altogether (\texttt{executor\_ms=0.0}, \texttt{proposed\_actions=[]}), sets \texttt{needs\_clarification=True}, and returns a generic clarification prompt listing supported domains. Runtime does \emph{not} classify the four policy reason codes (\texttt{missing\_info}, \texttt{ambiguous}, \texttt{unsupported\_capability}, \texttt{non\_action\_or\_query}; Figure~\ref{fig:dec_tree}); those tags belong exclusively to the annotation taxonomy in \texttt{training/datasets/DORA\_ANNOTATION\_POLICY.md}.
+    \item \textbf{\texttt{DECOMPOSE} Rule-Based Splitting:} \texttt{split\_compound\_request()} splits sequentially across explicit delimiters (\texttt{; and then}, \texttt{and also}, \texttt{after that}, \texttt{then}, etc.), action-verb-guarded \texttt{\textbackslash band\textbackslash b} (\texttt{\_AND\_VERB\_SPLIT\_RE} matching $33$ lead verbs to avoid breaking noun phrases such as ``research and development''), sentence boundaries, and comma-verb clauses. Each resulting sub-query is executed sequentially by the 3B executor in a loop.
+    \item \textbf{Schema Validator and \texttt{SimulatedToolRuntime}:} Every predicted \texttt{<tool\_call>} is validated against canonical Python schemas (\texttt{evaluation/schemas/tool\_schemas.py}): exact tool membership among $25$ tools ($5$ per domain; Appendix~\ref{app:tools}), required/unexpected keys, \texttt{YYYY-MM-DD} dates, \texttt{HH:MM} 24-hour times, priority $\in \{\text{low}, \text{medium}, \text{high}\}$, and non-empty update fields for \texttt{update\_*}. Destructive calls (\texttt{delete\_*}, \texttt{move\_file}, \texttt{rename\_file}) set \texttt{requires\_approval=True}. Validated calls execute inside in-memory dictionaries (\texttt{SimulatedToolRuntime}) seeded with realistic sample records and deterministic ID counters, returning structured dictionaries inside \texttt{PipelineResult}.
+\end{itemize}
+
+\begin{figure}[ht]
+    \centering
+    \fbox{\begin{minipage}{0.94\textwidth}\centering\vspace{0.6em}
+        \textbf{Diagram Source:} \texttt{diagrams/03\_sequence\_diagram.drawio}\\
+        {\small UML Lifelines (\texttt{dora/pipeline.py} L509--612): \texttt{User} $\to$ \texttt{Pipeline.handle()} $\to$ Stage~1 \texttt{SemanticRouter.route()} (\texttt{RoutingResult}) $\to$ \texttt{alt} [\texttt{DIRECT}: executor + validate + execute $\to$ \texttt{PipelineResult} $\mid$ \texttt{DECOMPOSE}: Stage~2 \texttt{split\_compound\_request()} $\to$ Stage~3 sequential \texttt{\_run\_executor(sub\_q)} loop $\to$ Stage~4 execute loop $\to$ \texttt{PipelineResult} $\mid$ \texttt{CONDITIONAL}: short-circuit generic template, $0\text{ ms}$ executor].}
+        \vspace{0.6em}
+    \end{minipage}}
+    % Replace \fbox placeholder above with exported vector PDF when available:
+    % \includegraphics[width=0.98\textwidth]{figures/03_sequence_diagram.pdf}
+    \caption{End-to-end request handling sequence inside \texttt{Pipeline.handle(text)} (\texttt{diagrams/03\_sequence\_diagram.drawio}): Stage~1 discriminative routing (\texttt{route(text)} with regex bypass), Stage~2 rule-based \texttt{DECOMPOSE} splitting, Stage~3 sequential \texttt{Qwen2.5-3B + LoRA} (\texttt{fp16} eval / \texttt{NF4} train) execution + \texttt{validate\_tool\_call()}, Stage~4 in-memory \texttt{SimulatedToolRuntime} ($25$ tools) dispatch returning \texttt{PipelineResult}, and zero-LLM \texttt{CONDITIONAL} short-circuiting.}
+    \label{fig:seq_diag}
+\end{figure}
+
+%----------------------------------------------------------------------
+\section{Model Fine-Tuning and Deployment Environment}
+%----------------------------------------------------------------------
+
+\noindent Generative function-calling training (\texttt{training/train\_dora\_lora\_fixed.py}) used QLoRA on \texttt{Qwen/Qwen2.5-3B-Instruct}: \texttt{BitsAndBytesConfig(load\_in\_4bit=True, bnb\_4bit\_quant\_type="nf4", bnb\_4bit\_use\_double\_quant=True)} with compute dtype \texttt{bfloat16} (Ada GPU), LoRA rank $r=16$, $\alpha=32$, dropout $0.05$ across all attention and MLP projections (\texttt{q, k, v, o, gate, up, down\_proj}), assistant-only token loss masking, \texttt{lr=$10^{-4}$}, batch size $1$, gradient accumulation $8$ (effective batch $8$), max length $4{,}096$, seed $42$, for $3$ epochs on \texttt{dora\_train.jsonl} ($n=640$) with held-out validation selection on \texttt{dora\_validation.jsonl} ($n=80$). Epoch~$1$ achieved the minimum validation loss ($0.1264$, vs.\ $0.1904$ at Epoch~$2$ and $0.1991$ at Epoch~$3$) and was saved to \texttt{checkpoints/dora\_lora/best\_adapter/} (\texttt{adapter\_model.safetensors}: $114.25\text{ MiB}$; full adapter directory: $126\text{ MiB}$).
+
+At inference and evaluation, \texttt{dora/pipeline.py} and \texttt{evaluation/evaluate\_lora\_qwen.py} load base \texttt{Qwen/Qwen2.5-3B-Instruct} ($5{,}897.00\text{ MiB} / 5.76\text{ GiB}$ snapshot on disk) in \texttt{torch.float16} (without 4-bit quantization) and merge/attach the Epoch-1 LoRA adapter. All latency and VRAM measurements were recorded on a single Linux workstation (\texttt{gpu-lab-Precision-3680}) running Ubuntu~26.04.1~LTS (kernel \texttt{7.0.0-48-generic x86\_64}), $30\text{ GiB}$ system RAM ($8.0\text{ GiB}$ swap), NVIDIA RTX~4000~Ada Generation GPU ($20{,}475\text{ MiB}$ VRAM, driver \texttt{595.112.07}, measured inference peak $6.034$--$6.325\text{ GB}$), Python~3.11.18, PyTorch~\texttt{2.15.0+cu132}, \texttt{transformers 5.25.1}, and \texttt{peft 0.22.0} (\texttt{results/env.json}; Figure~\ref{fig:deploy_diag}).
+
+\begin{figure}[ht]
+    \centering
+    \fbox{\begin{minipage}{0.94\textwidth}\centering\vspace{0.6em}
+        \textbf{Diagram Source:} \texttt{diagrams/05\_deployment\_diagram.drawio}\\
+        {\small Single-Host Deployment (\texttt{gpu-lab-Precision-3680}): NVIDIA RTX~4000 Ada ($20{,}475\text{ MiB}$ VRAM, peak $6.034$--$6.325\text{ GB}$) $\cdot$ $30\text{ GiB}$ RAM $\cdot$ Ubuntu~26.04.1~LTS $\cdot$ Python~3.11.18 / PyTorch~\texttt{2.15.0+cu132}.\\
+        Model Snapshots: \texttt{all-MiniLM-L6-v2} ($87.34\text{ MiB}$), \texttt{Qwen2.5-3B-Instruct} ($5{,}897.00\text{ MiB} / 5.76\text{ GiB}$, \texttt{fp16} eval / 4-bit NF4 train), \texttt{best\_adapter} ($114.25\text{ MiB}$ weights / $126\text{ MiB}$ dir, Epoch~1 val loss $0.1264$).\\
+        External Cloud LLM Boundary: zero user text transmitted during inference (not a formal cryptographic privacy guarantee); FastAPI/SQLite marked deferred future work.}
+        \vspace{0.6em}
+    \end{minipage}}
+    % Replace \fbox placeholder above with exported vector PDF when available:
+    % \includegraphics[width=0.98\textwidth]{figures/05_deployment_diagram.pdf}
+    \caption{Physical deployment topology, local model disk footprints, and verified hardware/software environment (\texttt{diagrams/05\_deployment\_diagram.drawio}): single-host runtime (\texttt{dora/pipeline.py}), read-only benchmark datasets writing outputs to \texttt{results/}, \texttt{SimulatedToolRuntime} ($25$ in-memory tools), deferred FastAPI/SQLite persistence, and explicit network-privacy scope boundary.}
+    \label{fig:deploy_diag}
+\end{figure}
+
+%----------------------------------------------------------------------
+\section{Datasets, Benchmark Curation, and Leakage Safeguards}
+%----------------------------------------------------------------------
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/dora_annotation_workflow.png}
+    % Replace with exported vector PDF when available:
+    % \includegraphics[width=0.98\textwidth]{figures/06_benchmark_pipeline.pdf}
+    \caption{DORA benchmark curation, cosine leakage screening, multi-tier annotation, and freeze pipeline (\texttt{diagrams/06\_benchmark\_pipeline.drawio}; legacy overview raster shown via \texttt{figures/dora\_annotation\_workflow.png}): $543$ raw candidates ($453$ \texttt{CLINC150+} + $90$ \texttt{constructed\_in\_domain}) $\to$ $46$ CLINC near-duplicates removed at $\cos \ge 0.85$ $\to$ $497$ frozen \texttt{v6} records ($407$ CLINC [$133$ val / $274$ test] and $90$ In-Domain [$30$ val / $60$ test]; $130$ \texttt{human\_verified}, $301$ \texttt{llm\_agreed}, $66$ \texttt{llm\_majority}), with validation-only selection ($\tau=0.30$ vs.\ \texttt{v2} $\tau=0.40$) and disclosed heuristic/exposure caveats.}
+    \label{fig:ann_workflow}
+\end{figure}
+
+\noindent \textbf{Executor Fine-Tuning and Evaluation Datasets:} Synthetic tool-calling splits contain $800$ total records across $25$ tools: \texttt{dora\_train.jsonl} ($n=640$: $360$ \texttt{tool\_call}, $80$ \texttt{multi\_tool}, $120$ \texttt{clarification}, $80$ \texttt{unsupported}), \texttt{dora\_validation.jsonl} ($n=80$: $42/10/18/10$), and held-out \texttt{dora\_test.jsonl} ($n=80$: $48/10/12/10$, built from paraphrases of $13$ scenarios). In addition, \texttt{base\_eval\_50.json} ($n=50$: $40$ single-tool across $5$ domains, $10$ clarification) and the newly constructed non-templated \texttt{generalization\_eval\_45.json} ($n=45$: $15$ single-tool, $10$ \texttt{multi\_tool}, $10$ clarification, $10$ unsupported) evaluate end-to-end generalization. Overlap auditing against the $616$ unique \texttt{dora\_train} texts (\texttt{evaluation/datasets/generalization\_overlap\_report.json}) verified $0$ template prefix matches, $0$ exact text matches, maximum 4-gram Jaccard $0.1429$, and maximum \texttt{all-MiniLM-L6-v2} cosine $0.8331$ ($< 0.85$). Note that acquired raw BFCL v3 and SNIPS files remain unused archive artifacts after scope narrowing to closed DORA productivity tools.
+
+\noindent \textbf{Frozen Router Benchmark (\texttt{v6-frozen}, $n=497$):} As shown in Figure~\ref{fig:ann_workflow}, two strictly separated cohorts were constructed directly for DORA from $543$ raw candidate items ($453$ \texttt{CLINC150+} and $90$ \texttt{constructed\_in\_domain}):
+\begin{enumerate}
+    \item \textbf{Out-of-Scope / Mixed \texttt{clinc150} Cohort:} Stratified sampling from \texttt{clinc/clinc\_oos} (\texttt{plus}, $151$ intents; raw pool $15{,}250$ train, $3{,}100$ val, $5{,}500$ test) selected $151$ validation ($1$/intent) and $302$ test ($2$/intent) items ($453$ total), while keeping $453$ train items strictly as a leakage-reference pool.
+    \item \textbf{Authored \texttt{constructed\_in\_domain} Cohort:} $90$ natural-language cases ($30$ val, $60$ test) authored across balanced classes including conjunctive ``and'' noun-phrase traps (e.g., ``research and development'').
+    \item \textbf{Cosine Leakage Screening ($\cos \ge 0.85$):} All $543$ candidates ($453 + 90$) were screened via \texttt{all-MiniLM-L6-v2} against $59$ router anchors, $616$ unique \texttt{dora\_train} texts, and $453$ \texttt{clinc\_train} texts (\texttt{leakage\_removal\_report\_v2.json}), removing $46$ \texttt{clinc150} near-duplicates ($18$ val, $28$ test; $0$ in-domain) and leaving $497$ clean items ($133$ CLINC val, $274$ CLINC test, $30$ in-domain val, $60$ in-domain test). Note that cosine filtering using the same encoder backbone is a practical heuristic safeguard, not formal proof of statistical independence.
+    \item \textbf{Two-Pass Local Annotation \& Blinded Human Verification:} Passes used \texttt{microsoft/Phi-3.5-mini-instruct} (\texttt{float16}, prompt \texttt{v4}) and \texttt{mistralai/Mistral-7B-Instruct-v0.3} (\texttt{4-bit NF4}, prompt \texttt{v4}) with temperature $0$ and shuffled item order, normalizing policy subtype strings in \texttt{v5}. Agreements with confidence $\ge 0.8$ became \texttt{llm\_agreed} ($301$ remaining CLINC); disagreements were tie-broken by historical \texttt{v1} drafts (\texttt{llm\_majority}, $66$ remaining CLINC, explicitly non-independent because \texttt{v1} used CLINC original intent names) or queued as \texttt{needs\_review} ($26$ in-domain). Blind \texttt{v6} opaque CSVs (\texttt{seed=20261210}) enabled author labelling of all $90$ in-domain items (overriding $4/90$ authored labels per pre-declared rule) plus a $10\%$ stratified CLINC spot-check ($n=40$: $13$ val, $27$ test), yielding $130$ \texttt{human\_verified} items. An exposure caveat applies because \texttt{v5} IDs encoding class hints were briefly visible prior to \texttt{v6} opaque repair.
+\end{enumerate}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/fig7_benchmark_class_distribution.pdf}
+    \caption{Class counts across the four separated cohorts/splits in the frozen \texttt{v6} benchmark ($n=497$ total; \texttt{outputs/figures/fig7\_benchmark\_class\_distribution.pdf}). Tracks are never pooled into one headline score.}
+    \label{fig:bench_dist}
+\end{figure}
+
+%----------------------------------------------------------------------
+\section{Unified Evaluation Protocol and Baseline Conditions}
+%----------------------------------------------------------------------
+
+\noindent Every model and pipeline baseline is evaluated with identical prompt templates, tool schemas, deterministic greedy decoding, warm-up runs, and strict metric definitions separating unexecuted proposals from validated/executed calls:
+\begin{itemize}
+    \item \textbf{Router Metrics:} Accuracy and Macro-F1 with $2{,}000$-resample Wilson/bootstrap 95\% CIs, per-class P/R/F1, $3\times 3$ confusion matrix, \emph{False Abstention Rate} (fraction of executable ground-truth items routed to \texttt{CONDITIONAL}), \emph{Inappropriate Execution Rate} (fraction of \texttt{CONDITIONAL} items routed to \texttt{DIRECT}/\texttt{DECOMPOSE}), CPU/GPU latency (mean, median, P95), and paired bootstrap Macro-F1 differences ($\alpha=0.05$).
+    \item \textbf{Strict End-to-End Execution Metrics (\texttt{unified\_v2}):} Tool-selection accuracy, required-argument match, exact-argument accuracy, schema validity, simulated execution success, \emph{strict tool execution accuracy} (valid tool + exact args + schema valid over executable items), clarification rate, clean unsupported refusal rate (refusal without bogus parameter requests), \emph{safe no-tool rate}, inappropriate execution rate, and \emph{overall strict action accuracy} across all $N$ cases.
+    \item \textbf{Compared Pipeline Conditions:} (1) \textbf{Full DORA Candidate} (\texttt{v2\_domain\_subcentroids} at $0.40$ + \texttt{CONDITIONAL} short-circuit), (2) \textbf{Full DORA Baseline} (\texttt{v1\_baseline} at $0.30$ + short-circuit), (3) \textbf{Baseline A (Generative Router)} (zero-shot \texttt{Qwen2.5-3B} routes via adapter-disabled forward pass before the identical LoRA executor and runtime), and (4) \textbf{Baseline B (Single-Agent All-25-Tools)} (same LoRA executor directly given all $25$ tools with zero separate router, plus Base \texttt{Qwen2.5-3B} single-agent on \texttt{generalization\_45}).
+\end{itemize}
