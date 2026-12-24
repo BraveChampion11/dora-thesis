@@ -15,13 +15,13 @@ Can a lightweight discriminative embedding router (`all-MiniLM-L6-v2`, CPU/GPU, 
 
 ## System Architecture
 
-![DORA Architecture](outputs/diagrams/dora_architecture.png)
+![DORA Architecture](outputs/diagrams/01_system_architecture.png)
 
 1. **Discriminative Semantic Router (`router/semantic_router.py` baseline `v1 @ 0.30`; `router/semantic_router_variants_v1.py` final candidate `v2_domain_subcentroids @ 0.40`):** Word-boundary conjunctive pre-check for `DECOMPOSE` followed by L2-normalized `all-MiniLM-L6-v2` prototype cosine similarity. Splitting `DIRECT` into 5 domain sub-centroids (`Calendar`, `Reminders`, `Tasks`, `Notes`, `Files`) at threshold `0.40` mitigates multi-domain centroid dilution identified in validation (`results/router/router_architecture_experiment_v1/`).
 2. **Compound Splitter & Safety Gate (`dora/pipeline.py`):** Splits `DECOMPOSE` requests into sequential sub-queries; short-circuits `CONDITIONAL` routes before calling the 3B executor (`short_circuit_conditional=True`, `needs_clarification=True`) and flags destructive operations (`requires_approval=True`).
 3. **On-Device Tool Executor (`Qwen/Qwen2.5-3B-Instruct` `float16` + Epoch-1 QLoRA):** Maps supported queries to 25 typed JSON schemas across 5 domains (`Calendar`, `Reminders`, `Notes`, `Tasks`, `Files`), verified against strict date/time/priority/update rules (`evaluation/schemas/tool_schemas.py`) before in-memory `SimulatedToolRuntime` execution.
 
-*Benchmark Curation & Two-Pass Annotation Workflow:* [dora_annotation_workflow.png](outputs/diagrams/dora_annotation_workflow.png)
+*Polished Architecture & Workflow Diagrams:* [01 System Architecture](outputs/diagrams/01_system_architecture.png) · [02 Router Architecture](outputs/diagrams/02_router_architecture.png) · [03 Request Sequence](outputs/diagrams/03_sequence_diagram.png) · [04 Decision Tree](outputs/diagrams/04_decision_tree.png) · [05 Deployment Profile](outputs/diagrams/05_deployment_diagram.png) · [06 Benchmark Pipeline](outputs/diagrams/06_benchmark_pipeline.png)
 
 ---
 
@@ -83,7 +83,7 @@ dora/
 ├── scripts/                  # Benchmark curation, annotation passes, bootstrap, figure generation
 ├── results/                  # Versioned experimental JSONs & prediction/misrouted CSVs
 ├── outputs/
-│   ├── diagrams/             # Architecture & workflow diagrams (.mmd, .png, .svg)
+│   ├── diagrams/             # Polished system, router, sequence, decision-tree, deployment & benchmark diagrams (.png)
 │   └── figures/              # Programmatic thesis charts (fig1–fig9 in .png, .pdf, .svg)
 ├── docs/                     # Methodology, reproducibility, experiment history, limitations
 ├── reports/                  # Repository audit, human review report, limitations

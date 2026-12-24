@@ -2,7 +2,9 @@
 
 ## 1. End-to-End Architecture
 
-![DORA System Architecture](../outputs/diagrams/dora_architecture.png)
+![DORA System Architecture](../outputs/diagrams/01_system_architecture.png)
+
+Additional architectural views: [Router Architecture](../outputs/diagrams/02_router_architecture.png) · [Request Sequence](../outputs/diagrams/03_sequence_diagram.png) · [Decision Tree](../outputs/diagrams/04_decision_tree.png) · [Deployment Profile](../outputs/diagrams/05_deployment_diagram.png) · [Benchmark Pipeline](../outputs/diagrams/06_benchmark_pipeline.png)
 
 Source: `dora/pipeline.py`, `router/semantic_router.py`, `evaluation/schemas/tool_schemas.py`
 

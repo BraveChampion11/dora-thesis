@@ -19,10 +19,8 @@
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.98\textwidth]{figures/dora_architecture.png}
-    % Replace with exported vector PDF when available:
-    % \includegraphics[width=0.98\textwidth]{figures/01_system_architecture.pdf}
-    \caption{DORA four-component local system architecture (\texttt{diagrams/01\_system\_architecture.drawio}; legacy overview raster shown via \texttt{figures/dora\_architecture.png}): regex keyword bypass of frozen \texttt{all-MiniLM-L6-v2}, $59$ curated anchors ($39/10/10$) comparing separate \texttt{v1} ($\tau=0.30$) vs.\ \texttt{v2} sub-centroids ($\tau=0.40$), rule-based \texttt{split\_compound\_request()}, \texttt{Qwen2.5-3B-Instruct} + Epoch-1 LoRA (\texttt{torch.float16} eval / 4-bit NF4 QLoRA train), \texttt{CONDITIONAL} generic clarification short-circuit, \texttt{validate\_tool\_call()} + \texttt{requires\_approval}, \texttt{SimulatedToolRuntime} ($25$ tools), and \texttt{PipelineResult} output with zero cloud user-text transmission.}
+    \includegraphics[width=0.98\textwidth]{figures/01_system_architecture.pdf}
+    \caption{DORA four-component local system architecture (\texttt{diagrams/01\_system\_architecture.drawio}): regex keyword bypass of frozen \texttt{all-MiniLM-L6-v2}, $59$ curated anchors ($39/10/10$) comparing separate \texttt{v1} ($\tau=0.30$) vs.\ \texttt{v2} sub-centroids ($\tau=0.40$), rule-based \texttt{split\_compound\_request()}, \texttt{Qwen2.5-3B-Instruct} + Epoch-1 LoRA (\texttt{torch.float16} eval / 4-bit NF4 QLoRA train), \texttt{CONDITIONAL} generic clarification short-circuit, \texttt{validate\_tool\_call()} + \texttt{requires\_approval}, \texttt{SimulatedToolRuntime} ($25$ tools), and \texttt{PipelineResult} output with zero cloud user-text transmission.}
     \label{fig:arch}
 \end{figure}
 
@@ -52,27 +50,14 @@ Based strictly on validation performance (\texttt{results/router/router\_archite
 
 \begin{figure}[ht]
     \centering
-    \fbox{\begin{minipage}{0.94\textwidth}\centering\vspace{0.6em}
-        \textbf{Diagram Source:} \texttt{diagrams/02\_router\_architecture.drawio}\\
-        {\small Keyword Pre-Check (\texttt{DECOMPOSE\_MARKERS}) $\to$ Frozen \texttt{all-MiniLM-L6-v2} ($384\text{d}$) $\to$ $59$ Curated Anchors ($39$ \texttt{DIRECT} [$10/6/6/4/13$] / $10$ \texttt{CONDITIONAL} / $10$ \texttt{DECOMPOSE}) $\to$ Separate Cosine Evaluation (\texttt{v1} $\tau=0.30$ vs.\ \texttt{v2} $\tau=0.40$; CPU $1.42$--$2.37\text{ ms}$ mean) $\to$ Argmax \& Threshold Gate.}
-        \vspace{0.6em}
-    \end{minipage}}
-    % Replace \fbox placeholder above with exported vector PDF when available:
-    % \includegraphics[width=0.98\textwidth]{figures/02_router_architecture.pdf}
+    \includegraphics[width=0.98\textwidth]{figures/02_router_architecture.pdf}
     \caption{Discriminative semantic router architecture (\texttt{diagrams/02\_router\_architecture.drawio}): whole-word regex bypass, frozen \texttt{all-MiniLM-L6-v2} embedding, $59$ curated reference anchors ($39$ \texttt{DIRECT} across five domains [$10/6/6/4/13$], $10$ \texttt{CONDITIONAL}, $10$ \texttt{DECOMPOSE}), separate validation-selected \texttt{v1} ($\tau=0.30$) and \texttt{v2} domain sub-centroid ($\tau=0.40$) configurations ($1.42$--$2.37\text{ ms}$ CPU mean), and dispatch to the Rule-Based Decomposer, Function-Call Executor, or generic clarification template.}
     \label{fig:router_arch}
 \end{figure}
 
 \begin{figure}[ht]
     \centering
-    \fbox{\begin{minipage}{0.94\textwidth}\centering\vspace{0.6em}
-        \textbf{Diagram Source:} \texttt{diagrams/04\_decision\_tree.drawio}\\
-        {\small Solid Runtime Path: Empty Check $\to$ \texttt{DECOMPOSE\_MARKERS} Regex Bypass $\to$ MiniLM Embed + Argmax $\to$ Gate ($\text{score} \ge \tau \land \text{best} \neq \texttt{CONDITIONAL}$) $\to$ Generic Clarification Short-Circuit (\texttt{0 ms} executor).\\
-        Dashed Offline Annotation Taxonomy: \texttt{missing\_info}, \texttt{ambiguous}, \texttt{unsupported\_capability}, \texttt{non\_action\_or\_query}.}
-        \vspace{0.6em}
-    \end{minipage}}
-    % Replace \fbox placeholder above with exported vector PDF when available:
-    % \includegraphics[width=0.98\textwidth]{figures/04_decision_tree.pdf}
+    \includegraphics[width=0.98\textwidth]{figures/04_decision_tree.pdf}
     \caption{Runtime routing decision tree vs.\ offline policy taxonomy (\texttt{diagrams/04\_decision\_tree.drawio}). Solid nodes show exact runtime behavior in \texttt{router/semantic\_router.py} and \texttt{dora/pipeline.py}; dashed leaves (\texttt{missing\_info}, \texttt{ambiguous}, \texttt{unsupported\_capability}, \texttt{non\_action\_or\_query}) denote \texttt{DORA\_ANNOTATION\_POLICY.md} benchmark labels assigned offline only.}
     \label{fig:dec_tree}
 \end{figure}
@@ -94,13 +79,7 @@ Based strictly on validation performance (\texttt{results/router/router\_archite
 
 \begin{figure}[ht]
     \centering
-    \fbox{\begin{minipage}{0.94\textwidth}\centering\vspace{0.6em}
-        \textbf{Diagram Source:} \texttt{diagrams/03\_sequence\_diagram.drawio}\\
-        {\small UML Lifelines (\texttt{dora/pipeline.py} L509--612): \texttt{User} $\to$ \texttt{Pipeline.handle()} $\to$ Stage~1 \texttt{SemanticRouter.route()} (\texttt{RoutingResult}) $\to$ \texttt{alt} [\texttt{DIRECT}: executor + validate + execute $\to$ \texttt{PipelineResult} $\mid$ \texttt{DECOMPOSE}: Stage~2 \texttt{split\_compound\_request()} $\to$ Stage~3 sequential \texttt{\_run\_executor(sub\_q)} loop $\to$ Stage~4 execute loop $\to$ \texttt{PipelineResult} $\mid$ \texttt{CONDITIONAL}: short-circuit generic template, $0\text{ ms}$ executor].}
-        \vspace{0.6em}
-    \end{minipage}}
-    % Replace \fbox placeholder above with exported vector PDF when available:
-    % \includegraphics[width=0.98\textwidth]{figures/03_sequence_diagram.pdf}
+    \includegraphics[width=0.98\textwidth]{figures/03_sequence_diagram.pdf}
     \caption{End-to-end request handling sequence inside \texttt{Pipeline.handle(text)} (\texttt{diagrams/03\_sequence\_diagram.drawio}): Stage~1 discriminative routing (\texttt{route(text)} with regex bypass), Stage~2 rule-based \texttt{DECOMPOSE} splitting, Stage~3 sequential \texttt{Qwen2.5-3B + LoRA} (\texttt{fp16} eval / \texttt{NF4} train) execution + \texttt{validate\_tool\_call()}, Stage~4 in-memory \texttt{SimulatedToolRuntime} ($25$ tools) dispatch returning \texttt{PipelineResult}, and zero-LLM \texttt{CONDITIONAL} short-circuiting.}
     \label{fig:seq_diag}
 \end{figure}
@@ -115,15 +94,7 @@ At inference and evaluation, \texttt{dora/pipeline.py} and \texttt{evaluation/ev
 
 \begin{figure}[ht]
     \centering
-    \fbox{\begin{minipage}{0.94\textwidth}\centering\vspace{0.6em}
-        \textbf{Diagram Source:} \texttt{diagrams/05\_deployment\_diagram.drawio}\\
-        {\small Single-Host Deployment (\texttt{gpu-lab-Precision-3680}): NVIDIA RTX~4000 Ada ($20{,}475\text{ MiB}$ VRAM, peak $6.034$--$6.325\text{ GB}$) $\cdot$ $30\text{ GiB}$ RAM $\cdot$ Ubuntu~26.04.1~LTS $\cdot$ Python~3.11.18 / PyTorch~\texttt{2.15.0+cu132}.\\
-        Model Snapshots: \texttt{all-MiniLM-L6-v2} ($87.34\text{ MiB}$), \texttt{Qwen2.5-3B-Instruct} ($5{,}897.00\text{ MiB} / 5.76\text{ GiB}$, \texttt{fp16} eval / 4-bit NF4 train), \texttt{best\_adapter} ($114.25\text{ MiB}$ weights / $126\text{ MiB}$ dir, Epoch~1 val loss $0.1264$).\\
-        External Cloud LLM Boundary: zero user text transmitted during inference (not a formal cryptographic privacy guarantee); FastAPI/SQLite marked deferred future work.}
-        \vspace{0.6em}
-    \end{minipage}}
-    % Replace \fbox placeholder above with exported vector PDF when available:
-    % \includegraphics[width=0.98\textwidth]{figures/05_deployment_diagram.pdf}
+    \includegraphics[width=0.98\textwidth]{figures/05_deployment_diagram.pdf}
     \caption{Physical deployment topology, local model disk footprints, and verified hardware/software environment (\texttt{diagrams/05\_deployment\_diagram.drawio}): single-host runtime (\texttt{dora/pipeline.py}), read-only benchmark datasets writing outputs to \texttt{results/}, \texttt{SimulatedToolRuntime} ($25$ in-memory tools), deferred FastAPI/SQLite persistence, and explicit network-privacy scope boundary.}
     \label{fig:deploy_diag}
 \end{figure}
@@ -134,10 +105,8 @@ At inference and evaluation, \texttt{dora/pipeline.py} and \texttt{evaluation/ev
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.98\textwidth]{figures/dora_annotation_workflow.png}
-    % Replace with exported vector PDF when available:
-    % \includegraphics[width=0.98\textwidth]{figures/06_benchmark_pipeline.pdf}
-    \caption{DORA benchmark curation, cosine leakage screening, multi-tier annotation, and freeze pipeline (\texttt{diagrams/06\_benchmark\_pipeline.drawio}; legacy overview raster shown via \texttt{figures/dora\_annotation\_workflow.png}): $543$ raw candidates ($453$ \texttt{CLINC150+} + $90$ \texttt{constructed\_in\_domain}) $\to$ $46$ CLINC near-duplicates removed at $\cos \ge 0.85$ $\to$ $497$ frozen \texttt{v6} records ($407$ CLINC [$133$ val / $274$ test] and $90$ In-Domain [$30$ val / $60$ test]; $130$ \texttt{human\_verified}, $301$ \texttt{llm\_agreed}, $66$ \texttt{llm\_majority}), with validation-only selection ($\tau=0.30$ vs.\ \texttt{v2} $\tau=0.40$) and disclosed heuristic/exposure caveats.}
+    \includegraphics[width=0.98\textwidth]{figures/06_benchmark_pipeline.pdf}
+    \caption{DORA benchmark curation, cosine leakage screening, multi-tier annotation, and freeze pipeline (\texttt{diagrams/06\_benchmark\_pipeline.drawio}): $543$ raw candidates ($453$ \texttt{CLINC150+} + $90$ \texttt{constructed\_in\_domain}) $\to$ $46$ CLINC near-duplicates removed at $\cos \ge 0.85$ $\to$ $497$ frozen \texttt{v6} records ($407$ CLINC [$133$ val / $274$ test] and $90$ In-Domain [$30$ val / $60$ test]; $130$ \texttt{human\_verified}, $301$ \texttt{llm\_agreed}, $66$ \texttt{llm\_majority}), with validation-only selection ($\tau=0.30$ vs.\ \texttt{v2} $\tau=0.40$) and disclosed heuristic/exposure caveats.}
     \label{fig:ann_workflow}
 \end{figure}
 

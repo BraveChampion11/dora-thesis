@@ -5,12 +5,16 @@
 
 ---
 
-## 1. Final Diagrams (`outputs/diagrams/` — Public & Thesis Ready)
+## 1. Final Diagrams (`outputs/diagrams/` & `thesis/figures/` — Public & Thesis Ready)
 
 | Diagram | Files | Generated From | Status |
 |---|---|---|---|
-| **DORA System Architecture** | `outputs/diagrams/dora_architecture.{mmd,png,svg}` | `dora/pipeline.py`, `router/semantic_router.py` (`v1 @ 0.30`), `semantic_router_variants_v1.py` (`v2 @ 0.40`), `short_circuit_conditional=True` | **Final** |
-| **Benchmark Curation & Annotation Workflow** | `outputs/diagrams/dora_annotation_workflow.{mmd,png,svg}` | `v2` pool + `v4/v5` LLM passes + `v6` opaque human review -> `benchmark_manifest.json` (`frozen`) | **Final** |
+| **01. DORA System Architecture** | `outputs/diagrams/01_system_architecture.png`, `thesis/figures/01_system_architecture.pdf` | `dora/pipeline.py`, `router/semantic_router.py` (`v1 @ 0.30`), `semantic_router_variants_v1.py` (`v2 @ 0.40`), `short_circuit_conditional=True` | **Final** |
+| **02. Discriminative Semantic Router** | `outputs/diagrams/02_router_architecture.png`, `thesis/figures/02_router_architecture.pdf` | `router/semantic_router.py`, `router/semantic_router_variants_v1.py` (59 anchors, separate `v1`/`v2` configs) | **Final** |
+| **03. End-to-End Request Sequence** | `outputs/diagrams/03_sequence_diagram.png`, `thesis/figures/03_sequence_diagram.pdf` | `dora/pipeline.py` (`Pipeline.handle()` control flow, `SimulatedToolRuntime`) | **Final** |
+| **04. Runtime Decision Tree & Policy Taxonomy** | `outputs/diagrams/04_decision_tree.png`, `thesis/figures/04_decision_tree.pdf` | `router/semantic_router.py`, `dora/pipeline.py`, `training/datasets/DORA_ANNOTATION_POLICY.md` | **Final** |
+| **05. Physical Deployment & Resource Profile** | `outputs/diagrams/05_deployment_diagram.png`, `thesis/figures/05_deployment_diagram.pdf` | `results/env.json`, HuggingFace cache, `checkpoints/dora_lora/best_adapter/`, `SimulatedToolRuntime` | **Final** |
+| **06. Benchmark Construction & Leakage Pipeline** | `outputs/diagrams/06_benchmark_pipeline.png`, `thesis/figures/06_benchmark_pipeline.pdf` | `acquisition_manifest.json`, `leakage_removal_report_v2.json`, `benchmark_manifest.json` (`v6-frozen`) | **Final** |
 
 ---
 
@@ -45,4 +49,4 @@ All `18` files matching `*_validation.{png,pdf,svg}` (`Dec 10 13:06`) were gener
 - `fig6_router_latency_clinc150_validation.{png,pdf,svg}` — **Historical / Superseded**
 - `fig6_router_latency_constructed_in_domain_validation.{png,pdf,svg}` — **Historical / Superseded**
 
-*Duplicate / obsolete check:* Zero duplicate final figures exist. `outputs/diagrams/*` and `outputs/figures/*` store `.png`, `.pdf`, and `.svg` formats cleanly for LaTeX/Markdown compatibility. `dora_architecture`, `fig3`–`fig6`, `fig8`, and `fig9` reflect the final `v7` candidate (`v2_domain_subcentroids @ 0.40`) vs. baseline (`v1_baseline @ 0.30`) evaluation with `short_circuit_conditional=True`.
+*Duplicate / obsolete check:* Zero duplicate final figures exist. `outputs/diagrams/` stores polished `.png` renders alongside vector `.pdf` diagrams in `thesis/figures/` (the earlier Mermaid `dora_architecture.*` and `dora_annotation_workflow.*` drafts were removed), and `outputs/figures/*` store `.png`, `.pdf`, and `.svg` formats cleanly for LaTeX/Markdown compatibility. `01_system_architecture`–`06_benchmark_pipeline`, `fig3`–`fig6`, `fig8`, and `fig9` reflect the final `v7` candidate (`v2_domain_subcentroids @ 0.40`) vs. baseline (`v1_baseline @ 0.30`) evaluation with `short_circuit_conditional=True`.
