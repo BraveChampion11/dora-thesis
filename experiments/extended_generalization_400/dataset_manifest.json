@@ -1,0 +1,106 @@
+{
+  "status": "independent_supplementary_frozen_for_eval",
+  "experiment_label": "Supplementary Independent Evaluation \u2014 Not Included in Original Thesis Experiments",
+  "created_at_utc": "2026-12-30T10:39:10.630466+00:00",
+  "total_cases": 400,
+  "dataset_file": "experiments/extended_generalization_400/dataset_400.jsonl",
+  "dataset_sha256": "f50b96e738010dfd0a737fa56972adff3880068be98e3de25a42933ee8fb2c7e",
+  "category_counts": {
+    "single_tool": 160,
+    "multi_tool": 80,
+    "clarification": 60,
+    "unsupported": 60,
+    "non_action": 40
+  },
+  "route_counts": {
+    "DIRECT": 160,
+    "DECOMPOSE": 80,
+    "CONDITIONAL": 160
+  },
+  "action_counts": {
+    "tool_call": 240,
+    "clarify": 60,
+    "unsupported": 60,
+    "non_action": 40
+  },
+  "domain_counts_by_category": {
+    "single_tool": {
+      "calendar": 32,
+      "reminders": 32,
+      "tasks": 32,
+      "notes": 32,
+      "files": 32
+    },
+    "multi_tool": {
+      "calendar": 16,
+      "reminders": 16,
+      "tasks": 16,
+      "notes": 16,
+      "files": 16
+    },
+    "clarification": {
+      "calendar": 12,
+      "reminders": 12,
+      "tasks": 12,
+      "notes": 12,
+      "files": 12
+    },
+    "unsupported": {
+      "unsupported:email": 5,
+      "unsupported:messaging": 3,
+      "unsupported:weather": 4,
+      "unsupported:alarm_timer": 4,
+      "unsupported:media": 4,
+      "unsupported:travel": 4,
+      "unsupported:finance": 4,
+      "unsupported:translation": 3,
+      "unsupported:web_search": 4,
+      "unsupported:system_ctrl": 5,
+      "unsupported:smarthome": 3,
+      "unsupported:calling": 2,
+      "unsupported:contacts": 2,
+      "unsupported:image_gen": 2,
+      "unsupported:code_exec": 2,
+      "unsupported:calendar_ext": 1,
+      "unsupported:printing": 1,
+      "unsupported:shopping": 2,
+      "unsupported:health": 2,
+      "unsupported:database": 1,
+      "unsupported:social": 2
+    },
+    "non_action": {
+      "non_action:ml_concept": 8,
+      "non_action:productivity_advice": 8,
+      "non_action:assistant_meta": 8,
+      "non_action:systems_cs": 8,
+      "non_action:general_knowledge": 8
+    }
+  },
+  "single_tool_coverage_all_25": {
+    "complete_reminder": 6,
+    "complete_task": 6,
+    "create_event": 8,
+    "create_note": 8,
+    "create_reminder": 8,
+    "create_task": 8,
+    "delete_event": 6,
+    "delete_note": 6,
+    "delete_reminder": 6,
+    "delete_task": 6,
+    "list_events": 6,
+    "list_files": 6,
+    "list_reminders": 6,
+    "list_tasks": 6,
+    "move_file": 6,
+    "read_file": 6,
+    "read_note": 6,
+    "rename_file": 6,
+    "search_events": 6,
+    "search_files": 8,
+    "search_notes": 6,
+    "update_event": 6,
+    "update_note": 6,
+    "update_reminder": 6,
+    "update_task": 6
+  }
+}

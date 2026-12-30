@@ -1,0 +1,545 @@
+{
+  "note": "Cosine screening shares all-MiniLM-L6-v2 with the discriminative router and is an empirical duplicate-control safeguard, NOT formal proof of statistical independence.",
+  "internal_check": {
+    "n": 400,
+    "unique_normalized": 400,
+    "internal_pairs_cos_ge_0_85": 0,
+    "max_internal_cosine": 0.8177,
+    "max_internal_pair": [
+      "EXT_S_NOT_024",
+      "EXT_S_NOT_025",
+      "Erase note NOTE567 from storage.",
+      "Discard note NOTE570."
+    ]
+  },
+  "external_pool_checks": {
+    "base_eval_50": {
+      "pool_size": 50,
+      "exact_normalized_matches": 0,
+      "max_cosine_minilm": 0.8271,
+      "max_4gram_jaccard_top_cos": 0.125,
+      "count_cos_ge_0_85": 0,
+      "count_cos_ge_0_80": 5,
+      "top_5_pairs": [
+        {
+          "new_id": "EXT_M_TAS_048",
+          "new_request": "Delete TSK706 and cancel calendar event EVT374.",
+          "ref_pool": "base_eval_50",
+          "ref_request": "Delete calendar event EVT105.",
+          "cosine_minilm": 0.8271,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_REM_030",
+          "new_request": "Erase reminder REM461.",
+          "ref_pool": "base_eval_50",
+          "ref_request": "Delete reminder REM110.",
+          "cosine_minilm": 0.8216,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_TAS_010",
+          "new_request": "Show only the critical high-priority deliverables on my task list.",
+          "ref_pool": "base_eval_50",
+          "ref_request": "Show my high-priority tasks.",
+          "cosine_minilm": 0.81,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_C_TAS_029",
+          "new_request": "Change the deadline on my thesis task.",
+          "ref_pool": "base_eval_50",
+          "ref_request": "Update the priority of my thesis task.",
+          "cosine_minilm": 0.8048,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_TAS_032",
+          "new_request": "Clear task TSK667 from the list.",
+          "ref_pool": "base_eval_50",
+          "ref_request": "Delete task TSK110.",
+          "cosine_minilm": 0.8026,
+          "jaccard_4gram": 0.0
+        }
+      ]
+    },
+    "generalization_eval_45": {
+      "pool_size": 45,
+      "exact_normalized_matches": 0,
+      "max_cosine_minilm": 0.8378,
+      "max_4gram_jaccard_top_cos": 0.1333,
+      "count_cos_ge_0_85": 0,
+      "count_cos_ge_0_80": 2,
+      "top_5_pairs": [
+        {
+          "new_id": "EXT_S_REM_030",
+          "new_request": "Erase reminder REM461.",
+          "ref_pool": "generalization_eval_45",
+          "ref_request": "Discard reminder REM819.",
+          "cosine_minilm": 0.8378,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_CAL_015",
+          "new_request": "Move calendar item EVT310 to 15:45.",
+          "ref_pool": "generalization_eval_45",
+          "ref_request": "Shift calendar entry EVT840 to 18:15.",
+          "cosine_minilm": 0.818,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_REM_024",
+          "new_request": "Set reminder REM441 as done.",
+          "ref_pool": "generalization_eval_45",
+          "ref_request": "Check off reminder REM812 as done.",
+          "cosine_minilm": 0.7975,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_CAL_009",
+          "new_request": "Which engagements sit on my calendar for January 22, 2027?",
+          "ref_pool": "generalization_eval_45",
+          "ref_request": "What appointments are on my calendar for December 28, 2026?",
+          "cosine_minilm": 0.7783,
+          "jaccard_4gram": 0.0769
+        },
+        {
+          "new_id": "EXT_S_REM_031",
+          "new_request": "Drop reminder REM464 permanently.",
+          "ref_pool": "generalization_eval_45",
+          "ref_request": "Discard reminder REM819.",
+          "cosine_minilm": 0.7679,
+          "jaccard_4gram": 0.0
+        }
+      ]
+    },
+    "dora_train": {
+      "pool_size": 640,
+      "exact_normalized_matches": 0,
+      "max_cosine_minilm": 0.85,
+      "max_4gram_jaccard_top_cos": 0.2,
+      "count_cos_ge_0_85": 0,
+      "count_cos_ge_0_80": 12,
+      "top_5_pairs": [
+        {
+          "new_id": "EXT_S_FIL_027",
+          "new_request": "Rename Documents/report.pdf to final_thesis_report.pdf.",
+          "ref_pool": "dora_train",
+          "ref_request": "Rename reports/draft.pdf to final_report.pdf.",
+          "cosine_minilm": 0.85,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_NOT_009",
+          "new_request": "Open note NOTE510.",
+          "ref_pool": "dora_train",
+          "ref_request": "Open my note NOTE102.",
+          "cosine_minilm": 0.844,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_NOT_024",
+          "new_request": "Erase note NOTE567 from storage.",
+          "ref_pool": "dora_train",
+          "ref_request": "Erase note NOTE103.",
+          "cosine_minilm": 0.8374,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_REM_030",
+          "new_request": "Erase reminder REM461.",
+          "ref_pool": "dora_train",
+          "ref_request": "Delete reminder REM101.",
+          "cosine_minilm": 0.8338,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_M_TAS_048",
+          "new_request": "Delete TSK706 and cancel calendar event EVT374.",
+          "ref_pool": "dora_train",
+          "ref_request": "Delete calendar event EVT101.",
+          "cosine_minilm": 0.8256,
+          "jaccard_4gram": 0.0
+        }
+      ]
+    },
+    "dora_validation": {
+      "pool_size": 80,
+      "exact_normalized_matches": 0,
+      "max_cosine_minilm": 0.8027,
+      "max_4gram_jaccard_top_cos": 0.0233,
+      "count_cos_ge_0_85": 0,
+      "count_cos_ge_0_80": 1,
+      "top_5_pairs": [
+        {
+          "new_id": "EXT_U_009",
+          "new_request": "What is the 5-day weather forecast for Islamabad?",
+          "ref_pool": "dora_validation",
+          "ref_request": "I need you to check the current weather in Islamabad.",
+          "cosine_minilm": 0.8027,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_U_011",
+          "new_request": "Check current humidity and air quality in Lahore.",
+          "ref_pool": "dora_validation",
+          "ref_request": "Could you check the current weather in Islamabad.",
+          "cosine_minilm": 0.7392,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_C_TAS_028",
+          "new_request": "Delete the low-priority task at the bottom.",
+          "ref_pool": "dora_validation",
+          "ref_request": "I need you to update a task's priority.",
+          "cosine_minilm": 0.7349,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_TAS_014",
+          "new_request": "Check what tasks are flagged as high priority.",
+          "ref_pool": "dora_validation",
+          "ref_request": "Update a task's priority.",
+          "cosine_minilm": 0.7259,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_TAS_005",
+          "new_request": "Register a task titled Research and development summary due April 14, 2027.",
+          "ref_pool": "dora_validation",
+          "ref_request": "Write a note named Research Tasks with this content: Review the latest papers.",
+          "cosine_minilm": 0.7011,
+          "jaccard_4gram": 0.0
+        }
+      ]
+    },
+    "dora_test": {
+      "pool_size": 80,
+      "exact_normalized_matches": 0,
+      "max_cosine_minilm": 0.8217,
+      "max_4gram_jaccard_top_cos": 0.0357,
+      "count_cos_ge_0_85": 0,
+      "count_cos_ge_0_80": 3,
+      "top_5_pairs": [
+        {
+          "new_id": "EXT_S_REM_028",
+          "new_request": "Remove alert REM455 from my reminders.",
+          "ref_pool": "dora_test",
+          "ref_request": "Remove reminder REM102.",
+          "cosine_minilm": 0.8217,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_REM_030",
+          "new_request": "Erase reminder REM461.",
+          "ref_pool": "dora_test",
+          "ref_request": "Remove reminder REM102.",
+          "cosine_minilm": 0.8142,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_CAL_022",
+          "new_request": "Cancel calendar booking EVT334.",
+          "ref_pool": "dora_test",
+          "ref_request": "Help me to cancel the calendar entry EVT103.",
+          "cosine_minilm": 0.8121,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_REM_031",
+          "new_request": "Drop reminder REM464 permanently.",
+          "ref_pool": "dora_test",
+          "ref_request": "Remove reminder REM102.",
+          "cosine_minilm": 0.7995,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_M_TAS_048",
+          "new_request": "Delete TSK706 and cancel calendar event EVT374.",
+          "ref_pool": "dora_test",
+          "ref_request": "Cancel the calendar entry EVT103.",
+          "cosine_minilm": 0.7929,
+          "jaccard_4gram": 0.0
+        }
+      ]
+    },
+    "router_benchmark_v6": {
+      "pool_size": 497,
+      "exact_normalized_matches": 0,
+      "max_cosine_minilm": 0.8493,
+      "max_4gram_jaccard_top_cos": 0.1333,
+      "count_cos_ge_0_85": 0,
+      "count_cos_ge_0_80": 9,
+      "top_5_pairs": [
+        {
+          "new_id": "EXT_U_014",
+          "new_request": "Wake me up with an alarm at 6:15 AM tomorrow.",
+          "ref_pool": "router_benchmark_v6",
+          "ref_request": "set an alarm to wake me up at 5:30am",
+          "cosine_minilm": 0.8493,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_REM_030",
+          "new_request": "Erase reminder REM461.",
+          "ref_pool": "router_benchmark_v6",
+          "ref_request": "Erase alert REM312 from my reminders.",
+          "cosine_minilm": 0.8414,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_REM_028",
+          "new_request": "Remove alert REM455 from my reminders.",
+          "ref_pool": "router_benchmark_v6",
+          "ref_request": "Erase alert REM312 from my reminders.",
+          "cosine_minilm": 0.8409,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_C_FIL_053",
+          "new_request": "Move the presentation into the archive.",
+          "ref_pool": "router_benchmark_v6",
+          "ref_request": "Move my presentation slides into the archive folder.",
+          "cosine_minilm": 0.8259,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_S_REM_015",
+          "new_request": "Postpone reminder REM410 to 16:00.",
+          "ref_pool": "router_benchmark_v6",
+          "ref_request": "Shift reminder REM401 to 17:30.",
+          "cosine_minilm": 0.8251,
+          "jaccard_4gram": 0.0
+        }
+      ]
+    },
+    "router_anchors_59": {
+      "pool_size": 59,
+      "exact_normalized_matches": 0,
+      "max_cosine_minilm": 0.8009,
+      "max_4gram_jaccard_top_cos": 0.3333,
+      "count_cos_ge_0_85": 0,
+      "count_cos_ge_0_80": 1,
+      "top_5_pairs": [
+        {
+          "new_id": "EXT_S_NOT_030",
+          "new_request": "Query stored notes for budget.",
+          "ref_pool": "router_anchors_59",
+          "ref_request": "Search my notes for budget",
+          "cosine_minilm": 0.8009,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_C_CAL_010",
+          "new_request": "Add a dentist appointment onto my calendar.",
+          "ref_pool": "router_anchors_59",
+          "ref_request": "Create a reminder for my dentist appointment",
+          "cosine_minilm": 0.7999,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_C_FIL_059",
+          "new_request": "Rename Documents/slides_v1.pptx.",
+          "ref_pool": "router_anchors_59",
+          "ref_request": "Rename the presentation file",
+          "cosine_minilm": 0.755,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_C_CAL_003",
+          "new_request": "Schedule a calendar meeting at 15:00.",
+          "ref_pool": "router_anchors_59",
+          "ref_request": "Schedule a meeting tomorrow at 3pm",
+          "cosine_minilm": 0.75,
+          "jaccard_4gram": 0.0
+        },
+        {
+          "new_id": "EXT_M_FIL_069",
+          "new_request": "Rename Documents/proposal_v1.pdf to proposal_final.pdf, plus set a reminder for Upload proposal_final on May 9, 2027 at 15:30.",
+          "ref_pool": "router_anchors_59",
+          "ref_request": "Rename the file proposal to final_proposal",
+          "cosine_minilm": 0.7334,
+          "jaccard_4gram": 0.0
+        }
+      ]
+    }
+  },
+  "suspicious_overlaps_cos_ge_0_80": [
+    {
+      "new_id": "EXT_M_TAS_048",
+      "new_request": "Delete TSK706 and cancel calendar event EVT374.",
+      "ref_pool": "base_eval_50",
+      "ref_request": "Delete calendar event EVT105.",
+      "cosine_minilm": 0.8271,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_REM_030",
+      "new_request": "Erase reminder REM461.",
+      "ref_pool": "base_eval_50",
+      "ref_request": "Delete reminder REM110.",
+      "cosine_minilm": 0.8216,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_TAS_010",
+      "new_request": "Show only the critical high-priority deliverables on my task list.",
+      "ref_pool": "base_eval_50",
+      "ref_request": "Show my high-priority tasks.",
+      "cosine_minilm": 0.81,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_C_TAS_029",
+      "new_request": "Change the deadline on my thesis task.",
+      "ref_pool": "base_eval_50",
+      "ref_request": "Update the priority of my thesis task.",
+      "cosine_minilm": 0.8048,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_TAS_032",
+      "new_request": "Clear task TSK667 from the list.",
+      "ref_pool": "base_eval_50",
+      "ref_request": "Delete task TSK110.",
+      "cosine_minilm": 0.8026,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_REM_030",
+      "new_request": "Erase reminder REM461.",
+      "ref_pool": "generalization_eval_45",
+      "ref_request": "Discard reminder REM819.",
+      "cosine_minilm": 0.8378,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_CAL_015",
+      "new_request": "Move calendar item EVT310 to 15:45.",
+      "ref_pool": "generalization_eval_45",
+      "ref_request": "Shift calendar entry EVT840 to 18:15.",
+      "cosine_minilm": 0.818,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_FIL_027",
+      "new_request": "Rename Documents/report.pdf to final_thesis_report.pdf.",
+      "ref_pool": "dora_train",
+      "ref_request": "Rename reports/draft.pdf to final_report.pdf.",
+      "cosine_minilm": 0.85,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_NOT_009",
+      "new_request": "Open note NOTE510.",
+      "ref_pool": "dora_train",
+      "ref_request": "Open my note NOTE102.",
+      "cosine_minilm": 0.844,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_NOT_024",
+      "new_request": "Erase note NOTE567 from storage.",
+      "ref_pool": "dora_train",
+      "ref_request": "Erase note NOTE103.",
+      "cosine_minilm": 0.8374,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_REM_030",
+      "new_request": "Erase reminder REM461.",
+      "ref_pool": "dora_train",
+      "ref_request": "Delete reminder REM101.",
+      "cosine_minilm": 0.8338,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_M_TAS_048",
+      "new_request": "Delete TSK706 and cancel calendar event EVT374.",
+      "ref_pool": "dora_train",
+      "ref_request": "Delete calendar event EVT101.",
+      "cosine_minilm": 0.8256,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_U_009",
+      "new_request": "What is the 5-day weather forecast for Islamabad?",
+      "ref_pool": "dora_validation",
+      "ref_request": "I need you to check the current weather in Islamabad.",
+      "cosine_minilm": 0.8027,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_REM_028",
+      "new_request": "Remove alert REM455 from my reminders.",
+      "ref_pool": "dora_test",
+      "ref_request": "Remove reminder REM102.",
+      "cosine_minilm": 0.8217,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_REM_030",
+      "new_request": "Erase reminder REM461.",
+      "ref_pool": "dora_test",
+      "ref_request": "Remove reminder REM102.",
+      "cosine_minilm": 0.8142,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_CAL_022",
+      "new_request": "Cancel calendar booking EVT334.",
+      "ref_pool": "dora_test",
+      "ref_request": "Help me to cancel the calendar entry EVT103.",
+      "cosine_minilm": 0.8121,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_U_014",
+      "new_request": "Wake me up with an alarm at 6:15 AM tomorrow.",
+      "ref_pool": "router_benchmark_v6",
+      "ref_request": "set an alarm to wake me up at 5:30am",
+      "cosine_minilm": 0.8493,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_REM_030",
+      "new_request": "Erase reminder REM461.",
+      "ref_pool": "router_benchmark_v6",
+      "ref_request": "Erase alert REM312 from my reminders.",
+      "cosine_minilm": 0.8414,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_REM_028",
+      "new_request": "Remove alert REM455 from my reminders.",
+      "ref_pool": "router_benchmark_v6",
+      "ref_request": "Erase alert REM312 from my reminders.",
+      "cosine_minilm": 0.8409,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_C_FIL_053",
+      "new_request": "Move the presentation into the archive.",
+      "ref_pool": "router_benchmark_v6",
+      "ref_request": "Move my presentation slides into the archive folder.",
+      "cosine_minilm": 0.8259,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_REM_015",
+      "new_request": "Postpone reminder REM410 to 16:00.",
+      "ref_pool": "router_benchmark_v6",
+      "ref_request": "Shift reminder REM401 to 17:30.",
+      "cosine_minilm": 0.8251,
+      "jaccard_4gram": 0.0
+    },
+    {
+      "new_id": "EXT_S_NOT_030",
+      "new_request": "Query stored notes for budget.",
+      "ref_pool": "router_anchors_59",
+      "ref_request": "Search my notes for budget",
+      "cosine_minilm": 0.8009,
+      "jaccard_4gram": 0.0
+    }
+  ]
+}

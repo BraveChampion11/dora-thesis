@@ -1,0 +1,40 @@
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   0%|          | 1/434 [00:00<02:35,  2.79it/s]Loading weights:  20%|██        | 87/434 [00:00<00:01, 227.13it/s]Loading weights:  29%|██▉       | 126/434 [00:00<00:01, 235.06it/s]Loading weights:  37%|███▋      | 159/434 [00:00<00:01, 236.74it/s]Loading weights:  44%|████▎     | 189/434 [00:00<00:01, 242.65it/s]Loading weights:  50%|█████     | 217/434 [00:01<00:00, 250.12it/s]Loading weights:  56%|█████▋    | 245/434 [00:01<00:00, 236.44it/s]Loading weights:  64%|██████▍   | 279/434 [00:01<00:00, 239.28it/s]Loading weights:  70%|███████   | 305/434 [00:01<00:00, 236.80it/s]Loading weights:  78%|███████▊  | 339/434 [00:01<00:00, 251.96it/s]Loading weights:  84%|████████▍ | 365/434 [00:01<00:00, 251.80it/s]Loading weights:  90%|█████████ | 391/434 [00:01<00:00, 253.20it/s]Loading weights:  96%|█████████▌| 417/434 [00:01<00:00, 253.59it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 233.00it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  43%|████▎     | 3/7 [00:00<00:00,  5.14it/s]Fetching 7 files:  71%|███████▏  | 5/7 [00:00<00:00,  7.70it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  7.72it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  7.24it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:01,  3.81it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:00<00:01,  4.35it/s]Fetching 8 files:  75%|███████▌  | 6/8 [00:01<00:00,  5.09it/s]Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  2.26it/s]Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  2.73it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:   5%|▍         | 1/21 [00:00<00:10,  1.93it/s]Fetching 21 files:  19%|█▉        | 4/21 [00:00<00:02,  6.73it/s]Fetching 21 files:  38%|███▊      | 8/21 [00:00<00:01, 10.47it/s]Fetching 21 files:  48%|████▊     | 10/21 [00:01<00:00, 11.70it/s]Fetching 21 files:  57%|█████▋    | 12/21 [00:01<00:00, 10.10it/s]Fetching 21 files:  71%|███████▏  | 15/21 [00:01<00:00,  9.86it/s]Fetching 21 files:  81%|████████  | 17/21 [00:01<00:00, 10.89it/s]Fetching 21 files:  90%|█████████ | 19/21 [00:01<00:00, 11.23it/s]Fetching 21 files: 100%|██████████| 21/21 [00:02<00:00, 10.84it/s]Fetching 21 files: 100%|██████████| 21/21 [00:02<00:00,  9.78it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 17831.16it/s]
+/home/i247616/dora/dora_env/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[dora_v1] 50/400 | strict=21/50 | total_ms=3.5
+[dora_v1] 100/400 | strict=45/100 | total_ms=3.8
+[dora_v1] 150/400 | strict=61/150 | total_ms=1389.2
+[dora_v1] 200/400 | strict=98/200 | total_ms=2723.9
+[dora_v1] 250/400 | strict=134/250 | total_ms=1157.2
+[dora_v1] 300/400 | strict=179/300 | total_ms=976.8
+[dora_v1] 350/400 | strict=225/350 | total_ms=5672.6
+[dora_v1] 400/400 | strict=273/400 | total_ms=2.5
+[dora_v2] 50/400 | strict=34/50 | total_ms=3.5
+[dora_v2] 100/400 | strict=55/100 | total_ms=3.6
+[dora_v2] 150/400 | strict=74/150 | total_ms=1392.6
+[dora_v2] 200/400 | strict=114/200 | total_ms=2724.2
+[dora_v2] 250/400 | strict=149/250 | total_ms=1157.7
+[dora_v2] 300/400 | strict=193/300 | total_ms=978.0
+[dora_v2] 350/400 | strict=237/350 | total_ms=5687.1
+[dora_v2] 400/400 | strict=283/400 | total_ms=2.5
+[generative_router] 50/400 | strict=43/50 | total_ms=1472.6
+[generative_router] 100/400 | strict=80/100 | total_ms=1467.1
+[generative_router] 150/400 | strict=119/150 | total_ms=1455.8
+[generative_router] 200/400 | strict=161/200 | total_ms=2838.2
+[generative_router] 250/400 | strict=195/250 | total_ms=1222.6
+[generative_router] 300/400 | strict=232/300 | total_ms=1082.0
+[generative_router] 350/400 | strict=275/350 | total_ms=5768.7
+[generative_router] 400/400 | strict=316/400 | total_ms=1377.0
+[lora_single_agent] 50/400 | strict=44/50 | total_ms=1361.2
+[lora_single_agent] 100/400 | strict=85/100 | total_ms=1387.7
+[lora_single_agent] 150/400 | strict=124/150 | total_ms=1386.9
+[lora_single_agent] 200/400 | strict=167/200 | total_ms=2266.1
+[lora_single_agent] 250/400 | strict=198/250 | total_ms=1159.3
+[lora_single_agent] 300/400 | strict=235/300 | total_ms=975.7
+[lora_single_agent] 350/400 | strict=276/350 | total_ms=5694.3
+[lora_single_agent] 400/400 | strict=313/400 | total_ms=1313.0
+Evaluation complete. Saved all results to /home/i247616/Desktop/dora/experiments/extended_generalization_400/results

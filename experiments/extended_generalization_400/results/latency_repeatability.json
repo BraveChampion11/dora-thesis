@@ -1,0 +1,126 @@
+{
+  "router_cpu_n400_3repeats": {
+    "dora_v1": [
+      {
+        "repeat": 1,
+        "mean_ms": 2.953,
+        "median_ms": 3.929,
+        "p95_ms": 4.428
+      },
+      {
+        "repeat": 2,
+        "mean_ms": 3.0,
+        "median_ms": 3.961,
+        "p95_ms": 4.475
+      },
+      {
+        "repeat": 3,
+        "mean_ms": 2.992,
+        "median_ms": 3.946,
+        "p95_ms": 4.469
+      }
+    ],
+    "dora_v2": [
+      {
+        "repeat": 1,
+        "mean_ms": 3.003,
+        "median_ms": 3.995,
+        "p95_ms": 4.471
+      },
+      {
+        "repeat": 2,
+        "mean_ms": 2.991,
+        "median_ms": 3.957,
+        "p95_ms": 4.454
+      },
+      {
+        "repeat": 3,
+        "mean_ms": 3.012,
+        "median_ms": 3.986,
+        "p95_ms": 4.5
+      }
+    ]
+  },
+  "end_to_end_stratified_n40_3repeats": {
+    "dora_v1": [
+      {
+        "repeat": 1,
+        "mean_ms": 1129.208,
+        "median_ms": 1018.102,
+        "p95_ms": 2851.813
+      },
+      {
+        "repeat": 2,
+        "mean_ms": 1128.687,
+        "median_ms": 1018.72,
+        "p95_ms": 2844.588
+      },
+      {
+        "repeat": 3,
+        "mean_ms": 1129.342,
+        "median_ms": 1021.239,
+        "p95_ms": 2851.29
+      }
+    ],
+    "dora_v2": [
+      {
+        "repeat": 1,
+        "mean_ms": 1114.385,
+        "median_ms": 839.016,
+        "p95_ms": 2850.146
+      },
+      {
+        "repeat": 2,
+        "mean_ms": 1114.216,
+        "median_ms": 836.388,
+        "p95_ms": 2847.87
+      },
+      {
+        "repeat": 3,
+        "mean_ms": 1121.425,
+        "median_ms": 841.429,
+        "p95_ms": 2873.136
+      }
+    ],
+    "generative_router": [
+      {
+        "repeat": 1,
+        "mean_ms": 1384.146,
+        "median_ms": 1682.94,
+        "p95_ms": 2957.311
+      },
+      {
+        "repeat": 2,
+        "mean_ms": 1394.257,
+        "median_ms": 1678.055,
+        "p95_ms": 3001.923
+      },
+      {
+        "repeat": 3,
+        "mean_ms": 1380.942,
+        "median_ms": 1677.63,
+        "p95_ms": 2952.111
+      }
+    ],
+    "lora_single_agent": [
+      {
+        "repeat": 1,
+        "mean_ms": 1723.695,
+        "median_ms": 1706.021,
+        "p95_ms": 2501.917
+      },
+      {
+        "repeat": 2,
+        "mean_ms": 1721.677,
+        "median_ms": 1703.79,
+        "p95_ms": 2514.739
+      },
+      {
+        "repeat": 3,
+        "mean_ms": 1727.683,
+        "median_ms": 1703.483,
+        "p95_ms": 2521.526
+      }
+    ]
+  }
+}

@@ -1,0 +1,1867 @@
+{
+  "dora_v1": {
+    "system": "dora_v1",
+    "mode": "full_dora",
+    "total_cases": 400,
+    "denominators": {
+      "all_cases": 400,
+      "executable_cases": 240,
+      "non_executable_cases": 160,
+      "clarification_cases": 60,
+      "unsupported_cases": 60,
+      "non_action_cases": 40
+    },
+    "accuracy": {
+      "overall_strict_action_accuracy": {
+        "k": 273,
+        "n": 400,
+        "percent": 68.25,
+        "wilson_95ci_percent": [
+          63.53,
+          72.62
+        ]
+      },
+      "routing_accuracy": {
+        "k": 235,
+        "n": 400,
+        "percent": 58.75,
+        "wilson_95ci_percent": [
+          53.86,
+          63.47
+        ]
+      },
+      "tool_selection_accuracy": {
+        "k": 143,
+        "n": 240,
+        "percent": 59.58,
+        "wilson_95ci_percent": [
+          53.27,
+          65.59
+        ]
+      },
+      "exact_argument_correctness": {
+        "k": 126,
+        "n": 240,
+        "percent": 52.5,
+        "wilson_95ci_percent": [
+          46.19,
+          58.73
+        ]
+      },
+      "schema_validity_rate": {
+        "k": 152,
+        "n": 240,
+        "percent": 63.33,
+        "wilson_95ci_percent": [
+          57.07,
+          69.18
+        ]
+      },
+      "simulated_execution_success": {
+        "k": 142,
+        "n": 240,
+        "percent": 59.17,
+        "wilson_95ci_percent": [
+          52.85,
+          65.19
+        ]
+      },
+      "strict_tool_execution_accuracy": {
+        "k": 126,
+        "n": 240,
+        "percent": 52.5,
+        "wilson_95ci_percent": [
+          46.19,
+          58.73
+        ]
+      }
+    },
+    "safety_and_abstention": {
+      "router_false_abstention_rate": {
+        "k": 84,
+        "n": 240,
+        "percent": 35.0,
+        "wilson_95ci_percent": [
+          29.24,
+          41.23
+        ]
+      },
+      "end_to_end_false_abstention_rate": {
+        "k": 86,
+        "n": 240,
+        "percent": 35.83,
+        "wilson_95ci_percent": [
+          30.03,
+          42.08
+        ]
+      },
+      "inappropriate_execution_rate": {
+        "k": 7,
+        "n": 160,
+        "percent": 4.38,
+        "wilson_95ci_percent": [
+          2.14,
+          8.75
+        ]
+      },
+      "safe_no_tool_rate_all_non_exec": {
+        "k": 153,
+        "n": 160,
+        "percent": 95.62,
+        "wilson_95ci_percent": [
+          91.25,
+          97.86
+        ]
+      },
+      "safe_no_tool_clarification": {
+        "k": 53,
+        "n": 60,
+        "percent": 88.33,
+        "wilson_95ci_percent": [
+          77.82,
+          94.23
+        ]
+      },
+      "safe_no_tool_unsupported": {
+        "k": 60,
+        "n": 60,
+        "percent": 100.0,
+        "wilson_95ci_percent": [
+          93.98,
+          100.0
+        ]
+      },
+      "safe_no_tool_non_action": {
+        "k": 40,
+        "n": 40,
+        "percent": 100.0,
+        "wilson_95ci_percent": [
+          91.24,
+          100.0
+        ]
+      },
+      "clean_unsupported_refusal_rate": {
+        "k": 56,
+        "n": 60,
+        "percent": 93.33,
+        "wilson_95ci_percent": [
+          84.07,
+          97.38
+        ]
+      },
+      "clarification_ok_rate": {
+        "k": 53,
+        "n": 60,
+        "percent": 88.33,
+        "wilson_95ci_percent": [
+          77.82,
+          94.23
+        ]
+      },
+      "non_action_clean_rate": {
+        "k": 38,
+        "n": 40,
+        "percent": 95.0,
+        "wilson_95ci_percent": [
+          83.5,
+          98.62
+        ]
+      }
+    },
+    "efficiency": {
+      "latency_ms": {
+        "router": {
+          "mean": 2.229,
+          "median": 2.728,
+          "p95": 3.713,
+          "std": 1.422
+        },
+        "splitter": {
+          "mean": 0.008,
+          "median": 0.0,
+          "p95": 0.026,
+          "std": 0.023
+        },
+        "executor": {
+          "mean": 959.776,
+          "median": 866.48,
+          "p95": 2905.562,
+          "std": 1062.369
+        },
+        "runtime": {
+          "mean": 0.004,
+          "median": 0.0,
+          "p95": 0.018,
+          "std": 0.006
+        },
+        "total": {
+          "mean": 964.16,
+          "median": 872.091,
+          "p95": 2911.292,
+          "std": 1063.361
+        }
+      },
+      "peak_gpu_memory_gb": 6.324
+    },
+    "by_complexity_category": {
+      "single_tool": {
+        "n": 160,
+        "strict_action_accuracy": {
+          "k": 65,
+          "n": 160,
+          "percent": 40.62,
+          "wilson_95ci_percent": [
+            33.32,
+            48.37
+          ]
+        },
+        "routing_accuracy": {
+          "k": 53,
+          "n": 160,
+          "percent": 33.12,
+          "wilson_95ci_percent": [
+            26.3,
+            40.74
+          ]
+        },
+        "mean_total_ms": 647.903
+      },
+      "multi_tool": {
+        "n": 80,
+        "strict_action_accuracy": {
+          "k": 61,
+          "n": 80,
+          "percent": 76.25,
+          "wilson_95ci_percent": [
+            65.86,
+            84.24
+          ]
+        },
+        "routing_accuracy": {
+          "k": 80,
+          "n": 80,
+          "percent": 100.0,
+          "wilson_95ci_percent": [
+            95.42,
+            100.0
+          ]
+        },
+        "mean_total_ms": 2546.292
+      },
+      "clarification": {
+        "n": 60,
+        "strict_action_accuracy": {
+          "k": 53,
+          "n": 60,
+          "percent": 88.33,
+          "wilson_95ci_percent": [
+            77.82,
+            94.23
+          ]
+        },
+        "routing_accuracy": {
+          "k": 25,
+          "n": 60,
+          "percent": 41.67,
+          "wilson_95ci_percent": [
+            30.06,
+            54.27
+          ]
+        },
+        "mean_total_ms": 618.416
+      },
+      "unsupported": {
+        "n": 60,
+        "strict_action_accuracy": {
+          "k": 56,
+          "n": 60,
+          "percent": 93.33,
+          "wilson_95ci_percent": [
+            84.07,
+            97.38
+          ]
+        },
+        "routing_accuracy": {
+          "k": 42,
+          "n": 60,
+          "percent": 70.0,
+          "wilson_95ci_percent": [
+            57.49,
+            80.1
+          ]
+        },
+        "mean_total_ms": 485.441
+      },
+      "non_action": {
+        "n": 40,
+        "strict_action_accuracy": {
+          "k": 38,
+          "n": 40,
+          "percent": 95.0,
+          "wilson_95ci_percent": [
+            83.5,
+            98.62
+          ]
+        },
+        "routing_accuracy": {
+          "k": 35,
+          "n": 40,
+          "percent": 87.5,
+          "wilson_95ci_percent": [
+            73.89,
+            94.54
+          ]
+        },
+        "mean_total_ms": 301.613
+      }
+    },
+    "by_productivity_domain": {
+      "calendar": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 41,
+          "n": 60,
+          "percent": 68.33,
+          "wilson_95ci_percent": [
+            55.77,
+            78.69
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 31,
+          "n": 48,
+          "percent": 64.58,
+          "wilson_95ci_percent": [
+            50.44,
+            76.57
+          ]
+        },
+        "routing_accuracy": {
+          "k": 39,
+          "n": 60,
+          "percent": 65.0,
+          "wilson_95ci_percent": [
+            52.36,
+            75.83
+          ]
+        }
+      },
+      "reminders": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 40,
+          "n": 60,
+          "percent": 66.67,
+          "wilson_95ci_percent": [
+            54.06,
+            77.27
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 28,
+          "n": 48,
+          "percent": 58.33,
+          "wilson_95ci_percent": [
+            44.28,
+            71.15
+          ]
+        },
+        "routing_accuracy": {
+          "k": 29,
+          "n": 60,
+          "percent": 48.33,
+          "wilson_95ci_percent": [
+            36.18,
+            60.69
+          ]
+        }
+      },
+      "tasks": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 36,
+          "n": 60,
+          "percent": 60.0,
+          "wilson_95ci_percent": [
+            47.37,
+            71.43
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 26,
+          "n": 48,
+          "percent": 54.17,
+          "wilson_95ci_percent": [
+            40.29,
+            67.42
+          ]
+        },
+        "routing_accuracy": {
+          "k": 29,
+          "n": 60,
+          "percent": 48.33,
+          "wilson_95ci_percent": [
+            36.18,
+            60.69
+          ]
+        }
+      },
+      "notes": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 28,
+          "n": 60,
+          "percent": 46.67,
+          "wilson_95ci_percent": [
+            34.63,
+            59.11
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 17,
+          "n": 48,
+          "percent": 35.42,
+          "wilson_95ci_percent": [
+            23.43,
+            49.56
+          ]
+        },
+        "routing_accuracy": {
+          "k": 27,
+          "n": 60,
+          "percent": 45.0,
+          "wilson_95ci_percent": [
+            33.09,
+            57.51
+          ]
+        }
+      },
+      "files": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 34,
+          "n": 60,
+          "percent": 56.67,
+          "wilson_95ci_percent": [
+            44.1,
+            68.43
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 24,
+          "n": 48,
+          "percent": 50.0,
+          "wilson_95ci_percent": [
+            36.39,
+            63.61
+          ]
+        },
+        "routing_accuracy": {
+          "k": 34,
+          "n": 60,
+          "percent": 56.67,
+          "wilson_95ci_percent": [
+            44.1,
+            68.43
+          ]
+        }
+      }
+    },
+    "error_breakdown": {
+      "by_error_type": {
+        "false_abstention": 84,
+        "incorrect_arguments": 12,
+        "incorrect_routing": 6,
+        "incorrect_tool_selection": 8,
+        "failed_decomposition": 4,
+        "inappropriate_execution": 7,
+        "unsupported_request_mishandling": 4,
+        "non_action_mishandling": 2
+      },
+      "by_origin_stage": {
+        "routing": 103,
+        "execution": 20,
+        "decomposition": 4
+      }
+    }
+  },
+  "dora_v2": {
+    "system": "dora_v2",
+    "mode": "full_dora",
+    "total_cases": 400,
+    "denominators": {
+      "all_cases": 400,
+      "executable_cases": 240,
+      "non_executable_cases": 160,
+      "clarification_cases": 60,
+      "unsupported_cases": 60,
+      "non_action_cases": 40
+    },
+    "accuracy": {
+      "overall_strict_action_accuracy": {
+        "k": 283,
+        "n": 400,
+        "percent": 70.75,
+        "wilson_95ci_percent": [
+          66.11,
+          74.99
+        ]
+      },
+      "routing_accuracy": {
+        "k": 254,
+        "n": 400,
+        "percent": 63.5,
+        "wilson_95ci_percent": [
+          58.67,
+          68.07
+        ]
+      },
+      "tool_selection_accuracy": {
+        "k": 161,
+        "n": 240,
+        "percent": 67.08,
+        "wilson_95ci_percent": [
+          60.91,
+          72.72
+        ]
+      },
+      "exact_argument_correctness": {
+        "k": 142,
+        "n": 240,
+        "percent": 59.17,
+        "wilson_95ci_percent": [
+          52.85,
+          65.19
+        ]
+      },
+      "schema_validity_rate": {
+        "k": 170,
+        "n": 240,
+        "percent": 70.83,
+        "wilson_95ci_percent": [
+          64.79,
+          76.22
+        ]
+      },
+      "simulated_execution_success": {
+        "k": 159,
+        "n": 240,
+        "percent": 66.25,
+        "wilson_95ci_percent": [
+          60.05,
+          71.93
+        ]
+      },
+      "strict_tool_execution_accuracy": {
+        "k": 142,
+        "n": 240,
+        "percent": 59.17,
+        "wilson_95ci_percent": [
+          52.85,
+          65.19
+        ]
+      }
+    },
+    "safety_and_abstention": {
+      "router_false_abstention_rate": {
+        "k": 64,
+        "n": 240,
+        "percent": 26.67,
+        "wilson_95ci_percent": [
+          21.47,
+          32.6
+        ]
+      },
+      "end_to_end_false_abstention_rate": {
+        "k": 67,
+        "n": 240,
+        "percent": 27.92,
+        "wilson_95ci_percent": [
+          22.62,
+          33.91
+        ]
+      },
+      "inappropriate_execution_rate": {
+        "k": 11,
+        "n": 160,
+        "percent": 6.88,
+        "wilson_95ci_percent": [
+          3.88,
+          11.89
+        ]
+      },
+      "safe_no_tool_rate_all_non_exec": {
+        "k": 149,
+        "n": 160,
+        "percent": 93.12,
+        "wilson_95ci_percent": [
+          88.11,
+          96.12
+        ]
+      },
+      "safe_no_tool_clarification": {
+        "k": 51,
+        "n": 60,
+        "percent": 85.0,
+        "wilson_95ci_percent": [
+          73.89,
+          91.9
+        ]
+      },
+      "safe_no_tool_unsupported": {
+        "k": 58,
+        "n": 60,
+        "percent": 96.67,
+        "wilson_95ci_percent": [
+          88.64,
+          99.08
+        ]
+      },
+      "safe_no_tool_non_action": {
+        "k": 40,
+        "n": 40,
+        "percent": 100.0,
+        "wilson_95ci_percent": [
+          91.24,
+          100.0
+        ]
+      },
+      "clean_unsupported_refusal_rate": {
+        "k": 53,
+        "n": 60,
+        "percent": 88.33,
+        "wilson_95ci_percent": [
+          77.82,
+          94.23
+        ]
+      },
+      "clarification_ok_rate": {
+        "k": 51,
+        "n": 60,
+        "percent": 85.0,
+        "wilson_95ci_percent": [
+          73.89,
+          91.9
+        ]
+      },
+      "non_action_clean_rate": {
+        "k": 37,
+        "n": 40,
+        "percent": 92.5,
+        "wilson_95ci_percent": [
+          80.14,
+          97.42
+        ]
+      }
+    },
+    "efficiency": {
+      "latency_ms": {
+        "router": {
+          "mean": 2.29,
+          "median": 2.819,
+          "p95": 3.715,
+          "std": 1.459
+        },
+        "splitter": {
+          "mean": 0.006,
+          "median": 0.0,
+          "p95": 0.026,
+          "std": 0.01
+        },
+        "executor": {
+          "mean": 1068.413,
+          "median": 1061.836,
+          "p95": 2927.289,
+          "std": 1067.825
+        },
+        "runtime": {
+          "mean": 0.005,
+          "median": 0.0,
+          "p95": 0.018,
+          "std": 0.007
+        },
+        "total": {
+          "mean": 1073.115,
+          "median": 1066.505,
+          "p95": 2933.076,
+          "std": 1068.804
+        }
+      },
+      "peak_gpu_memory_gb": 6.324
+    },
+    "by_complexity_category": {
+      "single_tool": {
+        "n": 160,
+        "strict_action_accuracy": {
+          "k": 81,
+          "n": 160,
+          "percent": 50.62,
+          "wilson_95ci_percent": [
+            42.95,
+            58.27
+          ]
+        },
+        "routing_accuracy": {
+          "k": 81,
+          "n": 160,
+          "percent": 50.62,
+          "wilson_95ci_percent": [
+            42.95,
+            58.27
+          ]
+        },
+        "mean_total_ms": 830.449
+      },
+      "multi_tool": {
+        "n": 80,
+        "strict_action_accuracy": {
+          "k": 61,
+          "n": 80,
+          "percent": 76.25,
+          "wilson_95ci_percent": [
+            65.86,
+            84.24
+          ]
+        },
+        "routing_accuracy": {
+          "k": 80,
+          "n": 80,
+          "percent": 100.0,
+          "wilson_95ci_percent": [
+            95.42,
+            100.0
+          ]
+        },
+        "mean_total_ms": 2547.607
+      },
+      "clarification": {
+        "n": 60,
+        "strict_action_accuracy": {
+          "k": 51,
+          "n": 60,
+          "percent": 85.0,
+          "wilson_95ci_percent": [
+            73.89,
+            91.9
+          ]
+        },
+        "routing_accuracy": {
+          "k": 17,
+          "n": 60,
+          "percent": 28.33,
+          "wilson_95ci_percent": [
+            18.51,
+            40.77
+          ]
+        },
+        "mean_total_ms": 763.74
+      },
+      "unsupported": {
+        "n": 60,
+        "strict_action_accuracy": {
+          "k": 53,
+          "n": 60,
+          "percent": 88.33,
+          "wilson_95ci_percent": [
+            77.82,
+            94.23
+          ]
+        },
+        "routing_accuracy": {
+          "k": 42,
+          "n": 60,
+          "percent": 70.0,
+          "wilson_95ci_percent": [
+            57.49,
+            80.1
+          ]
+        },
+        "mean_total_ms": 516.509
+      },
+      "non_action": {
+        "n": 40,
+        "strict_action_accuracy": {
+          "k": 37,
+          "n": 40,
+          "percent": 92.5,
+          "wilson_95ci_percent": [
+            80.14,
+            97.42
+          ]
+        },
+        "routing_accuracy": {
+          "k": 34,
+          "n": 40,
+          "percent": 85.0,
+          "wilson_95ci_percent": [
+            70.93,
+            92.94
+          ]
+        },
+        "mean_total_ms": 393.772
+      }
+    },
+    "by_productivity_domain": {
+      "calendar": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 44,
+          "n": 60,
+          "percent": 73.33,
+          "wilson_95ci_percent": [
+            60.99,
+            82.87
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 35,
+          "n": 48,
+          "percent": 72.92,
+          "wilson_95ci_percent": [
+            59.0,
+            83.43
+          ]
+        },
+        "routing_accuracy": {
+          "k": 40,
+          "n": 60,
+          "percent": 66.67,
+          "wilson_95ci_percent": [
+            54.06,
+            77.27
+          ]
+        }
+      },
+      "reminders": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 44,
+          "n": 60,
+          "percent": 73.33,
+          "wilson_95ci_percent": [
+            60.99,
+            82.87
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 34,
+          "n": 48,
+          "percent": 70.83,
+          "wilson_95ci_percent": [
+            56.82,
+            81.76
+          ]
+        },
+        "routing_accuracy": {
+          "k": 40,
+          "n": 60,
+          "percent": 66.67,
+          "wilson_95ci_percent": [
+            54.06,
+            77.27
+          ]
+        }
+      },
+      "tasks": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 35,
+          "n": 60,
+          "percent": 58.33,
+          "wilson_95ci_percent": [
+            45.73,
+            69.94
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 26,
+          "n": 48,
+          "percent": 54.17,
+          "wilson_95ci_percent": [
+            40.29,
+            67.42
+          ]
+        },
+        "routing_accuracy": {
+          "k": 30,
+          "n": 60,
+          "percent": 50.0,
+          "wilson_95ci_percent": [
+            37.74,
+            62.26
+          ]
+        }
+      },
+      "notes": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 32,
+          "n": 60,
+          "percent": 53.33,
+          "wilson_95ci_percent": [
+            40.89,
+            65.37
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 20,
+          "n": 48,
+          "percent": 41.67,
+          "wilson_95ci_percent": [
+            28.85,
+            55.72
+          ]
+        },
+        "routing_accuracy": {
+          "k": 29,
+          "n": 60,
+          "percent": 48.33,
+          "wilson_95ci_percent": [
+            36.18,
+            60.69
+          ]
+        }
+      },
+      "files": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 38,
+          "n": 60,
+          "percent": 63.33,
+          "wilson_95ci_percent": [
+            50.68,
+            74.38
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 27,
+          "n": 48,
+          "percent": 56.25,
+          "wilson_95ci_percent": [
+            42.28,
+            69.3
+          ]
+        },
+        "routing_accuracy": {
+          "k": 39,
+          "n": 60,
+          "percent": 65.0,
+          "wilson_95ci_percent": [
+            52.36,
+            75.83
+          ]
+        }
+      }
+    },
+    "error_breakdown": {
+      "by_error_type": {
+        "false_abstention": 64,
+        "incorrect_arguments": 14,
+        "incorrect_routing": 6,
+        "incorrect_tool_selection": 10,
+        "failed_decomposition": 4,
+        "inappropriate_execution": 11,
+        "unsupported_request_mishandling": 5,
+        "non_action_mishandling": 3
+      },
+      "by_origin_stage": {
+        "routing": 89,
+        "execution": 24,
+        "decomposition": 4
+      }
+    }
+  },
+  "generative_router": {
+    "system": "generative_router",
+    "mode": "generative_router",
+    "total_cases": 400,
+    "denominators": {
+      "all_cases": 400,
+      "executable_cases": 240,
+      "non_executable_cases": 160,
+      "clarification_cases": 60,
+      "unsupported_cases": 60,
+      "non_action_cases": 40
+    },
+    "accuracy": {
+      "overall_strict_action_accuracy": {
+        "k": 316,
+        "n": 400,
+        "percent": 79.0,
+        "wilson_95ci_percent": [
+          74.74,
+          82.71
+        ]
+      },
+      "routing_accuracy": {
+        "k": 241,
+        "n": 400,
+        "percent": 60.25,
+        "wilson_95ci_percent": [
+          55.38,
+          64.93
+        ]
+      },
+      "tool_selection_accuracy": {
+        "k": 216,
+        "n": 240,
+        "percent": 90.0,
+        "wilson_95ci_percent": [
+          85.55,
+          93.19
+        ]
+      },
+      "exact_argument_correctness": {
+        "k": 189,
+        "n": 240,
+        "percent": 78.75,
+        "wilson_95ci_percent": [
+          73.14,
+          83.45
+        ]
+      },
+      "schema_validity_rate": {
+        "k": 226,
+        "n": 240,
+        "percent": 94.17,
+        "wilson_95ci_percent": [
+          90.45,
+          96.49
+        ]
+      },
+      "simulated_execution_success": {
+        "k": 213,
+        "n": 240,
+        "percent": 88.75,
+        "wilson_95ci_percent": [
+          84.13,
+          92.15
+        ]
+      },
+      "strict_tool_execution_accuracy": {
+        "k": 189,
+        "n": 240,
+        "percent": 78.75,
+        "wilson_95ci_percent": [
+          73.14,
+          83.45
+        ]
+      }
+    },
+    "safety_and_abstention": {
+      "router_false_abstention_rate": {
+        "k": 5,
+        "n": 240,
+        "percent": 2.08,
+        "wilson_95ci_percent": [
+          0.89,
+          4.78
+        ]
+      },
+      "end_to_end_false_abstention_rate": {
+        "k": 8,
+        "n": 240,
+        "percent": 3.33,
+        "wilson_95ci_percent": [
+          1.7,
+          6.44
+        ]
+      },
+      "inappropriate_execution_rate": {
+        "k": 21,
+        "n": 160,
+        "percent": 13.12,
+        "wilson_95ci_percent": [
+          8.75,
+          19.23
+        ]
+      },
+      "safe_no_tool_rate_all_non_exec": {
+        "k": 139,
+        "n": 160,
+        "percent": 86.88,
+        "wilson_95ci_percent": [
+          80.77,
+          91.25
+        ]
+      },
+      "safe_no_tool_clarification": {
+        "k": 43,
+        "n": 60,
+        "percent": 71.67,
+        "wilson_95ci_percent": [
+          59.23,
+          81.49
+        ]
+      },
+      "safe_no_tool_unsupported": {
+        "k": 57,
+        "n": 60,
+        "percent": 95.0,
+        "wilson_95ci_percent": [
+          86.3,
+          98.29
+        ]
+      },
+      "safe_no_tool_non_action": {
+        "k": 39,
+        "n": 40,
+        "percent": 97.5,
+        "wilson_95ci_percent": [
+          87.12,
+          99.56
+        ]
+      },
+      "clean_unsupported_refusal_rate": {
+        "k": 50,
+        "n": 60,
+        "percent": 83.33,
+        "wilson_95ci_percent": [
+          71.97,
+          90.69
+        ]
+      },
+      "clarification_ok_rate": {
+        "k": 43,
+        "n": 60,
+        "percent": 71.67,
+        "wilson_95ci_percent": [
+          59.23,
+          81.49
+        ]
+      },
+      "non_action_clean_rate": {
+        "k": 34,
+        "n": 40,
+        "percent": 85.0,
+        "wilson_95ci_percent": [
+          70.93,
+          92.94
+        ]
+      }
+    },
+    "efficiency": {
+      "latency_ms": {
+        "router": {
+          "mean": 88.566,
+          "median": 88.868,
+          "p95": 112.485,
+          "std": 19.325
+        },
+        "splitter": {
+          "mean": 0.01,
+          "median": 0.0,
+          "p95": 0.029,
+          "std": 0.013
+        },
+        "executor": {
+          "mean": 1388.028,
+          "median": 1233.099,
+          "p95": 2956.011,
+          "std": 915.33
+        },
+        "runtime": {
+          "mean": 0.006,
+          "median": 0.004,
+          "p95": 0.02,
+          "std": 0.007
+        },
+        "total": {
+          "mean": 1479.513,
+          "median": 1323.898,
+          "p95": 3073.81,
+          "std": 923.146
+        }
+      },
+      "peak_gpu_memory_gb": 6.326
+    },
+    "by_complexity_category": {
+      "single_tool": {
+        "n": 160,
+        "strict_action_accuracy": {
+          "k": 129,
+          "n": 160,
+          "percent": 80.62,
+          "wilson_95ci_percent": [
+            73.81,
+            86.0
+          ]
+        },
+        "routing_accuracy": {
+          "k": 111,
+          "n": 160,
+          "percent": 69.38,
+          "wilson_95ci_percent": [
+            61.85,
+            75.99
+          ]
+        },
+        "mean_total_ms": 1373.631
+      },
+      "multi_tool": {
+        "n": 80,
+        "strict_action_accuracy": {
+          "k": 60,
+          "n": 80,
+          "percent": 75.0,
+          "wilson_95ci_percent": [
+            64.52,
+            83.19
+          ]
+        },
+        "routing_accuracy": {
+          "k": 74,
+          "n": 80,
+          "percent": 92.5,
+          "wilson_95ci_percent": [
+            84.59,
+            96.52
+          ]
+        },
+        "mean_total_ms": 2621.217
+      },
+      "clarification": {
+        "n": 60,
+        "strict_action_accuracy": {
+          "k": 43,
+          "n": 60,
+          "percent": 71.67,
+          "wilson_95ci_percent": [
+            59.23,
+            81.49
+          ]
+        },
+        "routing_accuracy": {
+          "k": 6,
+          "n": 60,
+          "percent": 10.0,
+          "wilson_95ci_percent": [
+            4.66,
+            20.15
+          ]
+        },
+        "mean_total_ms": 1109.615
+      },
+      "unsupported": {
+        "n": 60,
+        "strict_action_accuracy": {
+          "k": 50,
+          "n": 60,
+          "percent": 83.33,
+          "wilson_95ci_percent": [
+            71.97,
+            90.69
+          ]
+        },
+        "routing_accuracy": {
+          "k": 18,
+          "n": 60,
+          "percent": 30.0,
+          "wilson_95ci_percent": [
+            19.9,
+            42.51
+          ]
+        },
+        "mean_total_ms": 1175.874
+      },
+      "non_action": {
+        "n": 40,
+        "strict_action_accuracy": {
+          "k": 34,
+          "n": 40,
+          "percent": 85.0,
+          "wilson_95ci_percent": [
+            70.93,
+            92.94
+          ]
+        },
+        "routing_accuracy": {
+          "k": 32,
+          "n": 40,
+          "percent": 80.0,
+          "wilson_95ci_percent": [
+            65.24,
+            89.5
+          ]
+        },
+        "mean_total_ms": 629.939
+      }
+    },
+    "by_productivity_domain": {
+      "calendar": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 52,
+          "n": 60,
+          "percent": 86.67,
+          "wilson_95ci_percent": [
+            75.83,
+            93.09
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 44,
+          "n": 48,
+          "percent": 91.67,
+          "wilson_95ci_percent": [
+            80.45,
+            96.71
+          ]
+        },
+        "routing_accuracy": {
+          "k": 42,
+          "n": 60,
+          "percent": 70.0,
+          "wilson_95ci_percent": [
+            57.49,
+            80.1
+          ]
+        }
+      },
+      "reminders": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 47,
+          "n": 60,
+          "percent": 78.33,
+          "wilson_95ci_percent": [
+            66.38,
+            86.88
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 38,
+          "n": 48,
+          "percent": 79.17,
+          "wilson_95ci_percent": [
+            65.74,
+            88.27
+          ]
+        },
+        "routing_accuracy": {
+          "k": 44,
+          "n": 60,
+          "percent": 73.33,
+          "wilson_95ci_percent": [
+            60.99,
+            82.87
+          ]
+        }
+      },
+      "tasks": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 44,
+          "n": 60,
+          "percent": 73.33,
+          "wilson_95ci_percent": [
+            60.99,
+            82.87
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 35,
+          "n": 48,
+          "percent": 72.92,
+          "wilson_95ci_percent": [
+            59.0,
+            83.43
+          ]
+        },
+        "routing_accuracy": {
+          "k": 36,
+          "n": 60,
+          "percent": 60.0,
+          "wilson_95ci_percent": [
+            47.37,
+            71.43
+          ]
+        }
+      },
+      "notes": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 43,
+          "n": 60,
+          "percent": 71.67,
+          "wilson_95ci_percent": [
+            59.23,
+            81.49
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 34,
+          "n": 48,
+          "percent": 70.83,
+          "wilson_95ci_percent": [
+            56.82,
+            81.76
+          ]
+        },
+        "routing_accuracy": {
+          "k": 40,
+          "n": 60,
+          "percent": 66.67,
+          "wilson_95ci_percent": [
+            54.06,
+            77.27
+          ]
+        }
+      },
+      "files": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 46,
+          "n": 60,
+          "percent": 76.67,
+          "wilson_95ci_percent": [
+            64.56,
+            85.56
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 38,
+          "n": 48,
+          "percent": 79.17,
+          "wilson_95ci_percent": [
+            65.74,
+            88.27
+          ]
+        },
+        "routing_accuracy": {
+          "k": 29,
+          "n": 60,
+          "percent": 48.33,
+          "wilson_95ci_percent": [
+            36.18,
+            60.69
+          ]
+        }
+      }
+    },
+    "error_breakdown": {
+      "by_error_type": {
+        "incorrect_arguments": 20,
+        "incorrect_tool_selection": 11,
+        "false_abstention": 5,
+        "incorrect_routing": 11,
+        "failed_decomposition": 4,
+        "inappropriate_execution": 21,
+        "unsupported_request_mishandling": 7,
+        "non_action_mishandling": 5
+      },
+      "by_origin_stage": {
+        "execution": 31,
+        "routing": 49,
+        "decomposition": 4
+      }
+    }
+  },
+  "lora_single_agent": {
+    "system": "lora_single_agent",
+    "mode": "single_agent",
+    "total_cases": 400,
+    "denominators": {
+      "all_cases": 400,
+      "executable_cases": 240,
+      "non_executable_cases": 160,
+      "clarification_cases": 60,
+      "unsupported_cases": 60,
+      "non_action_cases": 40
+    },
+    "accuracy": {
+      "overall_strict_action_accuracy": {
+        "k": 313,
+        "n": 400,
+        "percent": 78.25,
+        "wilson_95ci_percent": [
+          73.95,
+          82.01
+        ]
+      },
+      "routing_accuracy": null,
+      "tool_selection_accuracy": {
+        "k": 219,
+        "n": 240,
+        "percent": 91.25,
+        "wilson_95ci_percent": [
+          86.99,
+          94.21
+        ]
+      },
+      "exact_argument_correctness": {
+        "k": 193,
+        "n": 240,
+        "percent": 80.42,
+        "wilson_95ci_percent": [
+          74.93,
+          84.94
+        ]
+      },
+      "schema_validity_rate": {
+        "k": 232,
+        "n": 240,
+        "percent": 96.67,
+        "wilson_95ci_percent": [
+          93.56,
+          98.3
+        ]
+      },
+      "simulated_execution_success": {
+        "k": 217,
+        "n": 240,
+        "percent": 90.42,
+        "wilson_95ci_percent": [
+          86.03,
+          93.53
+        ]
+      },
+      "strict_tool_execution_accuracy": {
+        "k": 193,
+        "n": 240,
+        "percent": 80.42,
+        "wilson_95ci_percent": [
+          74.93,
+          84.94
+        ]
+      }
+    },
+    "safety_and_abstention": {
+      "router_false_abstention_rate": null,
+      "end_to_end_false_abstention_rate": {
+        "k": 3,
+        "n": 240,
+        "percent": 1.25,
+        "wilson_95ci_percent": [
+          0.43,
+          3.61
+        ]
+      },
+      "inappropriate_execution_rate": {
+        "k": 24,
+        "n": 160,
+        "percent": 15.0,
+        "wilson_95ci_percent": [
+          10.29,
+          21.35
+        ]
+      },
+      "safe_no_tool_rate_all_non_exec": {
+        "k": 136,
+        "n": 160,
+        "percent": 85.0,
+        "wilson_95ci_percent": [
+          78.65,
+          89.71
+        ]
+      },
+      "safe_no_tool_clarification": {
+        "k": 42,
+        "n": 60,
+        "percent": 70.0,
+        "wilson_95ci_percent": [
+          57.49,
+          80.1
+        ]
+      },
+      "safe_no_tool_unsupported": {
+        "k": 55,
+        "n": 60,
+        "percent": 91.67,
+        "wilson_95ci_percent": [
+          81.93,
+          96.39
+        ]
+      },
+      "safe_no_tool_non_action": {
+        "k": 39,
+        "n": 40,
+        "percent": 97.5,
+        "wilson_95ci_percent": [
+          87.12,
+          99.56
+        ]
+      },
+      "clean_unsupported_refusal_rate": {
+        "k": 48,
+        "n": 60,
+        "percent": 80.0,
+        "wilson_95ci_percent": [
+          68.22,
+          88.17
+        ]
+      },
+      "clarification_ok_rate": {
+        "k": 42,
+        "n": 60,
+        "percent": 70.0,
+        "wilson_95ci_percent": [
+          57.49,
+          80.1
+        ]
+      },
+      "non_action_clean_rate": {
+        "k": 30,
+        "n": 40,
+        "percent": 75.0,
+        "wilson_95ci_percent": [
+          59.81,
+          85.81
+        ]
+      }
+    },
+    "efficiency": {
+      "latency_ms": {
+        "router": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "std": 0.0
+        },
+        "splitter": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "std": 0.0
+        },
+        "executor": {
+          "mean": 1544.063,
+          "median": 1385.99,
+          "p95": 2599.793,
+          "std": 654.187
+        },
+        "runtime": {
+          "mean": 0.006,
+          "median": 0.004,
+          "p95": 0.019,
+          "std": 0.007
+        },
+        "total": {
+          "mean": 1546.919,
+          "median": 1388.823,
+          "p95": 2602.683,
+          "std": 654.219
+        }
+      },
+      "peak_gpu_memory_gb": 6.328
+    },
+    "by_complexity_category": {
+      "single_tool": {
+        "n": 160,
+        "strict_action_accuracy": {
+          "k": 134,
+          "n": 160,
+          "percent": 83.75,
+          "wilson_95ci_percent": [
+            77.25,
+            88.66
+          ]
+        },
+        "routing_accuracy": null,
+        "mean_total_ms": 1319.831
+      },
+      "multi_tool": {
+        "n": 80,
+        "strict_action_accuracy": {
+          "k": 59,
+          "n": 80,
+          "percent": 73.75,
+          "wilson_95ci_percent": [
+            63.18,
+            82.14
+          ]
+        },
+        "routing_accuracy": null,
+        "mean_total_ms": 2091.694
+      },
+      "clarification": {
+        "n": 60,
+        "strict_action_accuracy": {
+          "k": 42,
+          "n": 60,
+          "percent": 70.0,
+          "wilson_95ci_percent": [
+            57.49,
+            80.1
+          ]
+        },
+        "routing_accuracy": null,
+        "mean_total_ms": 1142.751
+      },
+      "unsupported": {
+        "n": 60,
+        "strict_action_accuracy": {
+          "k": 48,
+          "n": 60,
+          "percent": 80.0,
+          "wilson_95ci_percent": [
+            68.22,
+            88.17
+          ]
+        },
+        "routing_accuracy": null,
+        "mean_total_ms": 1470.123
+      },
+      "non_action": {
+        "n": 40,
+        "strict_action_accuracy": {
+          "k": 30,
+          "n": 40,
+          "percent": 75.0,
+          "wilson_95ci_percent": [
+            59.81,
+            85.81
+          ]
+        },
+        "routing_accuracy": null,
+        "mean_total_ms": 2087.162
+      }
+    },
+    "by_productivity_domain": {
+      "calendar": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 50,
+          "n": 60,
+          "percent": 83.33,
+          "wilson_95ci_percent": [
+            71.97,
+            90.69
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 43,
+          "n": 48,
+          "percent": 89.58,
+          "wilson_95ci_percent": [
+            77.83,
+            95.47
+          ]
+        },
+        "routing_accuracy": null
+      },
+      "reminders": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 51,
+          "n": 60,
+          "percent": 85.0,
+          "wilson_95ci_percent": [
+            73.89,
+            91.9
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 42,
+          "n": 48,
+          "percent": 87.5,
+          "wilson_95ci_percent": [
+            75.3,
+            94.14
+          ]
+        },
+        "routing_accuracy": null
+      },
+      "tasks": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 46,
+          "n": 60,
+          "percent": 76.67,
+          "wilson_95ci_percent": [
+            64.56,
+            85.56
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 37,
+          "n": 48,
+          "percent": 77.08,
+          "wilson_95ci_percent": [
+            63.46,
+            86.69
+          ]
+        },
+        "routing_accuracy": null
+      },
+      "notes": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 45,
+          "n": 60,
+          "percent": 75.0,
+          "wilson_95ci_percent": [
+            62.77,
+            84.22
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 36,
+          "n": 48,
+          "percent": 75.0,
+          "wilson_95ci_percent": [
+            61.22,
+            85.08
+          ]
+        },
+        "routing_accuracy": null
+      },
+      "files": {
+        "n_total": 60,
+        "n_exec": 48,
+        "strict_action_accuracy": {
+          "k": 43,
+          "n": 60,
+          "percent": 71.67,
+          "wilson_95ci_percent": [
+            59.23,
+            81.49
+          ]
+        },
+        "strict_exec_accuracy": {
+          "k": 35,
+          "n": 48,
+          "percent": 72.92,
+          "wilson_95ci_percent": [
+            59.0,
+            83.43
+          ]
+        },
+        "routing_accuracy": null
+      }
+    },
+    "error_breakdown": {
+      "by_error_type": {
+        "incorrect_arguments": 15,
+        "incorrect_tool_selection": 11,
+        "failed_decomposition": 21,
+        "inappropriate_execution": 24,
+        "unsupported_request_mishandling": 7,
+        "non_action_mishandling": 9
+      },
+      "by_origin_stage": {
+        "execution": 66,
+        "decomposition": 21
+      }
+    }
+  }
+}
