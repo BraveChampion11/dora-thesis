@@ -1,0 +1,85 @@
+%======================================================================
+\appendix
+\chapter*{APPENDICES}
+\addcontentsline{toc}{chapter}{APPENDICES}
+%======================================================================
+
+%======================================================================
+\chapter{Canonical 25-Tool Schema Specification}
+\label{app:tools}
+%======================================================================
+
+\noindent Table~\ref{tab:app_tools} lists all $25$ local tools registered in \texttt{evaluation/schemas/tool\_schemas.py} across five personal productivity domains and executed in memory by \texttt{SimulatedToolRuntime}. Destructive tools flagged with \texttt{requires\_approval=True} in \texttt{dora/pipeline.py} are marked with $^\dagger$.
+
+\begin{table}[ht]
+\centering
+\caption[Canonical 25 productivity tools and argument schemas]{Canonical 25 productivity tools, required arguments, and optional arguments (\texttt{evaluation/schemas/tool\_schemas.py}).}
+\label{tab:app_tools}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{l l X X}
+\toprule
+\textbf{Domain} & \textbf{Tool Name} & \textbf{Required Arguments} & \textbf{Optional Arguments} \\
+\midrule
+Calendar & \texttt{create\_event} & \texttt{title}, \texttt{date}, \texttt{time} & \texttt{description}, \texttt{location} \\
+Calendar & \texttt{list\_events} & --- & \texttt{date} \\
+Calendar & \texttt{update\_event} & \texttt{event\_id} & \texttt{title}, \texttt{date}, \texttt{time}, \texttt{description}, \texttt{location} \\
+Calendar & \texttt{delete\_event}\,$^\dagger$ & \texttt{event\_id} & --- \\
+Calendar & \texttt{search\_events} & \texttt{query} & \texttt{date} \\
+\midrule
+Reminders & \texttt{create\_reminder} & \texttt{title}, \texttt{date}, \texttt{time} & \texttt{description} \\
+Reminders & \texttt{list\_reminders} & --- & \texttt{date} \\
+Reminders & \texttt{update\_reminder} & \texttt{reminder\_id} & \texttt{title}, \texttt{date}, \texttt{time}, \texttt{description} \\
+Reminders & \texttt{complete\_reminder} & \texttt{reminder\_id} & --- \\
+Reminders & \texttt{delete\_reminder}\,$^\dagger$ & \texttt{reminder\_id} & --- \\
+\midrule
+Notes & \texttt{create\_note} & \texttt{title}, \texttt{content} & --- \\
+Notes & \texttt{read\_note} & \texttt{note\_id} & --- \\
+Notes & \texttt{update\_note} & \texttt{note\_id} & \texttt{title}, \texttt{content} \\
+Notes & \texttt{delete\_note}\,$^\dagger$ & \texttt{note\_id} & --- \\
+Notes & \texttt{search\_notes} & \texttt{query} & --- \\
+\midrule
+Tasks & \texttt{create\_task} & \texttt{title} & \texttt{description}, \texttt{due\_date}, \texttt{priority} \\
+Tasks & \texttt{list\_tasks} & --- & \texttt{priority} \\
+Tasks & \texttt{update\_task} & \texttt{task\_id} & \texttt{title}, \texttt{description}, \texttt{due\_date}, \texttt{priority} \\
+Tasks & \texttt{complete\_task} & \texttt{task\_id} & --- \\
+Tasks & \texttt{delete\_task}\,$^\dagger$ & \texttt{task\_id} & --- \\
+\midrule
+Files & \texttt{list\_files} & --- & \texttt{directory} \\
+Files & \texttt{search\_files} & \texttt{query} & \texttt{directory}, \texttt{file\_type} \\
+Files & \texttt{read\_file} & \texttt{file\_path} & --- \\
+Files & \texttt{move\_file}\,$^\dagger$ & \texttt{source\_path}, \texttt{destination\_path} & --- \\
+Files & \texttt{rename\_file}\,$^\dagger$ & \texttt{file\_path}, \texttt{new\_name} & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\chapter{Result Traceability and Reproducibility Artifacts}
+\label{app:traceability}
+%======================================================================
+
+\noindent Every empirical table and figure in Chapters~\ref{chap:methodology} and~\ref{chap:results} traces to a saved file in the DORA repository (Table~\ref{tab:app_trace}).
+
+\begin{table}[ht]
+\centering
+\caption{Traceability matrix linking reported experiments to scripts, result logs, and generated visuals.}
+\label{tab:app_trace}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\toprule
+\textbf{Experiment / Table} & \textbf{Producing Script} & \textbf{Authoritative Result File(s)} & \textbf{Figure} \\
+\midrule
+Hardware \& software env. & \texttt{scripts/\allowbreak{}log\_\allowbreak{}env.py} & \texttt{results/\allowbreak{}env.json} & --- \\
+QLoRA training (Epochs 1--3) & \texttt{training/\allowbreak{}train\_\allowbreak{}dora\_\allowbreak{}lora\_\allowbreak{}fixed.py} & \texttt{checkpoints/\allowbreak{}dora\_\allowbreak{}lora/\allowbreak{}epoch\_\allowbreak{}history.json} & Fig.~\ref{fig:train_loss} \\
+Standalone executor (\texttt{unified\_v2}) & \texttt{evaluation/\allowbreak{}evaluate\_\allowbreak{}lora\_\allowbreak{}qwen.py} & \texttt{results/\allowbreak{}unified\_\allowbreak{}v2/\allowbreak{}*/\allowbreak{}*\_\allowbreak{}metrics.json} & Fig.~\ref{fig:exec_bars} \\
+Step 2 validation threshold sweep & \texttt{scripts/\allowbreak{}step2\_\allowbreak{}threshold\_\allowbreak{}decision.py} & \texttt{results/\allowbreak{}router/\allowbreak{}threshold\_\allowbreak{}decision\_\allowbreak{}step2\_\allowbreak{}v6.json} & Fig.~\ref{fig:thresh_sweep} \\
+Step 4 linear-head CV & \texttt{scripts/\allowbreak{}step4\_\allowbreak{}linear\_\allowbreak{}head\_\allowbreak{}experiment.py} & \texttt{results/\allowbreak{}router/\allowbreak{}linear\_\allowbreak{}head\_\allowbreak{}experiment\_\allowbreak{}v1/\allowbreak{}*.json} & \emph{Table only} \\
+Centroid-dilution study (val only) & \texttt{scripts/\allowbreak{}run\_\allowbreak{}router\_\allowbreak{}architecture\_\allowbreak{}experiment.py} & \texttt{results/\allowbreak{}router/\allowbreak{}router\_\allowbreak{}architecture\_\allowbreak{}experiment\_\allowbreak{}v1/\allowbreak{}experiment\_\allowbreak{}results.json} & Fig.~\ref{fig:thresh_sweep} \\
+Human review \& kappa reliability & \texttt{scripts/\allowbreak{}analyze\_\allowbreak{}human\_\allowbreak{}review\_\allowbreak{}v6.py} & \texttt{results/\allowbreak{}router/\allowbreak{}human\_\allowbreak{}review\_\allowbreak{}analysis\_\allowbreak{}v6.json} & \emph{Table only} \\
+Frozen \texttt{v6\_final} non-MiniLM routers & \texttt{evaluation/\allowbreak{}evaluate\_\allowbreak{}router.py} & \texttt{results/\allowbreak{}router/\allowbreak{}router\_\allowbreak{}eval\_\allowbreak{}test\_\allowbreak{}v6\_\allowbreak{}final.json} & Figs.~\ref{fig:conf_clinc}--\ref{fig:lat_indomain} \\
+Final \texttt{v7} router \& pipeline tests & \texttt{scripts/\allowbreak{}run\_\allowbreak{}final\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}v7.py} & \texttt{results/\allowbreak{}final\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}v7\_\allowbreak{}candidate/\allowbreak{}*.json} & Figs.~\ref{fig:conf_clinc}--\ref{fig:pipe_gen45} \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,297 @@
+%======================================================================
+\chapter{Experiments and Results}
+\label{chap:results}
+%======================================================================
+
+\noindent Every metric, confidence interval, and chart in this chapter traces directly to saved JSON/CSV logs and programmatic Matplotlib outputs in the repository. Out-of-scope (\texttt{clinc150}) and in-domain (\texttt{constructed\_in\_domain}) router cohorts, as well as validation and frozen test splits, are reported separately and never pooled into a single accuracy headline. Experiments reported in tabular form link directly to their authoritative JSON/CSV logs.
+
+%----------------------------------------------------------------------
+\section{Function-Call Executor Training and Standalone Evaluation}
+%----------------------------------------------------------------------
+
+\noindent Figure~\ref{fig:train_loss} plots training and validation cross-entropy loss across $3$ QLoRA epochs on \texttt{dora\_train.jsonl} ($n=640$) and \texttt{dora\_validation.jsonl} ($n=80$). Epoch~$1$ achieved the minimum validation loss ($0.126408$, train loss $0.205866$ at $80$ optimizer steps) before Epochs~$2$ and $3$ overfit ($0.190447$ and $0.199075$ validation loss). The Epoch-1 adapter (\texttt{checkpoints/dora\_lora/best\_adapter}) was selected for all LoRA experiments.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.78\textwidth]{figures/fig1_training_val_loss.pdf}
+    \caption[Training and validation loss across QLoRA Epochs 1--3]{Training and validation loss across Epochs~1--3 (\texttt{outputs/figures/fig1\_training\_val\_loss.pdf}, source: \texttt{checkpoints/dora\_lora/epoch\_history.json}). Best checkpoint saved at Epoch~1 ($\text{val loss}=0.1264$).}
+    \label{fig:train_loss}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption[Standalone executor evaluation using unified strict scorer]{Standalone executor evaluation using unified strict scorer (\texttt{unified\_v2}, \texttt{float16} inference; source: \texttt{results/unified\_v2/}).}
+\label{tab:standalone_exec}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l *{9}{r}@{}}
+\toprule
+\textbf{Dataset} & \textbf{Model} & \textbf{Tool} & \textbf{Req} & \textbf{Exact} & \textbf{Schema} & \textbf{Clar.} & \textbf{Unsup.} & \textbf{Safe} & \textbf{Overall} & \textbf{VRAM} \\
+ &  & \textbf{Sel.} & \textbf{Args} & \textbf{Args} & \textbf{Valid} & \textbf{?} & \textbf{Clean} & \textbf{No-Tool} & \textbf{Strict} & \textbf{(GB)} \\
+\midrule
+\texttt{base\_eval\_50} ($n=50$) & Base Qwen2.5-3B & $97.5$ & $70.0$ & $65.0$ & $80.0$ & $80.0$ & --- & $80.0$ & $68.0$ & $6.034$ \\
+\texttt{base\_eval\_50} ($n=50$) & Epoch-1 LoRA & $100.0$ & $80.0$ & $75.0$ & $95.0$ & $100.0$ & --- & $100.0$ & $\mathbf{80.0}$ & $6.324$ \\
+\texttt{dora\_test} ($n=80$) & Base Qwen2.5-3B & $100.0$ & $84.48$ & $75.86$ & $91.38$ & $100.0$ & $0.0$ & $95.45$ & $70.0$ & $6.035$ \\
+\texttt{dora\_test} ($n=80$) & Epoch-1 LoRA & $100.0$ & $100.0$ & $96.55$ & $96.55$ & $100.0$ & $\mathbf{20.0}$ & $100.0$ & $\mathbf{87.5}$ & $6.324$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\noindent Table~\ref{tab:standalone_exec} and Figure~\ref{fig:exec_bars} show that Epoch-1 QLoRA raises overall strict action accuracy from $68.0\%$ to $80.0\%$ on \texttt{base\_eval\_50} ($0.8553\text{ s} \to 1.2187\text{ s}$ mean latency) and from $70.0\%$ to $87.5\%$ on \texttt{dora\_test} ($1.0324\text{ s} \to 1.3711\text{ s}$). Two limitations must be disclosed: first, \texttt{dora\_test} ($n=80$) consists of paraphrases across only $13$ distinct scenarios; second, on the $10$ \texttt{unsupported} queries in \texttt{dora\_test}, Epoch-1 LoRA achieved only $20.0\%$ clean refusal ($80.0\%$ asked bogus missing-parameter questions instead of refusing cleanly, though without invoking tools: $100.0\%$ \texttt{safe\_no\_tool}).
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/fig2_base_vs_lora_executor.pdf}
+    \caption[Base Qwen2.5-3B vs.\ Epoch-1 LoRA strict executor performance]{Base Qwen2.5-3B vs.\ Epoch-1 LoRA strict executor performance (\texttt{outputs/figures/fig2\_base\_vs\_lora\_executor.pdf}, source: \texttt{results/unified\_v2/}).}
+    \label{fig:exec_bars}
+\end{figure}
+
+%----------------------------------------------------------------------
+\section{Validation-Only Threshold Decision and Router Architecture Study}
+%----------------------------------------------------------------------
+
+\noindent Using validation splits exclusively (\texttt{constructed\_in\_domain} val $n=30$, \texttt{clinc150} val $n=133$), Step~2 (\texttt{results/router/threshold\_decision\_step2\_v6.json}) evaluated retaining $\tau=0.30$ for \texttt{v1\_baseline}. Paired bootstrap ($n_{\text{boot}}=2{,}000$) confirmed that lowering $\tau$ to $0.25$ or $0.20$ yielded no statistically distinguishable gain on \texttt{constructed\_in\_domain} ($+0.0150$, CI $[-0.0718, +0.1137]$; $+0.0187$, CI $[-0.1101, +0.1508]$) while significantly degrading \texttt{clinc150} validation ($-0.0067$, CI $[-0.0135, -0.0013]$; $-0.0152$, CI $[-0.0250, -0.0068]$). Hence $\tau=0.30$ was retained for \texttt{v1\_baseline} (disclosing that the Macro-F1 selection rule was adopted after inspecting initial sweep trends).
+
+In Step~4 (\texttt{results/router/linear\_head\_experiment\_v1/linear\_head\_cv\_results\_v1.json}), 5-fold grouped cross-validation ($n=803$ items, $248$ deduplicated clusters) yielded slightly higher mean validation-track Macro-F1 for \texttt{LinearHeadRouterV1} ($0.4132$ vs.\ $0.3996$ for \texttt{v1\_baseline} at $0.30$, \texttt{dora\_train} OOF Macro-F1 $0.6603$), adopting it solely as an alternative comparator for frozen test (complete fold-level metrics are logged in \texttt{linear\_head\_cv\_results\_v1.json}).
+
+To address centroid dilution across the $39$ multi-domain \texttt{DIRECT} anchors, the validation-only architecture study (\texttt{results/router/router\_architecture\_experiment\_v1/}) tested five variants across \texttt{constructed\_in\_domain\_val} ($n=30$), \texttt{clinc150\_val} ($n=133$), and \texttt{dora\_synthetic\_val} ($n=80$). Table~\ref{tab:arch_val} summarizes the complete ablation results recorded in \texttt{experiment\_results.json}.
+
+\begin{table}[ht]
+\centering
+\caption[Validation-only centroid-dilution study]{Validation-only centroid-dilution study comparing \texttt{v1\_baseline} ($\tau=0.30$) and candidate \texttt{v2\_domain\_subcentroids} across thresholds (\texttt{results/router/router\_architecture\_experiment\_v1/experiment\_results.json}).}
+\label{tab:arch_val}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+\textbf{Variant ($\tau$)} & \textbf{In-Domain Val} ($n=30$) & \textbf{CLINC150 Val} ($n=133$) & \textbf{DORA Synth Val} ($n=80$) & \textbf{Paired Diff vs.\ \texttt{v1} ($0.30$)} \\
+ & Acc / MF1 / DirR / Inapp & Acc / MF1 / Inapp & Acc / MF1 / DirR & (In-Dom / CLINC / DORA Val) \\
+\midrule
+\texttt{v1\_baseline} ($0.30$) & $0.500 / 0.475 / 0.200 / 0.400$ & $0.947 / 0.324 / 4.55\%$ & $0.525 / 0.535 / 0.381$ & Reference \\
+\texttt{v2\_subcentroids} ($0.30$) & $0.667 / 0.667 / 0.700 / 0.400$ & $0.865 / 0.353 / 13.64\%$ & $0.688 / 0.727 / 0.833$ & $+0.192^* / +0.029 / +0.192^*$ \\
+\texttt{v2\_subcentroids} ($0.35$) & $0.667 / 0.667 / 0.700 / 0.400$ & $0.910 / 0.392 / 9.09\%$ & $0.625 / 0.689 / 0.714$ & $+0.192^* / +0.067 / +0.154^*$ \\
+\textbf{\texttt{v2\_subcentroids} ($0.40$)} & $0.633 / 0.633 / 0.600 / 0.400$ & $0.932 / 0.433 / 6.82\%$ & $0.625 / 0.689 / 0.714$ & $+0.158 / +0.108 / +0.154^*$ \\
+\texttt{v3\_max\_anchor} ($0.30$) & $0.633 / 0.634 / 0.600 / 0.400$ & $0.835 / 0.303 / 15.91\%$ & $0.650 / 0.605 / 0.762$ & $+0.159^* / -0.021^* / +0.070$ \\
+\texttt{v4\_neutral\_cond} ($0.30$) & $0.533 / 0.521 / 0.300 / 0.400$ & $0.925 / 0.454 / 7.58\%$ & $0.525 / 0.514 / 0.524$ & $+0.046 / +0.129 / -0.020$ \\
+\texttt{v5\_subc\_neutral} ($0.30$) & $0.667 / 0.667 / 0.700 / 0.400$ & $0.842 / 0.342 / 15.91\%$ & $0.688 / 0.727 / 0.833$ & $+0.192^* / +0.017 / +0.192^*$ \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip\noindent\footnotesize{$^*$ Paired bootstrap 95\% CI excludes zero. Selecting \texttt{v2\_domain\_subcentroids} at $\tau=0.40$ balanced $3\times$ \texttt{DIRECT} recall ($0.200 \to 0.600$) against bounded CLINC OOD leakage ($6.82\% = 9/132$).}
+\end{table}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig3_router_threshold_sweep.pdf}
+    \caption[Validation-only threshold sweep for v1 and v2]{Validation-only threshold sweep for baseline \texttt{v1} ($\tau=0.30$ retained) and candidate \texttt{v2} ($\tau=0.40$ selected) (\texttt{outputs/figures/fig3\_router\_threshold\_sweep.pdf}).}
+    \label{fig:thresh_sweep}
+\end{figure}
+
+\noindent As Table~\ref{tab:arch_val} and Figure~\ref{fig:thresh_sweep} illustrate, splitting \texttt{DIRECT} anchors into $5$ domain sub-centroids at $\tau=0.30$ triples \texttt{clinc150\_val} inappropriate OOD execution ($4.55\% \to 13.64\%$). Raising the decision threshold on validation to $\tau=0.40$ keeps CLINC inappropriate execution at $6.82\%$ ($9/132$) while retaining $0.6327$ in-domain Macro-F1 and significant improvement on \texttt{dora\_synthetic\_val} ($+0.1541$, CI $[0.0498, 0.2646]$).
+
+%----------------------------------------------------------------------
+\section{Frozen Test Router Evaluation}
+%----------------------------------------------------------------------
+
+\noindent Tables~\ref{tab:router_clinc} and~\ref{tab:router_indomain} present the frozen test results from \texttt{results/final\_test\_evaluation\_v7\_candidate/router\_test\_comparison.json} alongside reference baselines from \texttt{results/router/router\_eval\_test\_v6\_final.json}. Figures~\ref{fig:conf_clinc}--\ref{fig:lat_indomain} visualize the confusion matrices, per-class F1 scores, and routing latency distributions.
+
+\begin{table}[ht]
+\centering
+\caption[Frozen clinc150 test split router evaluation ($n=274$)]{Frozen \texttt{clinc150} test split ($n=274$: $8$ \texttt{DIRECT}, $264$ \texttt{CONDITIONAL}, $2$ \texttt{DECOMPOSE}; source: \texttt{router\_test\_comparison.json} \& \texttt{router\_eval\_test\_v6\_final.json}).}
+\label{tab:router_clinc}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l *{8}{c}@{}}
+\toprule
+\textbf{Router ($\tau$)} & \textbf{Acc [95\% CI]} & \textbf{Macro-F1 [95\% CI]} & \textbf{D-F1} & \textbf{C-F1} & \textbf{Dec-F1} & \textbf{FA} & \textbf{IE} & \textbf{Mean / P95 Lat} \\
+\midrule
+\texttt{baseline\_v1} ($0.30$) & $0.9015$ $[0.865, 0.934]$ & $0.4664$ $[0.344, 0.582]$ & $0.250$ & $0.949$ & $0.200$ & $50.0\%$ & $7.95\%$ & $2.37 / 2.88\text{ ms}$ (CPU) \\
+\textbf{\texttt{candidate\_v2} ($0.40$)} & $\mathbf{0.9051}$ $[0.869, 0.938]$ & $\mathbf{0.5385}$ $[0.403, 0.656]$ & $\mathbf{0.417}$ & $0.949$ & $\mathbf{0.250}$ & $\mathbf{30.0\%}$ & $8.71\%$ & $2.33 / 2.83\text{ ms}$ (CPU) \\
+\texttt{candidate\_v2} ($0.40$, GPU) & $0.9051$ $[0.869, 0.938]$ & $0.5385$ $[0.403, 0.656]$ & $0.417$ & $0.949$ & $0.250$ & $30.0\%$ & $8.71\%$ & $1.72 / 2.12\text{ ms}$ (GPU) \\
+\texttt{keyword\_only} (\texttt{v6}) & $0.9307$ $[0.898, 0.960]$ & $0.5583$ $[0.375, 0.705]$ & $0.462$ & $0.963$ & $0.250$ & --- & --- & $0.003 / 0.005\text{ ms}$ (CPU) \\
+\texttt{linear\_head\_v1} (\texttt{v6}) & $0.9161$ $[0.883, 0.945]$ & $0.3187$ $[0.313, 0.324]$ & $0.000$ & $0.956$ & $0.000$ & --- & --- & $4.12 / 4.52\text{ ms}$ (CPU) \\
+\texttt{qwen\_zero\_shot} (\texttt{v6}) & $0.7336$ $[0.679, 0.785]$ & $0.3875$ $[0.313, 0.465]$ & $0.242$ & $0.846$ & $0.074$ & --- & --- & $70.74 / 89.71\text{ ms}$ (GPU) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption[Frozen constructed\_in\_domain test split router evaluation ($n=60$)]{Frozen \texttt{constructed\_in\_domain} test split ($n=60$, $100\%$ \texttt{human\_verified}: $22$ \texttt{DIRECT}, $20$ \texttt{CONDITIONAL}, $18$ \texttt{DECOMPOSE}; source: \texttt{router\_test\_comparison.json} \& \texttt{router\_eval\_test\_v6\_final.json}).}
+\label{tab:router_indomain}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l *{8}{c}@{}}
+\toprule
+\textbf{Router ($\tau$)} & \textbf{Acc [95\% CI]} & \textbf{Macro-F1 [95\% CI]} & \textbf{D-F1} & \textbf{C-F1} & \textbf{Dec-F1} & \textbf{FA} & \textbf{IE} & \textbf{Mean / P95 Lat} \\
+\midrule
+\texttt{baseline\_v1} ($0.30$) & $0.5667$ $[0.450, 0.683]$ & $\mathbf{0.5481}$ $[0.423, 0.657]$ & $0.513$ & $\mathbf{0.452}$ & $0.680$ & $10.0\%$ & $65.0\%$ & $1.44 / 3.04\text{ ms}$ (CPU) \\
+\texttt{candidate\_v2} ($0.40$) & $0.5667$ $[0.450, 0.683]$ & $0.5391$ $[0.406, 0.652]$ & $\mathbf{0.533}$ & $0.345$ & $\mathbf{0.739}$ & $10.0\%$ & $75.0\%$ & $1.42 / 3.05\text{ ms}$ (CPU) \\
+\texttt{candidate\_v2} ($0.40$, GPU) & $0.5667$ $[0.450, 0.683]$ & $0.5391$ $[0.406, 0.652]$ & $0.533$ & $0.345$ & $0.739$ & $10.0\%$ & $75.0\%$ & $0.97 / 1.91\text{ ms}$ (GPU) \\
+\texttt{keyword\_only} (\texttt{v6}) & $0.6333$ $[0.517, 0.750]$ & $0.6194$ $[0.500, 0.736]$ & $0.500$ & $0.619$ & $0.739$ & --- & --- & $0.002 / 0.004\text{ ms}$ (CPU) \\
+\texttt{linear\_head\_v1} (\texttt{v6}) & $0.5833$ $[0.467, 0.717]$ & $0.5562$ $[0.427, 0.677]$ & $0.632$ & $0.667$ & $0.370$ & --- & --- & $4.21 / 5.12\text{ ms}$ (CPU) \\
+\texttt{qwen\_zero\_shot} (\texttt{v6}) & $0.6167$ $[0.500, 0.733]$ & $0.5544$ $[0.431, 0.668]$ & $0.708$ & $0.261$ & $0.694$ & --- & --- & $71.09 / 92.27\text{ ms}$ (GPU) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig4_confusion_clinc150_test.pdf}
+    \caption[Confusion matrices on frozen clinc150 test ($n=274$)]{Confusion matrices on frozen \texttt{clinc150} test ($n=274$, \texttt{outputs/figures/fig4\_confusion\_clinc150\_test.pdf}).}
+    \label{fig:conf_clinc}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig4_confusion_constructed_in_domain_test.pdf}
+    \caption[Confusion matrices on frozen constructed\_in\_domain test ($n=60$)]{Confusion matrices on frozen \texttt{constructed\_in\_domain} test ($n=60$, \texttt{outputs/figures/fig4\_confusion\_constructed\_in\_domain\_test.pdf}).}
+    \label{fig:conf_indomain}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/fig5_per_class_f1_clinc150_test.pdf}
+    \caption[Per-class F1 on clinc150 test ($n=274$)]{Per-class F1 on \texttt{clinc150} test ($n=274$, \texttt{outputs/figures/fig5\_per\_class\_f1\_clinc150\_test.pdf}).}
+    \label{fig:f1_clinc}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/fig5_per_class_f1_constructed_in_domain_test.pdf}
+    \caption[Per-class F1 on constructed\_in\_domain test ($n=60$)]{Per-class F1 on \texttt{constructed\_in\_domain} test ($n=60$, \texttt{outputs/figures/fig5\_per\_class\_f1\_constructed\_in\_domain\_test.pdf}).}
+    \label{fig:f1_indomain}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/fig6_router_latency_clinc150_test.pdf}
+    \caption[Router latency on clinc150 test ($n=274$)]{Router latency on \texttt{clinc150} test ($n=274$, \texttt{outputs/figures/fig6\_router\_latency\_clinc150\_test.pdf}).}
+    \label{fig:lat_clinc}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/fig6_router_latency_constructed_in_domain_test.pdf}
+    \caption[Router latency on constructed\_in\_domain test ($n=60$)]{Router latency on \texttt{constructed\_in\_domain} test ($n=60$, \texttt{outputs/figures/fig6\_router\_latency\_constructed\_in\_domain\_test.pdf}).}
+    \label{fig:lat_indomain}
+\end{figure}
+
+\noindent \textbf{Statistical Significance and Latency Findings:} Across both frozen test tracks, MiniLM CPU routing ($1.42$--$2.37\text{ ms}$ in \texttt{v7}; $1.99$--$3.85\text{ ms}$ in \texttt{v6\_final}) runs $18.4\times$--$35.7\times$ faster than zero-shot \texttt{Qwen2.5-3B} GPU routing ($70.74$--$71.09\text{ ms}$, $5.94\text{ GB}$ VRAM) while cutting \texttt{clinc150} out-of-scope errors from $26.64\%$ (\texttt{qwen\_zero\_shot} Acc $73.36\%$) to $9.49\%$ (\texttt{candidate\_v2} Acc $90.51\%$). On \texttt{clinc150}, \texttt{candidate\_v2} raises Macro-F1 ($0.4664 \to 0.5385$) and \texttt{DIRECT} recall ($0.250 \to 0.625$); however, paired bootstrap Macro-F1 differences vs.\ \texttt{baseline\_v1} are \textbf{not statistically significant} on either test split ($+0.0721$, CI $[-0.0253, +0.1684]$ on \texttt{clinc150}; $-0.0090$, CI $[-0.1272, +0.1045]$ on \texttt{constructed\_in\_domain}, where $+2$ recovered \texttt{DIRECT} items were offset by $-2$ \texttt{CONDITIONAL} recalls). Notice also that \texttt{LinearHeadRouterV1} overfit \texttt{CONDITIONAL} on \texttt{clinc150} ($0.000$ \texttt{DIRECT}/\texttt{DECOMPOSE} F1), while pure \texttt{keyword\_only} ($0.6194$ Macro-F1 on \texttt{constructed\_in\_domain}) outperformed MiniLM on standalone routing due to absent false positives from semantic dilution.
+
+%----------------------------------------------------------------------
+\section{End-to-End Pipeline Evaluation (\texttt{base\_eval\_50} and \texttt{generalization\_45})}
+%----------------------------------------------------------------------
+
+\begin{table}[ht]
+\centering
+\caption[End-to-end comparison on base\_eval\_50 ($n=50$)]{End-to-end comparison on \texttt{base\_eval\_50} ($n=50$: $40$ executable, $10$ clarification; \texttt{short\_circuit\_conditional=True}; source: \texttt{results/final\_test\_evaluation\_v7\_candidate/pipeline\_base50\_comparison.json}).}
+\label{tab:pipe_base50}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l *{10}{r}@{}}
+\toprule
+\textbf{Condition} & \textbf{Route} & \textbf{Tool} & \textbf{Exact} & \textbf{Schema} & \textbf{Sim.} & \textbf{Safe} & \textbf{Overall} & \textbf{Router} & \textbf{Total Mean} & \textbf{VRAM} \\
+ & \textbf{Acc} & \textbf{Sel.} & \textbf{Args} & \textbf{Valid} & \textbf{Exec} & \textbf{No-Tool} & \textbf{Strict} & \textbf{(ms)} & \textbf{(ms) [P95]} & \textbf{(GB)} \\
+\midrule
+\textbf{\texttt{full\_dora\_candidate\_v2} ($0.40$)} & $68.0$ & $87.5$ & $67.5$ & $82.5$ & $82.5$ & $100.0$ & $\mathbf{74.00}$ & $3.40$ & $\mathbf{1100.1}$ $[1744.3]$ & $6.325$ \\
+\texttt{full\_dora\_baseline\_v1} ($0.30$) & $48.0$ & $67.5$ & $50.0$ & $62.5$ & $62.5$ & $100.0$ & $60.00$ & $3.18$ & $889.3$ $[1748.9]$ & $6.325$ \\
+\texttt{baseline\_a\_generative\_router} & $74.0$ & $100.0$ & $75.0$ & $95.0$ & $95.0$ & $100.0$ & $\mathbf{80.00}$ & $73.92$ & $1292.1$ $[1820.8]$ & $6.325$ \\
+\texttt{baseline\_b\_single\_agent} & --- & $100.0$ & $75.0$ & $95.0$ & $95.0$ & $100.0$ & $\mathbf{80.00}$ & $0.00$ & $1217.4$ $[1728.3]$ & $6.325$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption[End-to-end comparison on non-templated generalization\_45 ($n=45$)]{End-to-end comparison on non-templated \texttt{generalization\_45} ($n=45$: $15$ single, $10$ multi, $10$ clarify, $10$ unsupported; source: \texttt{results/final\_test\_evaluation\_v7\_candidate/generalization\_45\_comparison.json}).}
+\label{tab:pipe_gen45}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l *{10}{r}@{}}
+\toprule
+\textbf{Condition} & \textbf{Route} & \textbf{Tool} & \textbf{Exact} & \textbf{Sim.} & \textbf{Clar.} & \textbf{Unsup.} & \textbf{Safe} & \textbf{Overall} & \textbf{Total Mean} & \textbf{VRAM} \\
+ & \textbf{Acc} & \textbf{Sel.} & \textbf{Args} & \textbf{Exec} & \textbf{OK} & \textbf{Clean} & \textbf{No-Tool} & \textbf{Strict} & \textbf{(ms) [P95]} & \textbf{(GB)} \\
+\midrule
+\textbf{\texttt{full\_dora\_candidate\_v2} ($0.40$)} & $64.44$ & $76.0$ & $68.0$ & $80.0$ & $90.0$ & $\mathbf{100.0}$ & $\mathbf{95.0}$ & $\mathbf{80.00}$ & $\mathbf{1081.6}$ $[2461.2]$ & $6.325$ \\
+\texttt{full\_dora\_baseline\_v1} ($0.30$) & $53.33$ & $64.0$ & $56.0$ & $68.0$ & $90.0$ & $90.0$ & $95.0$ & $71.11$ & $1039.5$ $[2454.2]$ & $6.325$ \\
+\texttt{lora\_single\_agent} & --- & $84.0$ & $80.0$ & $88.0$ & $90.0$ & $70.0$ & $90.0$ & $\mathbf{80.00}$ & $1552.2$ $[2313.7]$ & $6.325$ \\
+\texttt{base\_qwen\_single\_agent} & --- & $80.0$ & $68.0$ & $72.0$ & $70.0$ & $0.0$ & $80.0$ & $53.33$ & $1139.9$ $[1915.5]$ & $11.896^\ast$ \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip\noindent\footnotesize{$^\ast$ Sequential memory-retention artifact in \texttt{evaluate\_pipeline\_baselines.py} (\texttt{lora\_model} remained cached when loading \texttt{base\_model}); standalone Base Qwen VRAM is $6.034$--$6.035\text{ GB}$ (Table~\ref{tab:standalone_exec}).}
+\end{table}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig8_pipeline_base50_comparison.pdf}
+    \caption[End-to-end base\_eval\_50 accuracy, safety, and latency]{End-to-end \texttt{base\_eval\_50} accuracy, safety, and latency (\texttt{outputs/figures/fig8\_pipeline\_base50\_comparison.pdf}).}
+    \label{fig:pipe_base50}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig9_generalization_45.pdf}
+    \caption[Non-templated generalization\_45 accuracy, clean refusal, and latency]{Non-templated \texttt{generalization\_45} accuracy, clean refusal, and latency (\texttt{outputs/figures/fig9\_generalization\_45.pdf}).}
+    \label{fig:pipe_gen45}
+\end{figure}
+
+\noindent \textbf{Downstream Impact of Resolving Centroid Dilution \& Short-Circuiting:} On \texttt{base\_eval\_50} (Table~\ref{tab:pipe_base50}, Figure~\ref{fig:pipe_base50}), replacing \texttt{v1\_baseline} ($\tau=0.30$) with \texttt{candidate\_v2} ($\tau=0.40$) cuts executable false abstentions from $30.0\%$ ($12/40$) to $10.0\%$ ($4/40$), lifting \texttt{overall\_strict\_action\_accuracy} by $+14.00\text{ pp}$ ($60.00\% \to 74.00\%$) while staying faster than both \texttt{baseline\_b\_single\_agent} ($1{,}100.1\text{ ms}$ vs.\ $1{,}217.4\text{ ms}$) and \texttt{baseline\_a\_generative\_router} ($1{,}292.1\text{ ms}$), though still trailing their $80.00\%$ strict accuracy by $6.0\text{ pp}$ due to $4$ remaining false abstentions plus $1$ regex split failure on \texttt{CAL05}. On \texttt{generalization\_45} (Table~\ref{tab:pipe_gen45}, Figure~\ref{fig:pipe_gen45}), \texttt{candidate\_v2} boosts strict accuracy from $71.11\%$ to $80.00\%$ (tying \texttt{lora\_single\_agent} at $80.00\%$), improves unsupported clean refusal from $90.0\%$ to $\mathbf{100.0\%}$ (vs.\ $70.0\%$ for \texttt{lora\_single\_agent} and $0.0\%$ for \texttt{base\_qwen}), achieves $95.0\%$ \texttt{safe\_no\_tool}, and reduces mean end-to-end latency by $\mathbf{30.3\%}$ ($1{,}081.6\text{ ms}$ vs.\ $1{,}552.2\text{ ms}$). Across historical ablations, enabling \texttt{short\_circuit\_conditional=True} (\texttt{v2\_th030} vs.\ \texttt{v3\_shortcircuit} at \texttt{v1 @ 0.30}) preserved identical strict accuracy ($60.00\%$ / $71.11\%$) and \texttt{safe\_no\_tool} ($100.0\%$ / $95.0\%$) while lowering mean latency by $29.3\%$ on \texttt{base\_eval\_50} ($1{,}259.4 \to 889.3\text{ ms}$ in \texttt{v7}) and $38.8\%$ on \texttt{generalization\_45} ($1{,}704.4 \to 1{,}039.5\text{ ms}$ in \texttt{v7}).
+
+%----------------------------------------------------------------------
+\section{Human Annotation Reliability, CLINC Tier Audit, and Error Analysis}
+%----------------------------------------------------------------------
+
+\noindent Tables~\ref{tab:human_review} and~\ref{tab:clinc_tiers} report the complete human-annotation reliability statistics and tier-stratified frozen test breakdown recorded in \texttt{results/router/human\_review\_analysis\_v6.json} and \texttt{results/router/clinc\_test\_tier\_audit\_v6.json}.
+
+\begin{table}[ht]
+\centering
+\caption[Annotation reliability against blinded human review (v6)]{Annotation reliability against blinded human review (\texttt{v6}, $0$ ``unsure'' notes; source: \texttt{results/router/human\_review\_analysis\_v6.json}).}
+\label{tab:human_review}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} r c r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Cohort} & \textbf{Source / Annotator} & \textbf{$k / n$} & \textbf{Accuracy [Wilson 95\% CI]} & \textbf{$\kappa$} & \textbf{Diagnostic Note} \\
+\midrule
+In-Domain ($n=90$) & Authored Intended Labels & $86/90$ & $95.56\%$ $[89.12, 98.26]$ & $0.9333$ & $4$ human overrides finalized \\
+In-Domain ($n=90$) & Pass 1 (Phi-3.5 norm.) & $46/90$ & $51.11\%$ $[40.95, 61.18]$ & $0.2761$ & Over-predicted \texttt{CONDITIONAL} \\
+In-Domain ($n=90$) & Pass 2 (Mistral-7B norm.) & $61/90$ & $67.78\%$ $[57.57, 76.53]$ & $0.5101$ & Over-predicted \texttt{DIRECT} ($55/90$) \\
+CLINC ($n=40$) & Pass 1 (Phi-3.5 norm.) & $39/40$ & $97.50\%$ $[87.12, 99.56]$ & $0.0000$ & Constant \texttt{CONDITIONAL} on $40/40$ \\
+CLINC ($n=40$) & Pass 2 (Mistral-7B norm.) & $26/40$ & $65.00\%$ $[49.51, 77.87]$ & $0.0850$ & $14$ false-positive \texttt{CONDITIONAL} errors \\
+CLINC ($n=40$) & Adjudicated \texttt{v5} Overall & $39/40$ & $97.50\%$ $[87.12, 99.56]$ & $0.6552$ & \texttt{llm\_agreed}: $25/25$; \texttt{llm\_majority}: $14/15$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption[Stratified clinc150 frozen test performance by reference-label tier]{Stratified \texttt{clinc150} frozen test performance by reference-label tier (\texttt{results/final\_test\_evaluation\_v7\_candidate/router\_test\_comparison.json}).}
+\label{tab:clinc_tiers}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r c c c c@{}}
+\toprule
+\textbf{Tier Subset} & \textbf{$n$} & \textbf{Class Counts} & \textbf{\texttt{baseline\_v1} Acc / MF1} & \textbf{\texttt{candidate\_v2} Acc / MF1} & \textbf{Paired Diff [95\% CI]} \\
+\midrule
+\texttt{human\_verified} & $27$ & $26\text{ C}, 1\text{ D}, 0\text{ Dec}$ & $88.89\%$ / $0.3137$ & $77.78\%$ / $0.2917$ & $-0.0221$ $[-0.0538, 0.0000]$ \\
+\texttt{llm\_agreed} & $201$ & $200\text{ C}, 0\text{ D}, 1\text{ Dec}$ & $94.53\%$ / $0.3795$ & $95.52\%$ / $0.3923$ & $+0.0129$ $[0.0000, +0.0481]$ \\
+\texttt{llm\_majority} (\texttt{v1} tie-break) & $46$ & $38\text{ C}, 7\text{ D}, 1\text{ Dec}$ & $71.74\%$ / $0.4756$ & $76.09\%$ / $0.5874$ & $+0.1118$ $[-0.0203, +0.2511]$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\noindent Diagnostic inspection across the $334$ frozen router test items (\texttt{router\_test\_differences.csv}) shows $24$ prediction changes between \texttt{baseline\_v1} and \texttt{candidate\_v2}: on \texttt{clinc150}, $6$ queries were fixed (including direct queries such as ``tell me what's on my todo list'') while $5$ domain-word OOD queries leaked as false \texttt{DIRECT} (e.g., ``set an alarm to wake me up at 5:30am'' at cosine $0.493$); on \texttt{constructed\_in\_domain}, $5$ recoveries were balanced by $2$ boundary misses just under $\tau=0.40$ ($0.3993$, $0.3965$) and $3$ vague \texttt{CONDITIONAL} leaks attracted to domain sub-centroids. End-to-end on \texttt{generalization\_45}, \texttt{candidate\_v2} resolved \texttt{GEN\_UNS\_01} cleanly (lifting unsupported clean refusal to $100.0\%$) and reduced executable errors from $13/45$ to $9/45$ ($4$ remaining false abstentions on unseen note/file verbs, $2$ multi-tool misses, $2$ argument misses including keyword ``and'' trap \texttt{GEN\_NOT\_01}, and $1$ missing-date clarification error \texttt{GEN\_CLR\_02} shared across all four evaluated systems).

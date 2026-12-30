@@ -1,0 +1,61 @@
+%======================================================================
+\chapter{Introduction}
+%======================================================================
+
+\noindent The rapid proliferation of Large Language Models (LLMs) has transformed how intelligent software interacts with users, enabling conversational interfaces capable of interpreting natural language, maintaining context, and invoking structured external tools. Personal productivity assistants represent one of the most practical applications of this capability, supporting calendar scheduling, reminders, note-taking, task management, and local file operations through natural-language commands. However, the dominant deployment paradigm relies on cloud-hosted inference APIs, transmitting personal schedules, contacts, notes, and documents to remote third-party servers. While commercial providers encrypt traffic in transit, service operators hold decryption keys and process plaintext user inputs across multi-tenant infrastructure, third-party quality-review pipelines, and cross-border legal jurisdictions. Recent empirical measurement demonstrates that cloud-deployed LLM systems disclose sensitive user information across a measurable fraction of tested interactions~\cite{shakeel2025leakage}, motivating execution architectures that eliminate remote transmission of user text at inference time.
+
+On-device inference offers a direct architectural response: by running compact open-weight models locally on user hardware, inference proceeds without transmitting user queries to external cloud APIs. Advances in low-rank adaptation and 4-bit NormalFloat quantization (QLoRA) allow 3B-parameter language models to be adapted on a single consumer GPU~\cite{hu2022lora,dettmers2023qlora} and served locally in \texttt{float16} within roughly $6.0$--$6.3\text{ GB}$ of VRAM (measured directly on our local NVIDIA RTX 4000 Ada workstation). Nevertheless, full local execution imposes strict latency and compute budgets. When a single generative model interprets intent, manages abstention, splits compound requests, and generates structured JSON tool arguments for every query, even simple commands or obviously out-of-scope requests incur full autoregressive decoding overhead.
+
+Modular multi-component architectures address this bottleneck by decomposing request handling into specialized stages with fixed responsibilities. A central design question within such architectures is how the routing control layer should operate. \emph{Generative} LLM routing uses a generative language model to classify each incoming query in text before invoking downstream execution, incurring autoregressive generation latency and output-parsing sensitivity on every turn. \emph{Discriminative} routing, by contrast, maps a query directly to a bounded routing category in milliseconds using a lightweight pretrained encoder and deterministic similarity scoring, leaving generative decoding solely to well-specified tool-calling turns.
+
+This thesis investigates whether discriminative semantic routing provides a superior accuracy, safety, and latency trade-off compared with generative LLM routing and monolithic single-agent tool calling inside a fully on-device personal productivity assistant.
+
+%----------------------------------------------------------------------
+\section{Research Gap}
+%----------------------------------------------------------------------
+
+Although prior work explores learned routing for cloud LLM cascades (e.g., FrugalGPT~\cite{chen2024frugalgpt} and RouteLLM~\cite{ong2025routellm}) and multi-agent graph routing (e.g., MasRouter~\cite{yue2026masrouter}, RouterHGC~\cite{xiao2026routerhgc}, G-STAR~\cite{song2026gstar}, and PEARL~\cite{kabeer2026pearl}), the reviewed literature (detailed in Chapter~\ref{chap:litreview}) leaves four connected empirical gaps:
+\begin{enumerate}
+    \item \textbf{No controlled discriminative-vs.-generative orchestrator swap:} Existing routing studies either select among heterogeneous cloud LLMs to minimize API billing or compare learned routers against weaker static heuristics, rather than holding the underlying task, 25-tool schema, function-calling model, and hardware fixed while swapping only the routing control layer.
+    \item \textbf{Absence of local end-to-end productivity evaluations:} Standard function-calling suites such as BFCL~\cite{patil2025bfcl} and Live API-Bench~\cite{elder2026liveapibench} focus on broad developer APIs rather than closed local productivity tools across Calendar, Reminders, Notes, Tasks, and Files alongside explicit stage-wise latency and VRAM measurement.
+    \item \textbf{Conflation of abstention types:} Existing evaluations rarely separate missing-parameter clarification (\texttt{missing\_info} / \texttt{ambiguous}), unsupported-capability refusal (\texttt{unsupported\_capability}), and conversational non-action queries (\texttt{non\_action\_or\_query}) from end-to-end strict execution accuracy.
+    \item \textbf{Limited evaluation hygiene:} Template overlap between training and test queries, unexamined LLM auto-annotations, and uncalibrated similarity thresholds frequently inflate reported performance on small synthetic benchmarks.
+\end{enumerate}
+
+%----------------------------------------------------------------------
+\section{Problem Statement}
+%----------------------------------------------------------------------
+
+On-device productivity assistants must translate natural-language commands into schema-valid operations over local tools while safely abstaining when required parameters are missing or requested capabilities fall outside the assistant's supported scope. Invoking a generative LLM for upfront routing on every turn imposes substantial latency overhead even on straightforward single-tool or obviously unsupported queries. Conversely, replacing generative orchestration with a low-latency discriminative prototype router introduces threshold sensitivity, potential multi-domain centroid dilution across diverse tool categories, and the risk of false abstentions that block otherwise executable tool calls.
+
+To evaluate this trade-off rigorously, this thesis designs, implements, and audits \textbf{DORA} (\emph{Discriminative On-device Routing Agent}), a modular, four-component sequential routing-and-execution pipeline running completely locally without cloud API calls. Rather than framing DORA as four autonomous agents, its architecture coordinates four deterministic logical components: (1) a discriminative semantic router (\texttt{all-MiniLM-L6-v2} plus a whole-word conjunctive regex pre-check), (2) a deterministic rule-based compound request decomposer, (3) a generative function-calling executor (\texttt{Qwen2.5-3B-Instruct} fine-tuned with QLoRA in 4-bit NF4 and run at inference in \texttt{float16}), and (4) a schema validator coupled with an in-memory simulated 25-tool runtime (\texttt{SimulatedToolRuntime}). DORA is evaluated against both a generative-router baseline and a monolithic single-agent baseline under identical tool schemas, deterministic decoding, and strict end-to-end validation criteria.
+
+%----------------------------------------------------------------------
+\section{Research Aim, Objectives, Questions, and Hypotheses}
+%----------------------------------------------------------------------
+
+\noindent The primary aim of this research is to determine empirically whether discriminative semantic routing improves the accuracy--latency--safety balance of a fully on-device productivity assistant relative to generative routing and all-tools single-agent execution.
+
+\subsection{Research Objectives}
+\begin{enumerate}
+    \item Design and implement a lightweight discriminative semantic router using a frozen sentence encoder (\texttt{all-MiniLM-L6-v2}) and a whole-word conjunctive pre-check to classify queries into \texttt{DIRECT}, \texttt{CONDITIONAL}, and \texttt{DECOMPOSE} routes.
+    \item Implement a deterministic rule-based compound decomposer that separates multi-action requests while guarding against non-compound conjunctive noun phrases (e.g., ``research and development'').
+    \item Fine-tune a small open-weight executor (\texttt{Qwen2.5-3B-Instruct}) using assistant-masked QLoRA (\texttt{4-bit NF4} training, \texttt{float16} inference) for schema-compliant function calling across 25 typed productivity tools.
+    \item Construct and audit a multi-track routing benchmark (\texttt{clinc150} out-of-scope + \texttt{constructed\_in\_domain}) and a non-templated end-to-end generalization suite (\texttt{generalization\_45}) with explicit leakage safeguards, blinded human spot-checks, and frozen test splits.
+    \item Conduct a controlled experimental comparison of DORA (\texttt{v1\_baseline} at $0.30$ and validation-selected \texttt{v2\_domain\_subcentroids} at $0.40$) against generative-router and single-agent baselines on identical hardware, reporting routing metrics, strict downstream execution accuracy, refusal behavior, stage latencies, and peak GPU VRAM.
+\end{enumerate}
+
+\subsection{Research Questions}
+\begin{itemize}
+    \item \textbf{RQ1:} How accurately and safely does a frozen discriminative semantic router classify requests across out-of-scope (\texttt{clinc150}) and in-domain (\texttt{constructed\_in\_domain}) productivity cohorts, and how does partitioning \texttt{DIRECT} prototypes into domain sub-centroids address centroid dilution?
+    \item \textbf{RQ2:} How does discriminative semantic routing compare with zero-shot generative \texttt{Qwen2.5-3B} routing in classification accuracy, out-of-scope refusal, and per-stage inference latency on identical consumer workstation hardware?
+    \item \textbf{RQ3:} In an end-to-end integrated pipeline with \texttt{CONDITIONAL} short-circuiting and strict schema validation, how does DORA compare with generative routing and a single-agent all-25-tools executor on tool selection, argument exactness, clean unsupported refusal, and overall strict action accuracy?
+    \item \textbf{RQ4:} What practical computational, statistical, and error-mode trade-offs (false abstentions vs.\ inappropriate pass-through, heuristic decomposition errors, and template memorization) govern on-device deployment?
+\end{itemize}
+
+\subsection{Research Hypotheses}
+\begin{itemize}
+    \item \textbf{H1 (Routing Latency):} Discriminative semantic routing will achieve over an order-of-magnitude lower routing-stage latency than zero-shot generative \texttt{Qwen2.5-3B} routing while requiring zero extra LLM decoding passes.
+    \item \textbf{H2 (Routing Trade-off \& Sub-Centroids):} Partitioning multi-domain \texttt{DIRECT} anchors into per-domain sub-centroids (\texttt{v2\_domain\_subcentroids}) at a validation-calibrated threshold ($0.40$) will reduce executable false abstentions relative to a single diluted prototype (\texttt{v1\_baseline} at $0.30$), though calibration trade-offs against \texttt{CONDITIONAL} recall remain sensitive on small in-domain samples.
+    \item \textbf{H3 (End-to-End Safety vs.\ Latency):} Combining discriminative routing with \texttt{CONDITIONAL} short-circuiting and Epoch-1 LoRA tool calling will outperform monolithic single-agent execution in latency and clean unsupported-request refusal while targeting competitive overall strict action accuracy.
+\end{itemize}

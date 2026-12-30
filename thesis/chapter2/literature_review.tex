@@ -1,0 +1,154 @@
+%======================================================================
+\chapter{Literature Review}
+\label{chap:litreview}
+%======================================================================
+
+%----------------------------------------------------------------------
+\section{Scope and Guiding Question}
+%----------------------------------------------------------------------
+
+\noindent This chapter synthesizes the research literature behind one guiding question: \emph{in a fully on-device personal productivity assistant, does discriminative semantic routing provide a better accuracy, latency, and safety trade-off than generative LLM orchestration?} That question forms the evidence base for DORA (\emph{Discriminative On-device Routing Agent}), which pairs a lightweight frozen embedding router with a rule-based compound decomposer, a fine-tuned small function-calling executor, and a local 25-tool runtime. The review is organized around six sub-questions: what small on-device models can do (Section~\ref{sec:lit_slm}), how reliably they call tools (Section~\ref{sec:lit_toolcall}), how routing and orchestration have been studied (Section~\ref{sec:lit_routing}), how compound requests are decomposed (Section~\ref{sec:lit_decomp}), how systems abstain or ask for clarification (Section~\ref{sec:lit_abstain}), what local execution buys for privacy (Section~\ref{sec:lit_privacy}), and how such systems are evaluated reliably (Section~\ref{sec:lit_eval}).
+
+Cloud assistants transmit user text---often calendars, contacts, and notes---to third-party servers, with one empirical study reporting sensitive-information disclosure in $25.23\%$ of tested prompts for ChatGPT~\cite{shakeel2025leakage}. At the same time, position and empirical studies argue that models below roughly $10\text{B}$ parameters suffice and are more economical for narrow, repetitive agentic sub-tasks~\cite{belcak2025slm,wang2026rethinking}, and parameter-efficient adaptation makes domain tuning feasible on a single GPU~\cite{hu2022lora,dettmers2023qlora}. The open architectural issue lies in the control layer: whether a generative model must decide every routing path or a deterministic classifier should gate execution.
+
+\paragraph{Terminology.} Following standard artificial-intelligence definitions, an \emph{agent} is a system that is autonomous, reactive, proactive, and capable of acting persistently on its environment~\cite{russell2021aima,wooldridge1995intelligentagents}, while a multi-agent system comprises interacting autonomous agents with distinct goals. \emph{Agentic AI} commonly denotes LLM-backed systems that plan, call tools, and act iteratively~\cite{wang2026funccallsurvey}. DORA is more accurately characterized as a modular, four-component sequential on-device assistant: a discriminative semantic router, a deterministic rule-based decomposer, a fine-tuned generative function-calling executor, and an in-memory simulated tool runtime. These components hold fixed deterministic roles rather than autonomous agent loops, so the multi-agent routing literature serves as a design comparison rather than a claim of multi-agent autonomy.
+
+\paragraph{Included and Excluded Scope.} Coverage spans 2019 to 2026 across: (i) small and on-device LMs, (ii) function calling and tool use, (iii) query routing, orchestration, and decomposition, (iv) abstention and clarification, (v) privacy of local versus cloud inference, and (vi) evaluation methodology. Seminal pre-2023 works (LoRA, ReAct, Sentence-BERT, MiniLM, CLINC150) are retained where DORA builds directly upon them. Federated training pipelines, speech/vision assistants, robotics, cloud-only frameworks, and hardware accelerator design lie outside scope.
+
+%----------------------------------------------------------------------
+\section{Search and Selection Method}
+%----------------------------------------------------------------------
+
+\noindent The review follows a structured three-stage narrative protocol rather than a PRISMA systematic review:
+\begin{enumerate}
+    \item \textbf{Scholarly Search:} Three natural-language queries were run in ScienceDirect LeapSpace (Scopus-indexed literature, 2022--2026) targeting on-device multi-agent LLM systems, discriminative routing versus generative orchestration, and local-versus-cloud privacy--utility trade-offs (17 November to 3 December 2026, screening roughly $117$ and $59$ returned items by title and abstract).
+    \item \textbf{Targeted Verification:} Seminal benchmarks and routing papers not surfaced by search were retrieved directly from proceedings and arXiv: RouteLLM~\cite{ong2025routellm}, FrugalGPT~\cite{chen2024frugalgpt}, BFCL~\cite{patil2025bfcl}, CLINC150~\cite{larson2019clinc150}, and the small-language-model position paper~\cite{belcak2025slm}.
+    \item \textbf{Backward Chaining:} Citation chaining added multi-agent and learned routers such as PEARL~\cite{kabeer2026pearl}, MasRouter~\cite{yue2026masrouter}, RouterHGC~\cite{xiao2026routerhgc}, and G-STAR~\cite{song2026gstar}.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Inclusion and exclusion criteria for the literature review.}
+\label{tab:lit_criteria}
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+\textbf{Criterion} & \textbf{Included} & \textbf{Excluded} \\
+\midrule
+Period & 2019--2026; pre-2022 only if foundational & Earlier pre-LLM rule-based assistants \\
+Topic & Small/on-device LMs, tool use, routing, abstention, local privacy, evaluation & Cloud-only frameworks, speech, vision, robotics \\
+Evidence & Peer-reviewed or archived papers reporting methods, datasets, and metrics & Surveys as primary evidence \\
+Fit & Text assistants or router/orchestrator design & Domain-specific deployments without transferable design \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent \textbf{Search Limitations.} Retrieval was AI-assisted and several 2026 papers marked with $\dagger$ in Table~\ref{tab:lit_synthesis} were assessed from indexed abstracts rather than full texts~\cite{kabeer2026pearl,yue2026masrouter,xiao2026routerhgc,song2026gstar,shakeel2025leakage,wang2026rethinking,radeva2025multiagent,chen2024routerdc,wang2026funccallsurvey,zhan2026prism,suwanwijit2026comparative,le2026flatec,bissoli2026linddun,dincer2026realtime,zheng2025edge,handoyo2026pii,xiao2026trainingprivacy,duan2026sok,alaanzy2026enterprise,velaga2026energy,dikici2026slmsurvey}. No retrieved study evaluated a controlled orchestrator swap on local personal productivity tools, which anchors the empirical gap identified in Chapter~1.
+
+%----------------------------------------------------------------------
+\section{On-Device Language Models and Personal Assistants}
+\label{sec:lit_slm}
+%----------------------------------------------------------------------
+
+\noindent Belcak et al.~\cite{belcak2025slm} argue that most agent invocations are narrow, repetitive, and format-bound, making models under roughly $10\text{B}$ parameters sufficient and more economical than frontier cloud models while reserving large models for open-ended reasoning. Empirical studies qualify this claim: Wang et al.~\cite{wang2026rethinking}$^\dagger$ evaluate small models across agent paradigms, while Kavathekar et al.~\cite{kavathekar2025smallmodels} show that small models handle tool invocation yet remain brittle to prompt formatting and multi-step execution.
+
+Edge deployment reviews confirm that quantization yields $2$--$4\times$ speed-ups with $85$--$95\%$ accuracy retention, while low-power hardware such as Raspberry Pi~4 exhibits tens-of-seconds latency for 1B-class models~\cite{dincer2026realtime,zheng2025edge}$^\dagger$. Serving engines such as vLLM~\cite{kwon2023pagedattention} optimize batched server throughput rather than single-user local requests, and surveys note that memory, energy, and latency are rarely measured together on edge devices~\cite{velaga2026energy,dikici2026slmsurvey}$^\dagger$. For personal assistants specifically, Duan et al.~\cite{duan2026sok}$^\dagger$ observe that privacy, reliability, and personalization are seldom evaluated jointly. Overall, small language models are well supported for narrow schema-constrained calls, not as unconstrained planners.
+
+%----------------------------------------------------------------------
+\section{Tool Use and Function Calling in Small Models}
+\label{sec:lit_toolcall}
+%----------------------------------------------------------------------
+
+\noindent Tool use evolved from interleaved reasoning-and-acting prompts (ReAct~\cite{yao2023react}) to self-supervised API insertion (Toolformer~\cite{schick2023toolformer}) and fine-tuning on structured API definitions (Gorilla~\cite{patil2024gorilla}), establishing that structured function generation is learnable and responds strongly to schema-aligned fine-tuning. TinyAgent~\cite{erdogan2024tinyagent} demonstrates that fine-tuned small models can match much larger models on a narrow Mac-style productivity toolset (email, calendar, contacts), whereas enterprise backend studies emphasize format adherence and operational reliability~\cite{alaanzy2026enterprise}$^\dagger$.
+
+On benchmarks, the Berkeley Function Calling Leaderboard (BFCL)~\cite{patil2025bfcl} evaluates function calls via AST matching and executable checks, while Live API-Bench~\cite{elder2026liveapibench} tests multi-step calls across over $2{,}500$ live APIs. Both suites focus on wide developer API surfaces rather than closed personal productivity schemas, and neither separates \emph{missing required arguments} (clarification) from \emph{unsupported out-of-scope capability} (clean refusal).
+
+Parameter-efficient adaptation via LoRA~\cite{hu2022lora} and 4-bit NormalFloat QLoRA~\cite{dettmers2023qlora} enables 3B--13B models to be fine-tuned on a single consumer GPU---the adaptation stack used by DORA's Function-Call Executor. However, off-template generalization and abstention behavior outside training templates remain under-evaluated~\cite{kavathekar2025smallmodels}.
+
+%----------------------------------------------------------------------
+\section{Routing and Orchestration: Generative vs.\ Discriminative}
+\label{sec:lit_routing}
+%----------------------------------------------------------------------
+
+\noindent Two control designs compete at the orchestration boundary. A \emph{generative} orchestrator prompts an LLM to read the request and generate a routing decision in text (e.g., ReAct-style control~\cite{yao2023react}). A \emph{discriminative} router maps the request directly to a discrete label via a classifier or similarity metric without token generation.
+
+In cloud cost-routing, FrugalGPT~\cite{chen2024frugalgpt}$^\dagger$ cascades models for up to $98\%$ cost reduction, RouteLLM~\cite{ong2025routellm} routes between strong and weak LLMs using human-preference data (achieving over $2\times$ cost savings), and RouterDC~\cite{chen2024routerdc}$^\dagger$ uses dual contrastive learning across LLMs. Because these systems select \emph{which model} to bill rather than \emph{which action path} to execute locally, their metrics do not transfer directly to on-device productivity routing.
+
+Inside multi-agent architectures, MasRouter~\cite{yue2026masrouter}$^\dagger$, RouterHGC~\cite{xiao2026routerhgc}$^\dagger$, and G-STAR~\cite{song2026gstar}$^\dagger$ train graph or adaptive routers across agents, while PEARL~\cite{kabeer2026pearl}$^\dagger$ replaces an LLM orchestrator with a CPU-based learned router in agentic RAG, reporting $97\text{ ms}$ routing latency and zero API cost. Yet none of these studies isolates \emph{only} the orchestrator swap (discriminative vs.\ generative) while holding the task, 25-tool schema, fine-tuned executor, and hardware fixed.
+
+Discriminative semantic routing builds on compact sentence encoders such as Sentence-BERT~\cite{reimers2019sbert} and distilled MiniLM~\cite{wang2020minilm}. CLINC150~\cite{larson2019clinc150} formalized intent classification alongside out-of-scope rejection, showing that thresholded similarity is sensitive to validation calibration and class overlap~\cite{radeva2025multiagent}$^\dagger$. Whether a frozen prototype router can robustly control direct execution, clarification abstention, and compound decomposition in a local productivity assistant remains an open empirical question.
+
+%----------------------------------------------------------------------
+\section{Compound Requests and Multi-Component Decomposition}
+\label{sec:lit_decomp}
+%----------------------------------------------------------------------
+
+\noindent Real user requests often combine multiple actions (e.g., ``Create an event and set a reminder''). A monolithic single-agent executor processes the entire query against all tool definitions, whereas modular architectures separate detection/splitting from tool calling. While Radeva et al.~\cite{radeva2025multiagent}$^\dagger$ show multi-agent gains on cloud RAG workloads, small-model studies warn that coordination overhead can erase gains~\cite{wang2026rethinking,kavathekar2025smallmodels}. Moreover, multi-agent works rarely evaluate a local single-agent baseline granted identical tool schemas and fine-tuning. DORA adopts a deterministic rule-based NLP decomposer rather than an LLM planner: this guarantees inspectability and sub-millisecond splitting, at the recognized cost of failing on implicit non-conjunctive multi-step dependencies.
+
+%----------------------------------------------------------------------
+\section{Abstention, Clarification, and Safe Action}
+\label{sec:lit_abstain}
+%----------------------------------------------------------------------
+
+\noindent Because productivity tools can create, modify, or delete user records, false-positive execution carries asymmetric risk relative to asking a clarifying question. Prior work touches pieces of this problem: CLINC150~\cite{larson2019clinc150} tests unrelated out-of-scope domains (banking, travel), BFCL~\cite{patil2025bfcl} tests irrelevance categories without separating missing arguments from unsupported tools, and retrieval systems rely on uncalibrated confidence thresholds~\cite{radeva2025multiagent}$^\dagger$. Very few studies report \emph{inappropriate tool execution rates} alongside \emph{false abstention rates}. Measuring both metrics separately on human-verified and out-of-scope cohorts is a core methodological commitment of this thesis.
+
+%----------------------------------------------------------------------
+\section{Privacy and Local-Only Execution}
+\label{sec:lit_privacy}
+%----------------------------------------------------------------------
+
+\noindent Local execution eliminates remote server exposure by construction when user text never leaves the host machine, contrasting with empirical leakage reported for cloud chatbots~\cite{shakeel2025leakage}$^\dagger$ and prompt/memorization extraction risks~\cite{carlini2021extracting}. Cloud-mitigation alternatives include client-side PII masking~\cite{handoyo2026pii}$^\dagger$ and cloud--edge routing such as PRISM~\cite{zhan2026prism}$^\dagger$, which still dispatches selected queries off-device, whereas differentially private fine-tuning~\cite{yu2024dpfinetune} protects training records rather than inference-time queries~\cite{xiao2026trainingprivacy}$^\dagger$. Collaborative threat modeling frameworks such as LINDDUN GO~\cite{bissoli2026linddun}$^\dagger$ highlight that local storage, logs, and checkpoints remain attack surfaces on disk, and comparative local-vs.-cloud studies~\cite{suwanwijit2026comparative,le2026flatec}$^\dagger$ examine distinct domains. Accordingly, DORA claims \emph{no network transmission of user queries during inference}, not a formal cryptographic or system-wide privacy guarantee.
+
+%----------------------------------------------------------------------
+\section{Evaluation Practice and Threats to Validity}
+\label{sec:lit_eval}
+%----------------------------------------------------------------------
+
+\noindent Sound evaluation of small on-device routing agents requires five statistical and methodological controls: (i) AST and schema-level validation beyond raw string generation~\cite{patil2025bfcl,elder2026liveapibench}; (ii) template-overlap and cosine similarity screening across splits to prevent leakage inflating accuracy; (iii) Wilson score confidence intervals~\cite{wilson1927interval} or bootstrap intervals for small sample proportions, plus chance-corrected Cohen's kappa~\cite{cohen1960kappa} interpreted alongside raw agreement and class imbalance~\cite{landis1977observer}; (iv) transparent auditing of multi-pass LLM-assisted annotations with human spot-checks rather than mislabeling automated drafts as human ground truth; and (v) frozen test sets, fixed random seeds, and blinded manual review.
+
+%----------------------------------------------------------------------
+\section{Critical Synthesis and Literature Gap}
+\label{sec:lit_synth}
+%----------------------------------------------------------------------
+
+\noindent Table~\ref{tab:lit_synthesis} synthesizes the closest related works against DORA. While individual ingredients---small specialized models~\cite{belcak2025slm}, QLoRA fine-tuning~\cite{hu2022lora,dettmers2023qlora}, MiniLM semantic embeddings~\cite{reimers2019sbert,wang2020minilm}, learned routing~\cite{ong2025routellm,kabeer2026pearl}, and BFCL/CLINC150 evaluation~\cite{patil2025bfcl,larson2019clinc150}---are established, no retrieved study fixes the 25-tool productivity task, fine-tuned 3B executor, and consumer GPU while swapping only the discriminative versus generative router and jointly measuring accuracy, stage latency, false abstention, and inappropriate tool execution. Table~\ref{tab:lit_provenance} traces each component of DORA to its motivating literature, noting explicitly that DORA contributes an integrated empirical architecture and controlled comparison rather than a new neural architecture or optimization algorithm.
+
+\begin{table}[ht]
+\centering
+\caption{Critical comparison of closest related systems and benchmarks against DORA ($\dagger$: abstract-level access via LeapSpace).}
+\label{tab:lit_synthesis}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.17\textwidth} c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Work} & \textbf{Control Layer} & \textbf{Local-Only} & \textbf{Reported Evidence} & \textbf{Limit for Thesis Question} \\
+\midrule
+FrugalGPT~\cite{chen2024frugalgpt}$^\dagger$, RouteLLM~\cite{ong2025routellm} & Learned model cascade / router & No & Up to $98\%$ API cost cut / $>2\times$ savings & Chooses model tier by API price, not local action path \\
+MasRouter~\cite{yue2026masrouter}$^\dagger$, RouterHGC~\cite{xiao2026routerhgc}$^\dagger$, G-STAR~\cite{song2026gstar}$^\dagger$ & Learned multi-agent graph router & Mixed / Cloud & Accuracy and cost gains vs.\ static/LLM baselines & No isolated discriminative-vs.-generative swap \\
+PEARL~\cite{kabeer2026pearl}$^\dagger$ & CPU learned orchestrator & Yes & $97\text{ ms}$ routing latency, zero API cost & RAG task; no tool schemas or abstention taxonomy \\
+TinyAgent~\cite{erdogan2024tinyagent} & Single SLM + tool retrieval & Yes & Edge productivity function calling & Single-agent only; no router vs.\ abstention study \\
+BFCL~\cite{patil2025bfcl} & Benchmark only & N/A & AST + execution + irrelevance scoring & Wide developer APIs; lacks clarification class \\
+\textbf{DORA (this thesis)} & Frozen MiniLM router + splitter + tuned 3B & \textbf{Yes} & Controlled accuracy, latency, safety vs.\ two baselines & Small purpose-built evaluation cohorts; simulated backend \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Provenance mapping of DORA architectural and methodological elements to reviewed literature.}
+\label{tab:lit_provenance}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{DORA Element} & \textbf{Related Work} & \textbf{Contribution Adopted} \\
+\midrule
+Specialized 3B executor & Belcak et al.~\cite{belcak2025slm} & Small LMs fit repetitive, schema-bound tool calls \\
+Discriminative control swap & PEARL~\cite{kabeer2026pearl}$^\dagger$, RouteLLM~\cite{ong2025routellm} & Low-latency learned control over generative orchestration \\
+Local productivity scope & TinyAgent~\cite{erdogan2024tinyagent} & Narrow personal-assistant tool calling on local hardware \\
+384-d prototype encoder & SBERT~\cite{reimers2019sbert}, MiniLM~\cite{wang2020minilm} & Fast CPU sentence embeddings for cosine routing \\
+Rank-16 QLoRA fine-tuning & LoRA~\cite{hu2022lora}, QLoRA~\cite{dettmers2023qlora} & 4-bit NF4 adaptation on a single GPU (`float16` eval) \\
+Call \& irrelevance evaluation & BFCL~\cite{patil2025bfcl}, CLINC150~\cite{larson2019clinc150} & Schema checks plus out-of-scope rejection \\
+Small-sample statistics & Wilson~\cite{wilson1927interval}, Cohen~\cite{cohen1960kappa} & Wilson/bootstrap CIs and inter-annotator kappa \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,53 @@
+% A B S T R A C T
+% ---------------
+
+\begin{center}\textbf{\Large Abstract}\end{center}
+
+\noindent Cloud-hosted personal productivity assistants transmit calendars, reminders, notes, tasks, and file commands to external servers, creating data-exposure risks outside user control. While small open-weight language models ($\approx 3\text{B}$ parameters) enable local execution without cloud API calls, using a generative model to route every incoming query introduces unnecessary decoding latency and VRAM contention on consumer GPUs. This thesis presents \textbf{DORA} (\emph{Discriminative On-device Routing Agent}), a modular, four-component on-device assistant architecture that separates intent routing from generative function calling. Incoming requests are first screened by a whole-word conjunctive regex pre-check and a frozen discriminative encoder (\texttt{all-MiniLM-L6-v2}, $22\text{M}$ parameters, $384\text{d}$) into three operational routes: \texttt{DIRECT}, \texttt{CONDITIONAL}, or \texttt{DECOMPOSE}. Compound \texttt{DECOMPOSE} requests are segmented by a rule-based NLP decomposer into sequential sub-queries, \texttt{CONDITIONAL} routes short-circuit before generative decoding to prevent unsafe execution, and executable routes invoke a \texttt{Qwen2.5-3B-Instruct} function-calling executor (\texttt{float16} inference with a rank-16 QLoRA adapter trained in 4-bit NF4 precision) verified by strict schema rules before dispatch to an in-memory 25-tool runtime (\texttt{SimulatedToolRuntime}).
+
+To diagnose multi-domain centroid dilution observed in the initial single-prototype router (\texttt{v1\_baseline}, threshold $0.30$), a validation-only architectural study across five variants selected five domain-partitioned \texttt{DIRECT} sub-centroids at threshold $0.40$ (\texttt{v2\_domain\_subcentroids}) over the unchanged $39$ \texttt{DIRECT} anchors. All systems are evaluated strictly locally on an NVIDIA RTX 4000 Ada ($20{,}475\text{ MiB}$ VRAM) using frozen test cohorts kept strictly separate: \texttt{clinc150} ($n=274$) and \texttt{constructed\_in\_domain} ($n=60$, $100\%$ human-verified), alongside two end-to-end suites (\texttt{base\_eval\_50}, $n=50$; non-templated \texttt{generalization\_45}, $n=45$).
+
+On standalone router benchmarks, \texttt{all-MiniLM-L6-v2} CPU routing runs in $1.42$--$2.37\text{ ms}$ mean latency ($18.4\times$--$35.7\times$ faster than zero-shot \texttt{Qwen2.5-3B} generative routing at $70.74$--$71.09\text{ ms}$ GPU and $5.94\text{ GB}$ extra VRAM). Candidate \texttt{v2\_domain\_subcentroids} raises \texttt{clinc150} test Macro-F1 from $0.4664$ to $0.5385$ ($90.51\%$ accuracy) and cuts executable false abstentions from $50.0\%$ to $30.0\%$, while paired bootstrap differences against \texttt{v1\_baseline} remain statistically indistinguishable from zero on both frozen test cohorts ($+0.0721$, CI $[-0.0253, +0.1684]$ on \texttt{clinc150}; $-0.0090$, CI $[-0.1272, +0.1045]$ on \texttt{constructed\_in\_domain}). Downstream, reducing false abstentions raises \texttt{overall\_strict\_action\_accuracy} from $60.00\%$ to $74.00\%$ on \texttt{base\_eval\_50} and from $71.11\%$ to $80.00\%$ on \texttt{generalization\_45}, where candidate DORA achieves $100.0\%$ clean refusal on unsupported requests (versus $70.0\%$ for the LoRA single-agent and $0.0\%$ for base \texttt{Qwen2.5-3B}) while lowering mean latency by $30.3\%$ ($1{,}081.6\text{ ms}$ vs.\ $1{,}552.2\text{ ms}$). Local inference guarantees zero network transmission of user text during evaluation, without claiming formal cryptographic privacy or production OS execution.
+
+\cleardoublepage
+
+% A C K N O W L E D G E M E N T S
+% -------------------------------
+
+\begin{center}\textbf{\Large Acknowledgements}\end{center}
+
+\noindent I extend my sincere gratitude to my thesis supervisor, \supervisor, at the \department, National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad, for her steady guidance, critical feedback on experimental rigor, and commitment to methodological honesty throughout this thesis. I also thank the examination committee members, \examinerA\ and \examinerB, for their constructive review of this work. Finally, I am grateful to my family and colleagues at FAST-NUCES for their continuous encouragement and support.
+
+\cleardoublepage
+
+% D E D I C A T I O N
+% -------------------
+
+\begin{center}\textbf{\Large Dedication}\end{center}
+
+\noindent Dedicated to my parents and teachers, whose patience and support made this research possible.
+
+\cleardoublepage
+
+\pagestyle{plain}
+\setcounter{page}{7}
+% T A B L E   O F   C O N T E N T S
+% ---------------------------------
+\renewcommand\contentsname{Table of Contents}
+\tableofcontents
+\cleardoublepage
+\phantomsection
+
+% L I S T   O F   T A B L E S
+% ---------------------------
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+\cleardoublepage
+\phantomsection
+
+% L I S T   O F   F I G U R E S
+% -----------------------------
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+\cleardoublepage
+\phantomsection

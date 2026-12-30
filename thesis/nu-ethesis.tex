@@ -1,0 +1,111 @@
+\documentclass[a4paper,12pt,titlepage,oneside,final]{nu-ethesis}
+
+\newcommand{\package}[1]{\textbf{#1}}
+\newcommand{\cmmd}[1]{\textbackslash\texttt{#1}}
+\newcommand{\href}[1]{#1}
+
+\usepackage{lscape}
+\usepackage{ifthen}
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+ {\normalfont\Large\bfseries}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+
+\newboolean{PrintVersion}
+\setboolean{PrintVersion}{false}
+
+\usepackage{amsmath,amssymb,amstext,amsfonts}
+\usepackage[pdftex]{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage[sc]{mathpazo}
+\linespread{1.05}
+
+\usepackage[pdftex,a4paper=true,pagebackref=false]{hyperref}
+\hypersetup{
+    plainpages=false,
+    pdfpagelabels=true,
+    bookmarks=true,
+    unicode=false,
+    pdftoolbar=true,
+    pdfmenubar=true,
+    pdffitwindow=false,
+    pdfstartview={FitH},
+    pdftitle={Personal Productivity Assistants: Evaluating Discriminative versus Generative Routing for Local Small Language Models},
+    pdfauthor={Tehami Azmat},
+    pdfsubject={MS Artificial Intelligence Thesis},
+    pdfkeywords={on-device LLM, discriminative routing, semantic routing, tool calling, QLoRA},
+    pdfnewwindow=true,
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=green,
+    filecolor=magenta,
+    urlcolor=cyan
+}
+\ifthenelse{\boolean{PrintVersion}}{
+\hypersetup{
+    citecolor=black,
+    filecolor=black,
+    linkcolor=black,
+    urlcolor=black}
+}{}
+
+\setlength{\marginparwidth}{0pt}
+\setlength{\marginparsep}{0pt}
+\setlength{\evensidemargin}{0.125in}
+\setlength{\oddsidemargin}{0.125in}
+\setlength{\textwidth}{6.375in}
+\raggedbottom
+\sloppy
+\setlength{\parskip}{\medskipamount}
+\renewcommand{\baselinestretch}{1}
+
+\let\origdoublepage\cleardoublepage
+\newcommand{\clearemptydoublepage}{%
+  \clearpage{\pagestyle{empty}\origdoublepage}}
+\let\cleardoublepage\clearemptydoublepage
+
+% Author & Committee Metadata
+\newcommand{\name}{Tehami Azmat}
+\newcommand{\id}{24i-7616}
+\newcommand{\authoremail}{i247616@isb.nu.edu.pk}
+\newcommand{\thesistitle}{Personal Productivity Assistants: Evaluating Discriminative versus Generative Routing for Local Small Language Models}
+\newcommand{\level}{Masters}
+\newcommand{\degree}{Master of Science}
+\newcommand{\area}{Artificial Intelligence}
+\newcommand{\department}{FAST School of Computing}
+\newcommand{\city}{Islamabad, Pakistan}
+\newcommand{\submissionmonth}{December}
+\newcommand{\submissionyear}{2026}
+\newcommand{\supervisor}{Dr. Mehreen Alam}
+\newcommand{\examinerA}{Dr. Labiba Fahad}
+\newcommand{\examinerAtitle}{Professor, FAST School of Computing, FAST-NUCES Islamabad}
+\newcommand{\examinerB}{Ms. Maryam Shahbaz}
+\newcommand{\examinerBtitle}{Lecturer, FAST School of Computing, FAST-NUCES Islamabad}
+\newcommand{\hod}{Dr. Hassan Mujtaba}
+\newcommand{\director}{Dr. Waseem Shahzad} % Defined for reference; nu-ethesis.cls renders \gpchead and \hod on the Certificate of Approval
+\newcommand{\gpchead}{[UNVERIFIED --- CHECK MANUALLY]}
+
+\begin{document}
+
+\makethesisfrontpages
+\input{frontpages/frontpages}
+
+\pagenumbering{arabic}
+
+\input{chapter1/introduction}
+\input{chapter2/literature_review}
+\input{chapter3/methodology}
+\input{chapter4/experiments_and_results}
+\input{chapter5/conclusion_and_future_work}
+\input{appendices/appendices}
+
+\bibliographystyle{ieeetr}
+\cleardoublepage
+\phantomsection
+\renewcommand*{\bibname}{References}
+\addcontentsline{toc}{chapter}{\textbf{References}}
+\bibliography{nu-ethesis}
+
+\end{document}

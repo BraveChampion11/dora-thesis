@@ -1,0 +1,40 @@
+%======================================================================
+\chapter{Conclusion and Future Work}
+\label{chap:conclusion}
+%======================================================================
+
+%----------------------------------------------------------------------
+\section{Summary of Empirical Answers to Research Questions}
+%----------------------------------------------------------------------
+
+\noindent Grounded strictly in the frozen experimental results (Chapter~\ref{chap:results}), the four research questions and three hypotheses are answered as follows:
+\begin{itemize}
+    \item \textbf{RQ1 \& H2 (Discriminative Routing and Centroid Dilution):} Frozen \texttt{all-MiniLM-L6-v2} achieved $90.51\%$ accuracy ($0.5385$ Macro-F1) on \texttt{clinc150} test ($n=274$) and $56.67\%$ accuracy ($0.5391$ Macro-F1) on \texttt{constructed\_in\_domain} test ($n=60$) under candidate \texttt{v2\_domain\_subcentroids} ($\tau=0.40$). Validation experiments confirmed that centroid dilution caused the single-prototype baseline ($\tau=0.30$) to abstain falsely on $35.0\%$ of executable in-domain queries, and five domain sub-centroids at $\tau=0.40$ significantly improved validation Macro-F1 on \texttt{dora\_synthetic\_val} ($+0.1541$). However, on frozen test splits, paired bootstrap Macro-F1 differences vs.\ \texttt{v1\_baseline} remained statistically indistinguishable from zero ($+0.0721$, CI $[-0.0253, +0.1684]$ on \texttt{clinc150}; $-0.0090$, CI $[-0.1272, +0.1045]$ on \texttt{constructed\_in\_domain}), confirming H2 only partially.
+    \item \textbf{RQ2 \& H1 (Discriminative vs.\ Generative Routing Latency and Safety):} Hypothesis H1 is strongly confirmed: discriminative CPU routing averaged $1.42$--$2.37\text{ ms}$ ($0.97$--$1.72\text{ ms}$ GPU) with zero extra GPU LLM VRAM, running $18.4\times$--$35.7\times$ faster than zero-shot \texttt{Qwen2.5-3B} generative routing ($70.74$--$71.09\text{ ms}$ GPU, $5.94\text{ GB}$ VRAM) while cutting out-of-scope \texttt{clinc150} errors nearly threefold ($73.36\% \to 90.51\%$ accuracy).
+    \item \textbf{RQ3 \& H3 (Integrated Pipeline vs.\ Generative and Single-Agent Baselines):} Hypothesis H3 is partially supported. Downstream on \texttt{generalization\_45}, candidate DORA matched \texttt{lora\_single\_agent} strict action accuracy ($80.00\%$ vs.\ $80.00\%$), raised clean unsupported refusal from $70.0\%$ to $100.0\%$, improved \texttt{safe\_no\_tool} ($95.0\%$ vs.\ $90.0\%$), and reduced mean total latency by $30.3\%$ ($1{,}081.6\text{ ms}$ vs.\ $1{,}552.2\text{ ms}$). On \texttt{base\_eval\_50}, \texttt{v2\_domain\_subcentroids} reduced false abstentions from $30.0\%$ to $10.0\%$ and lifted strict accuracy from $60.00\%$ to $74.00\%$, remaining faster than single-agent ($1{,}217.4\text{ ms}$) and generative-router ($1{,}292.1\text{ ms}$) baselines while trailing both by $6.0\text{ pp}$ strict accuracy ($80.00\%$).
+    \item \textbf{RQ4 (Practical Deployment Trade-Offs):} Discriminative routing excels as an ultra-fast out-of-scope guard and latency buffer ($29.3\%$--$38.8\%$ pipeline speed-up via \texttt{CONDITIONAL} short-circuiting), whereas domain sub-centroids still rely on Epoch-1 LoRA's downstream clarification capability when ambiguous in-domain prompts cross the $\tau=0.40$ threshold.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\section{Methodological and System Limitations}
+%----------------------------------------------------------------------
+
+\noindent The following limitations constrain interpretation of these findings:
+\begin{enumerate}
+    \item \textbf{Sample Sizes and Lack of Test Statistical Significance:} Frozen test cohorts are modest (\texttt{constructed\_in\_domain} $n=60$, \texttt{base\_eval\_50} $n=50$, \texttt{generalization\_45} $n=45$, and only $10$ executable items in \texttt{clinc150} test $n=274$). Standalone router test Macro-F1 differences between \texttt{v2} and \texttt{v1} are not statistically significant, and \texttt{dora\_test} ($n=80$) repeats paraphrases over $13$ scenarios.
+    \item \textbf{Annotation Independence and \texttt{v5} Exposure:} Only $130/497$ benchmark items received blinded human review ($90$ in-domain + $40$ CLINC); $367$ CLINC items retain LLM status ($301$ \texttt{llm\_agreed}, $66$ \texttt{llm\_majority} tie-broken by non-independent \texttt{v1} drafts). Moreover, the author briefly viewed \texttt{v5} class-encoding IDs prior to opaque \texttt{v6} repair, preventing a strict double-blind claim.
+    \item \textbf{Heuristic Leakage Filtering and Threshold Post-Hoc Adoption:} Filtering at $\cos < 0.85$ shares the \texttt{all-MiniLM-L6-v2} encoder with the router and serves as an empirical duplicate screen rather than formal proof of independence. The Macro-F1 threshold criterion was formalized after reviewing initial validation sweeps.
+    \item \textbf{Simulated Backend and Precision Gap:} Evaluation executed against in-memory \texttt{SimulatedToolRuntime} rather than live OS applications, persistent databases, or HTTP services. Inference executed in \texttt{torch.float16} ($\approx 6.33\text{ GB}$ VRAM) on a desktop RTX~4000~Ada GPU rather than quantized 4-bit inference or battery-powered mobile hardware, and no hardware power/energy wattage telemetry was collected.
+\end{enumerate}
+
+%----------------------------------------------------------------------
+\section{Deferred Engineering and Future Work}
+%----------------------------------------------------------------------
+
+\noindent Several extensions remain explicitly outside the evaluated thesis scope:
+\begin{itemize}
+    \item \textbf{Persistent FastAPI and SQLite Runtime:} Replacing in-memory \texttt{SimulatedToolRuntime} with a local FastAPI service and SQLite persistence layer (deferred and not evaluated in this thesis) alongside explicit user confirmation dialogs on destructive actions.
+    \item \textbf{Calibrated Supervised Routing:} Exploring contrastively fine-tuned or class-calibrated multi-label heads over larger human-verified productivity corpora to address both domain centroid dilution and \texttt{CONDITIONAL} precision without overfitting \texttt{clinc150}.
+    \item \textbf{Syntactic Compound Decomposition and Subtype Runtime:} Replacing regex boundary splitting with a lightweight dependency parser to eliminate false ``and'' splits (such as \texttt{CAL05} and \texttt{GEN\_NOT\_01}), and adding runtime classification across \texttt{CONDITIONAL} subtypes.
+    \item \textbf{On-Device Energy Profiling and Quantized Deployment:} Measuring end-to-end Joules per query and memory footprint under AWQ/GGUF/4-bit quantized inference on laptop and mobile SoCs.
+\end{itemize}
